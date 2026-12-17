@@ -38,3 +38,5 @@ The Markdown validator checks ordinary inline relative links and GitHub-style he
 A successful headless smoke test proves that the main scene's C# root script can be instantiated. It does not prove UI quality, gameplay feel or the complete player journey. Those still require manual acceptance.
 
 Markdown relative links may target any existing repository file; heading-anchor validation applies only when the target is a Markdown file.
+
+The TSCN checker also accepts scene-instance nodes using instance=ExtResource(...), while still verifying that the referenced resource ID exists.
