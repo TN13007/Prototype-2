@@ -1,5 +1,7 @@
 > **Exploratory draft — not accepted scope.** This catalogue was written before the player-journey foundation was established. Its system groups, feature entries and estimates are provisional. Do not use them as implementation commitments or create work items from them yet. Revisit after several concrete player journeys have been documented.
 
+Implementation status below records only behavior verified in the current project. `Implemented` means the feature's stated completion intent is met; `Partial` means only a narrow slice exists; `Not started` means no implementation is present; `Deferred` means it is intentionally outside the current scope. These labels track implementation, not approval of the exploratory catalogue as a roadmap.
+
 # Feature Catalogue
 
 **Status:** Proposed baseline — estimates require validation during implementation  
@@ -9,12 +11,22 @@ Depth describes rule complexity. Size estimates implementation scope. Content vo
 
 ## WS — World Time
 
-| ID | Feature | Depth | Size | Content | Completion intent |
-|---|---|---:|---:|---:|---|
-| WS-01 | Clock | D1 | S | Low | Current in-world time advances and can be queried. |
-| WS-02 | Calendar | D1 | S | Low | Time maps to day, date, month and year. |
-| WS-03 | Time progression | D2 | M | Low | Actions and waiting advance time by defined amounts. |
-| WS-04 | World tick | D3 | L | Low | Time advancement triggers registered world updates in a deterministic order. |
+| ID | Feature | Depth | Size | Content | Completion intent | Implementation status |
+|---|---|---:|---:|---:|---|---|
+| WS-01 | Clock | D1 | S | Low | Current in-world time advances and can be queried. | **Implemented** — explicit initial time, elapsed minutes, day/hour/minute queries, non-negative minute advancement and one `TimeChanged(previous, current)` notification per successful non-zero advance. |
+| WS-02 | Calendar | D1 | S | Low | Time maps to day, date, month and year. | **Not started** — `DayNumber` is only a day counter; date, month and year are not represented. |
+| WS-03 | Time progression | D2 | M | Low | Actions and waiting advance time by defined amounts. | **Partial** — the first-day scenario advances time using fixed durations attached to its authored steps. There is no reusable action/wait progression system yet. |
+| WS-04 | World tick | D3 | L | Low | Time advancement triggers registered world updates in a deterministic order. | **Deferred / needs design review** — `WorldClock` does not orchestrate other systems. Consumers receive `TimeChanged` and decide what to process; do not add a central tick scheduler unless a concrete cross-system ordering requirement appears. |
+
+### World Time implementation notes
+
+The current `WorldClock` is deliberately a small source of in-game time, not a general time-management framework:
+
+- **Already available:** `TotalMinutes`, `DayNumber`, `Hour`, `Minute`, `AdvanceMinutes(long)` and `TimeChanged(previousTotalMinutes, currentTotalMinutes)`.
+- **Not part of the current clock scope:** pause, time scale and real-time/frame-based advancement. If the game later needs automatic time flow, introduce a separate driver that advances the clock.
+- **Not currently needed:** `SetTime` and rewind. Add either only when a concrete feature such as save restoration, a debug workflow or an undo mechanic requires it.
+- **Deferred with persistence:** a dedicated snapshot/serialization contract should be designed with Save & Load rather than added speculatively to the clock.
+- **Boundary rule:** the clock reports that time changed; NPC, schedule, event and other systems own their reactions. A consumer may process several elapsed hours/days from the old and new values without the clock firing one event per crossed interval.
 
 ## WM — World Map & Locations
 
