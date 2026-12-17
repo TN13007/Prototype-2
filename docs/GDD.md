@@ -117,13 +117,64 @@ The point of this example is the interaction between ordinary activities and wor
 
 The sequence is not a fixed quest chain. It is one possible day that can be altered by the player's choices and by what the world is doing.
 
-## 7. Death and a new run
+## 7. Example player journey: the third day below the dungeon
+
+This is a stress-test scenario for time, character condition, party decisions and memory. It is not a commitment to include dungeon combat in the first prototype.
+
+The player is a 24-year-old scout travelling with three adult adventurers: a shield-bearing team leader (Tank), a healer and a guide. The party is on floor 6 of a 12-floor dungeon.
+
+- **Before dawn:** The player has slept for only 3.5 hours, for the second consecutive night. Fatigue is 6/10, so descriptions of hostile intent are less clear. During the final watch, the player hears three knocks, a pause, then three more. The player may wake the party, investigate alone, count the rhythm or call the guide.
+- **Morning discussion:** The healer counts four remaining potions and wants to retreat because the Tank is poisoned. The Tank wants to continue because the contract payment is needed to buy back his sister's home. The player notices that he is hiding his right hand and cannot raise it properly.
+- **A private conversation:** The player speaks to the Tank away from the others. He admits why the money matters. The party agrees to explore one more floor and retreat if they do not find what they need. The player takes an additional watch shift.
+- **Later encounter:** A creature moves along the ceiling. At fatigue 7/10, the player may receive only a vague description; when more alert, the player can notice that one of its limbs is coiled toward the healer. The player pushes the healer aside. A warning makes the guide react too late and get injured. The Tank raises his shield, but his right hand is still unusable.
+- **A costly choice:** The player can intervene and risk injury, throw the oil lamp and lose a source of light, or call for retreat and abandon supplies. In this example, the player throws the lamp. The creature burns, then escapes into a crack rather than being killed.
+- **That night:** Only one lamp remains. Three party members can walk; one must be supported. When the player offers to keep watch all night, the Tank says, “Sleep. I still have one hand.” This response is available because the player spoke privately with him earlier.
+
+The scenario tests whether fatigue changes the information available to the player, whether NPCs have motives independent of the player, whether choices consume meaningful resources, and whether an NPC can later react to a specific remembered interaction. The encounter itself is illustrative; the first prototype does not need to implement combat or dungeon exploration.
+
+## 8. What the example journeys establish
+
+The everyday-life journey and the dungeon-party journey exercise different situations but share a small set of world rules:
+
+- Time advances by minutes and hours while activities take place.
+- Characters have their own current conditions and can be affected by what happens.
+- NPCs can pursue personal priorities and disagree with one another.
+- The player may act on incomplete information; character condition can affect what they notice.
+- Choices can consume time, resources or safety and can have immediate and delayed consequences.
+- Important interactions can be remembered and influence later dialogue or behavior.
+- The world can continue changing when the player is occupied elsewhere.
+
+The examples are not a complete specification. They are evidence for the rules above, not a requirement to build every activity or encounter shown in them.
+
+## 9. Important gaps in the example journeys
+
+The current examples do not yet prove the central requirement that NPCs can create and resolve stories without the player's involvement.
+
+Two further scenarios are needed:
+
+### NPCs without the player
+
+The player spends a full day elsewhere while two NPCs pursue separate goals, encounter a disagreement and take actions without the player. When the player returns, the world reflects what happened. This should test NPC-to-NPC interaction, off-screen activity, independent goals and delayed consequences.
+
+### Secrets and rumors
+
+One NPC knows a secret and tells another. The information may be withheld, misunderstood or repeated inaccurately. The player later encounters the rumor and must decide whether to act on it. This should test who knows an event, how information spreads and how memories differ between characters.
+
+These are design-validation scenarios, not commitments to implement a full rumor simulation immediately.
+
+## 10. Death and a new run
 
 When the player dies, the game produces a summary of what they did during that run. Important NPCs — including allies and enemies — may have their reactions included in the summary. A new run then begins.
 
 Whether the next run inherits any world history, consequences or legacy from the previous run is not decided yet.
 
-## 8. Current design boundaries
+## 11. Current design boundaries
+
+When the player dies, the game produces a summary of what they did during that run. Important NPCs — including allies and enemies — may have their reactions included in the summary. A new run then begins.
+
+Whether the next run inherits any world history, consequences or legacy from the previous run is not decided yet.
+
+## 12. Current design boundaries
 
 The following are established at this stage:
 - Text-first fantasy life simulation RPG.
@@ -132,7 +183,8 @@ The following are established at this stage:
 - NPCs continue to be simulated away from the player.
 - NPC relationships are grounded primarily in memories of meaningful events.
 - The world follows consistent rules and does not automatically protect the player from bad decisions.
-- Social encounters and combat are both turn-based interaction types.
+- Social encounters and combat are part of the broader game concept.
+- The first prototype focuses on NPCs, relationships, dialogue, events and consequential choices. Map, needs and economy should remain minimal; combat is outside the first prototype scope.
 - Death ends the current run and produces a summary before a new run begins.
 
 The following remain open:
@@ -143,12 +195,12 @@ The following remain open:
 - The first playable journey and its final content scope.
 - The detailed setting, locations, factions, character builds and progression.
 
-## 9. Design process
+## 13. Design process
 
 Do not finalize the system catalogue, architecture or implementation roadmap from a list of imagined features.
 
-First, collect several concrete player-journey examples. Each example should show what the player does, what other characters do independently, what changes in the world and what consequences may appear later.
+Use concrete player-journey examples to identify recurring rules. Each example should show what the player does, what other characters do independently, what changes in the world and what consequences may appear later.
 
-Then compare the examples to identify the rules and capabilities they actually require. Only after that should the project define system boundaries, dependencies and a first playable scope.
+Implementation may begin with small foundations that have no gameplay prerequisites, provided each one supports an established world rule and can be verified independently. Build a small vertical slice as soon as the minimum pieces can be connected. Do not wait for every scenario or system to be fully specified.
 
-The current feature catalogue and dependency map are exploratory drafts. They are not accepted scope, implementation commitments or evidence that all listed systems are needed. Revisit them after the player journeys establish a clearer foundation.
+The current feature catalogue and dependency map are exploratory drafts. They are not accepted scope, implementation commitments or evidence that all listed systems are needed. Revisit them as the player journeys and implemented slices provide evidence.
