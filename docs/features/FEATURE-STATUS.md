@@ -38,13 +38,13 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### WS-03 Time progression
 
-**Status:** Partial
+**Status:** Partial on `main`; In progress in [PR #14](https://github.com/TN13007/Prototype-2/pull/14)
 
-The clock can be advanced explicitly through AdvanceMinutes, but reusable player actions and waiting with defined durations are not implemented on main. The first-day scenario is proposed in open PR #6 and is not part of the baseline.
+The current `main` baseline supports explicit clock advancement but does not yet contain a player-facing action flow. PR #14 integrates the fixed first-day scenario and its UI; an open PR is not part of the implemented baseline.
 
 **Feature document:** [WS-03 — Time Progression](world-time/WS-03-time-progression.md)
 
-**Evidence:** [WorldClock API](../../scripts/WorldClock.cs) · [Open first-day scenario PR #6](https://github.com/TN13007/Prototype-2/pull/6)
+**Evidence:** [WorldClock API](../../scripts/WorldClock.cs) · [Scenario implementation in PR #14](../../scripts/FirstDayScenario.cs) · [PR #14](https://github.com/TN13007/Prototype-2/pull/14)
 
 ### WS-04 World tick
 
