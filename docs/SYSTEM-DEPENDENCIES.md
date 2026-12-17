@@ -1,3 +1,5 @@
+> **Exploratory draft — not an approved roadmap.** This dependency model was derived from the earlier speculative system catalogue, before the player-journey foundation was established. Its system boundaries, prerequisite edges and implementation order are provisional. Revisit only after concrete player journeys establish the capabilities the game actually needs.
+
 # System Dependencies and Development Order
 
 **Status:** Proposed dependency model — validate as the design becomes concrete  
