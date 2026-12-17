@@ -1,7 +1,7 @@
 # Project Status and Handoff
 
-**Project:** Simulation + Narrative Text Game  
-**Status:** Product definition / GDD review  
+**Project:** Text-based fantasy life simulation / RPG  
+**Status:** Product foundation and player-journey discovery  
 **Last reviewed:** 2026-12-17  
 **Default branch:** main  
 **Design branch:** docs/1-gdd-dependency-map
@@ -15,46 +15,44 @@
 - Godot-specific development, testing, asset and release guides.
 - GitHub Issue/PR templates and baseline CI.
 
-No game-specific gameplay system is implemented yet. The design documents on the current docs branch are proposals until reviewed and merged.
+No game-specific gameplay system is implemented yet.
+
+## Current design direction
+
+The product is a text-first fantasy life simulation RPG. The player enters a world that continues to operate independently, with time represented in hours and minutes. NPCs can act away from the player, pursue their own goals, interact with one another and remember meaningful events. Relationships are grounded primarily in those memories.
+
+The world follows consistent rules. The player is responsible for time, preparation, health and risk; the simulation does not automatically protect them from poor decisions.
+
+See [Game Design Document](GDD.md) for the current product foundation and the first illustrative player journey.
 
 ## Current milestone
 
-- **Milestone:** Define product scope and dependency-first development order.
-- **Tracking Issue:** #1 — Define simulation-narrative GDD and dependency-first roadmap.
-- **MUST:** Review the intended player experience, first playable target, system boundaries and required dependencies.
-- **SHOULD:** Validate feature depth/size estimates and dependency counts.
-- **COULD:** Decide setting, theme and detailed content direction after the core loop is accepted.
-- **WON'T:** Implement all proposed systems or create one Issue per feature before GDD review.
+- **Milestone:** Establish the intended player experience through concrete journeys.
+- **Tracking Issue:** #1 — Define the initial product foundation.
+- **MUST:** Record the established world rules and collect several representative player journeys.
+- **SHOULD:** Compare journeys to identify repeated rules, important variations and consequences.
+- **COULD:** Explore setting details, NPC examples, locations and character builds.
+- **WON'T:** Finalize a large feature catalogue, system architecture or dependency-first implementation roadmap before the player journeys clarify what the game needs.
 
 ## Canonical design documents
 
-- [Game Design Document](GDD.md)
-- [Feature Catalogue](FEATURE-CATALOG.md)
-- [System Dependencies and Development Order](SYSTEM-DEPENDENCIES.md)
-
-## Proposed scope snapshot
-
-- 18 system groups.
-- 79 feature entries.
-- 44 required gameplay/runtime dependency edges.
-- 32 presentation, persistence and content-authoring integration edges.
-- 76 documented dependency links in total.
-
-Counts are derived from the current proposal and must be updated with the dependency document if the model changes.
+- [Game Design Document](GDD.md) — current product foundation and illustrative journey.
+- [Feature Catalogue](FEATURE-CATALOG.md) — exploratory draft; not accepted scope.
+- [System Dependencies and Development Order](SYSTEM-DEPENDENCIES.md) — exploratory draft; not an approved implementation roadmap.
 
 ## Next handoff
 
-- **Next action:** Review the GDD, feature catalogue and dependency map; confirm or revise product decisions.
-- **Reason:** Implementation order depends on accepted system boundaries and prerequisites.
-- **Acceptance:** First playable target and dependency model are accepted; unresolved product decisions are recorded.
-- **Owner decision required:** Confirm world/genre/tone, time model and the first player journey before gameplay implementation.
+- **Next action:** Add more concrete player-journey examples.
+- **Reason:** One example is not enough to distinguish the game's recurring rules from details unique to a single situation.
+- **Acceptance:** Several journeys describe player actions, independent NPC activity, world-state changes and later consequences. Use them to derive the minimum required gameplay capabilities.
+- **Owner decision required:** The project owner will provide or review additional journey examples before system decomposition.
 
 ## Verification baseline
 
 | Check | Result |
 |---|---|
 | Documentation cross-reference review | Required before PR |
-| Feature count review | 79 entries in current catalogue |
-| Dependency count review | 44 runtime + 32 integration/tooling = 76 |
+| Product decisions | Recorded in GDD; open questions remain explicit |
+| Feature catalogue / dependency map | Exploratory only; not accepted |
 | Godot import/build/headless checks | Not applicable to documentation-only changes |
 | Manual gameplay playtest | Not applicable; no gameplay implemented |
