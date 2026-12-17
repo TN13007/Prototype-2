@@ -18,11 +18,13 @@ A feature moves to **Implemented** only after its behavior is merged into `main`
 
 ## WS — World Time
 
-### WS-01 — Clock
+### WS-01 Clock
 
 **Status:** Implemented
 
 WorldClock is on main. It exposes elapsed minutes, day number, hour and minute; accepts non-negative minute advances; rejects invalid initial time and overflow; and emits one time-change event for a successful non-zero advance.
+
+**Feature document:** [WS-01 — Clock](world-time/WS-01-clock.md)
 
 **Evidence:** [Implementation](../../scripts/world_clock.cs) · [Deterministic checks](../../tests/world_clock_checks/Program.cs) · [Merged PR #4](https://github.com/TN13007/Prototype-2/pull/4)
 
@@ -32,17 +34,19 @@ WorldClock is on main. It exposes elapsed minutes, day number, hour and minute; 
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### WS-03 — Time progression
+### WS-03 Time progression
 
 **Status:** Partial
 
 The clock can be advanced explicitly through AdvanceMinutes, but reusable player actions and waiting with defined durations are not implemented on main. The first-day scenario is proposed in open PR #6 and is not part of the baseline.
 
+**Feature document:** [WS-03 — Time Progression](world-time/WS-03-time-progression.md)
+
 **Evidence:** [WorldClock API](../../scripts/world_clock.cs) · [Open first-day scenario PR #6](https://github.com/TN13007/Prototype-2/pull/6)
 
-### WS-04 — World tick
+### WS-04 World tick
 
 **Status:** Deferred
 
@@ -58,7 +62,7 @@ WorldClock does not orchestrate NPCs, schedules or events. Consumers own their r
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### WM-02 — Locations
 
@@ -66,7 +70,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### WM-03 — Travel
 
@@ -74,7 +78,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### WM-04 — Access conditions
 
@@ -82,7 +86,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## PC — Player Character
 
@@ -92,7 +96,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### PC-02 — Attributes
 
@@ -100,7 +104,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### PC-03 — Condition
 
@@ -108,7 +112,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### PC-04 — Needs
 
@@ -116,7 +120,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### PC-05 — Personal actions
 
@@ -124,7 +128,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## NPC — NPC Simulation
 
@@ -134,7 +138,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### NPC-02 — Autonomous behavior
 
@@ -142,7 +146,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### NPC-03 — Personal goals
 
@@ -150,7 +154,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### NPC-04 — NPC condition
 
@@ -158,7 +162,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### NPC-05 — Reactions
 
@@ -166,7 +170,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## NP — Needs & Personality
 
@@ -176,7 +180,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### NP-02 — Social needs
 
@@ -184,7 +188,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### NP-03 — Personality traits
 
@@ -192,7 +196,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### NP-04 — Motivation
 
@@ -200,7 +204,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## SC — Schedule
 
@@ -210,7 +214,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SC-02 — Location timetable
 
@@ -218,7 +222,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SC-03 — Schedule execution
 
@@ -226,7 +230,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SC-04 — Schedule deviation
 
@@ -234,7 +238,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## SR — Social Relations
 
@@ -244,7 +248,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SR-02 — Affinity
 
@@ -252,7 +256,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SR-03 — Trust
 
@@ -260,7 +264,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SR-04 — Attitude
 
@@ -268,7 +272,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SR-05 — Relationship history
 
@@ -276,7 +280,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## IS — Interaction System
 
@@ -286,7 +290,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### IS-02 — Character interactions
 
@@ -294,7 +298,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### IS-03 — Item interactions
 
@@ -302,7 +306,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### IS-04 — Requirements and costs
 
@@ -310,7 +314,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### IS-05 — Action resolution
 
@@ -318,7 +322,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## DL — Dialogue System
 
@@ -328,7 +332,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### DL-02 — Dialogue choices
 
@@ -336,7 +340,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### DL-03 — Conditional dialogue
 
@@ -344,7 +348,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### DL-04 — Contextual dialogue
 
@@ -352,7 +356,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## EQ — Event & Quest System
 
@@ -362,7 +366,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### EQ-02 — Authored events
 
@@ -370,7 +374,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### EQ-03 — Objectives and quests
 
@@ -378,7 +382,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### EQ-04 — Event chains
 
@@ -386,7 +390,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### EQ-05 — Trigger conditions
 
@@ -394,7 +398,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## NC — Narrative & Choices
 
@@ -404,7 +408,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### NC-02 — Branching
 
@@ -412,7 +416,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### NC-03 — Persistent consequences
 
@@ -420,7 +424,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### NC-04 — Emergent narrative presentation
 
@@ -428,7 +432,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## IV — Inventory & Items
 
@@ -438,7 +442,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### IV-02 — Item definitions
 
@@ -446,7 +450,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### IV-03 — Item use
 
@@ -454,7 +458,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### IV-04 — Item transfer
 
@@ -462,7 +466,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## SP — Skills & Progression
 
@@ -472,7 +476,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SP-02 — Skill growth
 
@@ -480,7 +484,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SP-03 — Skill requirements
 
@@ -488,7 +492,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SP-04 — Character progression
 
@@ -496,7 +500,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## EC — Economy
 
@@ -506,7 +510,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### EC-02 — Shops
 
@@ -514,7 +518,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### EC-03 — Pricing
 
@@ -522,7 +526,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### EC-04 — Income
 
@@ -530,7 +534,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## CB — Conflict & Combat
 
@@ -540,7 +544,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### CB-02 — Combat resolution
 
@@ -548,7 +552,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### CB-03 — Injury outcomes
 
@@ -556,7 +560,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### CB-04 — Social consequences
 
@@ -564,7 +568,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## UI — UI & Presentation
 
@@ -574,7 +578,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### UI-02 — Text presentation
 
@@ -582,7 +586,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### UI-03 — Dialogue interface
 
@@ -590,7 +594,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### UI-04 — Character status
 
@@ -598,7 +602,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### UI-05 — World navigation UI
 
@@ -606,7 +610,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## SL — Save & Load
 
@@ -616,7 +620,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SL-02 — Load state
 
@@ -624,7 +628,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SL-03 — Save slots
 
@@ -632,7 +636,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### SL-04 — State consistency
 
@@ -640,7 +644,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ## CA — Content Authoring
 
@@ -650,7 +654,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### CA-02 — Location authoring
 
@@ -658,7 +662,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### CA-03 — Dialogue authoring
 
@@ -666,7 +670,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### CA-04 — Event authoring
 
@@ -674,7 +678,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### CA-05 — Content validation
 
@@ -682,5 +686,5 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 Candidate capability only. No implementation scope or acceptance criteria have been approved.
 
-**Evidence:** See [Game Vision](../../GDD.md) and [Feature Catalogue](../FEATURE-CATALOG.md).
+**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
