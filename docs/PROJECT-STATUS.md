@@ -17,7 +17,7 @@
 - Godot-specific development, testing, asset and release guides.
 - GitHub Issue/PR templates and project-planning documentation.
 
-The workflow and validation baseline was integrated by [PR #9](https://github.com/TN13007/Prototype-2/pull/9), merged into `main` at commit `f1cda7ae1b207072190fe22053967bd2cddccf39`.
+The workflow and validation baseline was integrated by [PR #9](https://github.com/TN13007/Prototype-2/pull/9), merged into `main` at commit `0837112149a0990b9f683a69a1ecf83beacaaa4e`.
 
 No player-facing gameplay scenario is merged into `main` yet. The first-day scenario is being reconciled on [PR #14](https://github.com/TN13007/Prototype-2/pull/14); it is not part of the baseline until merged.
 
@@ -63,10 +63,10 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 
 | Check | Result on `main` |
 |---|---|
-| Unified repository validation and validator tests | Passed in [CI run #37](https://github.com/TN13007/Prototype-2/actions/runs/50059163593) for commit `f1cda7ae1b207072190fe22053967bd2cddccf39` |
-| Godot import and .NET Release build | Passed in [CI run #37](https://github.com/TN13007/Prototype-2/actions/runs/50059163593) |
-| Deterministic WorldClock checks | Passed in [CI run #37](https://github.com/TN13007/Prototype-2/actions/runs/50059163593) |
-| Main-scene root instantiation and ready-lifecycle smoke test | Passed in [CI run #37](https://github.com/TN13007/Prototype-2/actions/runs/50059163593) |
+| Unified repository validation and validator tests | Passed in [CI run #39](https://github.com/TN13007/Prototype-2/actions/runs/50061691830) for commit `0837112149a0990b9f683a69a1ecf83beacaaa4e` |
+| Godot import and .NET Release build | Passed in [CI run #39](https://github.com/TN13007/Prototype-2/actions/runs/50061691830) |
+| Deterministic WorldClock checks | Passed in [CI run #39](https://github.com/TN13007/Prototype-2/actions/runs/50061691830) |
+| Main-scene root instantiation and ready-lifecycle smoke test | Passed in [CI run #39](https://github.com/TN13007/Prototype-2/actions/runs/50061691830) |
 | First-day scenario checks | Not part of the current `main` baseline; included in PR #14 and pending CI |
 | Manual first-day scenario playtest | Not run; required before PR #14 is ready for owner acceptance |
 
