@@ -16,7 +16,7 @@ GitHub Actions uses the same entry point. It runs:
 6. Godot headless editor import.
 7. .NET Release build and deterministic WorldClock checks.
 8. Godot C# solution generation.
-9. Main-scene C# instantiation smoke test.
+9. Main-scene root instantiation and ready-lifecycle smoke test.
 
 Requirements: Python 3.12+, Git history containing the base ref, Godot 4.7.2 .NET and the .NET SDK pinned by global.json.
 
@@ -35,7 +35,9 @@ The scene validator checks common serialized structure errors, resource declarat
 
 The Markdown validator checks ordinary inline relative links and GitHub-style heading anchors. It does not parse every Markdown extension or reference-link syntax.
 
-A successful headless smoke test proves that the main scene's C# root script can be instantiated. It does not prove UI quality, gameplay feel or the complete player journey. Those still require manual acceptance.
+The main-scene smoke test loads `res://scenes/main.tscn`, verifies that its root instantiates as `Main`, adds it to the test scene tree, and asserts that the root is inside the tree and has completed its ready lifecycle. This verifies the current minimal main-scene startup contract. It does not prove UI quality, gameplay feel or the complete player journey.
+
+The current main scene contains no UI nodes. Assertions for required UI nodes must be added with the feature that introduces that UI; they must not be guessed or imported from an unrelated, unmerged gameplay branch. Manual acceptance remains necessary for UI behavior and the complete player journey.
 
 Markdown relative links may target any existing repository file; heading-anchor validation applies only when the target is a Markdown file.
 
