@@ -52,7 +52,7 @@ The counts describe the table above. They are not a measure of code size or impl
 
 ## 3. Dependency-first development layers
 
-Build in this order. A layer can start when its listed prerequisites have stable minimum contracts; it does not need every feature in those prerequisite systems to be complete.
+Use these layers to understand conceptual prerequisites, not as a mandatory implementation queue. A system can be built and verified before its real dependencies exist when the required information is represented by a small contract and deterministic fake/fixture. Choose work by the player-visible behavior it validates and the smallest useful slice; connect real systems as soon as their minimum contracts are available.
 
 ### Layer 0 — World foundations
 1. WS — World Time
@@ -221,7 +221,7 @@ Prefer small, explicit information contracts. Do not make a dependent system rea
 | SL | Stable IDs and serializable state snapshots from each participating system |
 | CA | Valid schemas, stable IDs and reference validation rules |
 
-These are conceptual contracts, not a prescribed class/interface architecture.
+These are conceptual contracts, not a prescribed class/interface architecture. A test harness may supply deterministic fake data through the same contract used by the real provider. Test the consumer with fake data first when useful, then verify the contract and integration against the real provider. Do not create interfaces or generic messaging frameworks solely to satisfy this document; derive the smallest boundary from a concrete player action.
 
 ## 7. First vertical slice dependency checklist
 
@@ -251,3 +251,5 @@ When adding or changing a system:
 5. If a cycle appears, look for a smaller shared contract or make one integration optional.
 6. Update the dependency table, graph and counts together.
 7. Revisit implementation order only when the new prerequisite changes what can be built independently.
+8. Record how the system can be tested alone: its test harness, required input fixtures and expected observable results.
+9. For each dependency, state the minimum contract, whether a fake is useful, and when a real integration check is required.
