@@ -1,9 +1,15 @@
-# Game Design Document
+# Game Vision
 
-**Status:** Accepted product foundation — subject to revision as implementation provides evidence  
+**Status:** Vision — a living product direction. It is expected to evolve as player journeys are explored and implementation provides evidence.  
 **Product:** Text-based fantasy life simulation / RPG  
 **Reference:** Degrees of Lewdity (DOL), for studying time-based world simulation and text presentation only  
 **Engine baseline:** Godot 4.7.2 .NET / C#
+
+## How to use this vision
+
+This document describes the intended player experience and the rules the game is exploring. It is not a frozen specification or a promise that every described system will be built. Ideas, examples and open questions remain revisable.
+
+The feature catalogue is the navigation index for candidate capabilities: [Feature Catalogue](features/FEATURE-CATALOG.md). Each feature links to its current state in the [Feature Status Register](features/FEATURE-STATUS.md). The register is authoritative for implementation status; this vision is authoritative only for the current product direction.
 
 ## 1. Product direction
 
@@ -205,4 +211,4 @@ A fake verifies the consuming system against the assumptions encoded in the fake
 
 Build a small vertical slice as soon as the minimum pieces can be connected. Do not wait for every scenario or system to be fully specified.
 
-The current feature catalogue and dependency map are exploratory drafts. They are not accepted scope, implementation commitments or evidence that all listed systems are needed. Revisit them as the player journeys and implemented slices provide evidence.
+The feature catalogue and dependency map are vision-level exploration tools, not accepted scope, implementation commitments or evidence that every listed system is needed. The [Feature Status Register](features/FEATURE-STATUS.md) records what actually exists on the default branch. Revisit the catalogue and dependency hypotheses as player journeys and implemented slices provide evidence.

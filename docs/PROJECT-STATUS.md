@@ -1,57 +1,64 @@
 # Project Status and Handoff
 
 **Project:** Text-based fantasy life simulation / RPG  
-**Status:** Product foundation accepted; first runtime foundation implemented and awaiting code review  
+**Status:** First runtime foundation implemented; first player-facing scenario is under review  
 **Last reviewed:** 2026-12-17  
-**Default branch:** main  
+**Default branch:** main
 
 ## Implemented baseline
 
-- Godot 4.7.2 .NET starter project.
-- C# project targeting .NET 10.
-- Minimal main scene and script.
+- Godot 4.7.2 .NET starter project and C# project targeting .NET 10.
+- Deterministic `WorldClock` with elapsed minutes, one-based day number, hour/minute queries and explicit minute advancement.
+- `WorldClock` rejects invalid initial time, negative advancement and arithmetic overflow; emits one time-change notification after a successful non-zero advance.
+- Deterministic checks for clock initialization, advancement, day rollover, notifications and invalid inputs.
 - Generic workflow, AI instructions, project management and QA/QC guidance.
 - Godot-specific development, testing, asset and release guides.
 - GitHub Issue/PR templates and baseline CI.
 
-No game-specific gameplay system is implemented yet.
+No player-facing gameplay scenario is merged into `main` yet.
 
-## Current design direction
+## Current product direction
 
-The product is a text-first fantasy life simulation RPG. The player enters a world that continues to operate independently, with time represented in hours and minutes. NPCs can act away from the player, pursue their own goals, interact with one another and remember meaningful events. Relationships are grounded primarily in those memories.
+The project is exploring a text-first fantasy life simulation RPG. The intended experience is a world that continues independently of the player, with time, NPC goals, relationships, memories and consequential choices.
 
-The world follows consistent rules. The player is responsible for time, preparation, health and risk; the simulation does not automatically protect them from poor decisions.
+The canonical product direction is [Game Vision](GDD.md). It is a living vision, not a frozen specification or a promise to implement every idea currently listed.
 
-See [Game Design Document](GDD.md) for the current product foundation and the first illustrative player journey.
+## Implemented feature status
+
+- **WS-01 — Clock:** Implemented on `main`. See [feature specification](features/world-time/WS-01-clock.md).
+- **WS-03 — Time Progression:** Partial on `main`; the clock can be advanced explicitly, but reusable player actions and waiting are not implemented. See [feature status](features/FEATURE-STATUS.md#ws-03-time-progression).
+- **WS-04 — World Tick:** Deferred. Time consumers own their reactions; no central tick scheduler exists.
+- All other catalogue entries remain Vision until scope is selected and implementation begins.
+
+The [Feature Status Register](features/FEATURE-STATUS.md) is the single source of truth for every feature's current status.
 
 ## Current milestone
 
-- **Milestone:** Build the first independently verifiable simulation foundation.
-- **Design reference:** The GDD now includes an everyday-life journey, a dungeon-party stress test and two identified coverage gaps.
-- **MUST:** Start with foundations that have no gameplay prerequisites and support the established player experience.
-- **SHOULD:** Connect the first foundations into a small NPC/dialogue/event slice as soon as their minimum contracts are stable.
-- **COULD:** Add further journey scenarios and refine the exploratory feature catalogue.
-- **WON'T:** Build a full map, needs/economy simulation or combat system in the first prototype.
+- **Milestone:** Connect the first authored player journey to the existing time foundation.
+- **MUST:** Verify the linear first-day scenario in [PR #6](https://github.com/TN13007/Prototype-2/pull/6), including action order, time changes and completion after sleep.
+- **SHOULD:** Use that scenario to learn what reusable action/time progression behavior is actually needed.
+- **COULD:** Refine additional player journeys and the Vision-level feature catalogue.
+- **WON'T:** Build a full map, needs/economy simulation, combat system or general-purpose quest framework as part of this narrow slice.
 
-## Canonical design documents
+## Canonical product and feature documents
 
-- [Game Design Document](GDD.md) — current product foundation and illustrative journey.
-- [Feature Catalogue](FEATURE-CATALOG.md) — exploratory draft; not accepted scope.
-- [System Dependencies and Development Order](SYSTEM-DEPENDENCIES.md) — exploratory draft; not an approved implementation roadmap.
+- [Game Vision (GDD)](GDD.md) — product direction, player experience, world rules and illustrative journeys.
+- [Feature Catalogue](features/FEATURE-CATALOG.md) — candidate capability index; not approved scope.
+- [Feature Status Register](features/FEATURE-STATUS.md) — authoritative current status for every catalogue feature.
+- [System Dependencies](SYSTEM-DEPENDENCIES.md) — candidate dependency hypotheses, not an implementation roadmap.
 
 ## Next handoff
 
-- **Next action:** Review the implementation and API in [PR #4](https://github.com/TN13007/Prototype-2/pull/4). If accepted, merge it and integrate the clock with the first concrete player action.
-- **Reason:** The standalone clock is the first runtime foundation; its next value comes from being used by an actual activity rather than growing into a general time framework.
-- **Acceptance:** Deterministic clock checks and Godot CI pass; the owner reviews the implementation, API and scope before merge.
-- **Not included yet:** NPC schedules, event triggers, calendar dates, UI and save/load integration.
+- **Next action:** Review [PR #6](https://github.com/TN13007/Prototype-2/pull/6), run the scenario in Godot and verify the displayed text, action order and time changes.
+- **Reason:** Automated checks can cover deterministic scenario progression, but only a manual playtest can confirm the UI is readable and behaves correctly in the editor/runtime.
+- **Acceptance:** WorldClock and scenario checks pass; Godot import/build/headless checks pass; manual UI playtest is recorded by the owner.
+- **Not included yet:** Branching dialogue, reusable quest authoring, NPC simulation, inventory, map, combat and save/load.
 
 ## Verification baseline
 
-| Check | Result |
+| Check | Result on `main` |
 |---|---|
-| Documentation cross-reference review | Required before PR |
-| Product decisions | Recorded in GDD; open questions remain explicit |
-| Feature catalogue / dependency map | Exploratory only; not accepted |
-| Godot import/build/headless checks | Not applicable to documentation-only changes |
-| Manual gameplay playtest | Not applicable; no gameplay implemented |
+| Deterministic WorldClock checks | Passed in [CI run for main commit `a22aa17`](https://github.com/TN13007/Prototype-2/actions/runs/50043136176) |
+| First-day scenario checks | Pending PR #6; not part of the main baseline |
+| Godot import/build/headless checks | Passed in [CI run for main commit `a22aa17`](https://github.com/TN13007/Prototype-2/actions/runs/50043136176) |
+| Manual scenario playtest | Pending owner review of PR #6 |
