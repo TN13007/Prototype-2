@@ -195,7 +195,7 @@ The following remain open:
 - The first playable journey and its final content scope.
 - The detailed setting, locations, factions, character builds and progression.
 
-## 13. Design process
+## 12. Design process
 
 Do not finalize the system catalogue, architecture or implementation roadmap from a list of imagined features.
 
