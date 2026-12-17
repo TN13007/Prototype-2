@@ -168,9 +168,7 @@ When the player dies, the game produces a summary of what they did during that r
 
 Whether the next run inherits any world history, consequences or legacy from the previous run is not decided yet.
 
-When the player dies, the game produces a summary of what they did during that run. Important NPCs — including allies and enemies — may have their reactions included in the summary. A new run then begins.
 
-Whether the next run inherits any world history, consequences or legacy from the previous run is not decided yet.
 
 ## 11. Current design boundaries
 
@@ -199,6 +197,12 @@ Do not finalize the system catalogue, architecture or implementation roadmap fro
 
 Use concrete player-journey examples to identify recurring rules. Each example should show what the player does, what other characters do independently, what changes in the world and what consequences may appear later.
 
-Implementation may begin with small foundations that have no gameplay prerequisites, provided each one supports an established world rule and can be verified independently. Build a small vertical slice as soon as the minimum pieces can be connected. Do not wait for every scenario or system to be fully specified.
+Implementation may begin with small foundations that have no gameplay prerequisites, provided each one supports an established world rule and can be verified independently. A system should have a small, deterministic test harness so its core behavior can be checked before the rest of the game exists.
+
+When a system needs information from another system that is not ready, provide that dependency through a small, explicit contract and a controllable fake or fixture. The system under test should use the same contract regardless of whether the implementation is fake or real; it should not contain special fallback branches that silently change behavior when a dependency is missing. Do not introduce an interface for every dependency: use an explicit boundary only when separate development, substitution or isolated testing makes it useful.
+
+A fake verifies the consuming system against the assumptions encoded in the fake. It does not prove that the real provider follows the same meaning or timing. Connect real systems as soon as their minimum contracts are available, then test the integration with both sides present. Keep unit tests, contract checks and integration checks distinct so failures can be located.
+
+Build a small vertical slice as soon as the minimum pieces can be connected. Do not wait for every scenario or system to be fully specified.
 
 The current feature catalogue and dependency map are exploratory drafts. They are not accepted scope, implementation commitments or evidence that all listed systems are needed. Revisit them as the player journeys and implemented slices provide evidence.
