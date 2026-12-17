@@ -77,6 +77,25 @@ class SceneTests(unittest.TestCase):
             issues = validate.validate_scene(scene, root)
             self.assertTrue(any("unknown id 'missing'" in issue for issue in issues))
 
+    def test_instanced_scene_node_is_valid(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            child_scene = root / "child.tscn"
+            child_scene.write_text(
+                '[gd_scene format=3]\n'
+                '[node name="ChildRoot" type="Node"]\n',
+                encoding="utf-8",
+            )
+            scene = root / "main.tscn"
+            scene.write_text(
+                '[gd_scene load_steps=2 format=3]\n'
+                '[ext_resource type="PackedScene" path="res://child.tscn" id="1_child"]\n'
+                '[node name="Main" type="Node"]\n'
+                '[node name="Child" parent="." instance=ExtResource("1_child")]\n',
+                encoding="utf-8",
+            )
+            self.assertEqual([], validate.validate_scene(scene, root))
+
 
 class MarkdownTests(unittest.TestCase):
     def test_relative_link_to_csharp_file_is_valid(self):

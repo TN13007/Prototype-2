@@ -99,7 +99,7 @@ def validate_scene(scene, root=ROOT):
             values=dict(ATTR.findall(match.group(1))); name=values.get("name",""); parent=values.get("parent","")
             if not name: issues.append(f"{scene.relative_to(root)}:{number}: node has no name."); continue
             if not PASCAL.fullmatch(name): issues.append(f"{scene.relative_to(root)}:{number}: node name '{name}' must use PascalCase.")
-            if not values.get("type") and "instance" not in values: issues.append(f"{scene.relative_to(root)}:{number}: node has no type or instance.")
+            if not values.get("type") and "instance=" not in match.group(1): issues.append(f"{scene.relative_to(root)}:{number}: node has no type or instance.")
             nodes.append((number,name,parent)); continue
         if line.startswith("["): issues.append(f"{scene.relative_to(root)}:{number}: unsupported or malformed section.")
     if header_count!=1: issues.append(f"{scene.relative_to(root)}: expected exactly one [gd_scene format=3] header.")
