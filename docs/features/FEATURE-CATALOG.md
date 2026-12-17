@@ -4,7 +4,7 @@
 
 This catalogue is a navigation index, not the authority for implementation status. Follow any feature ID or name to its entry in [Feature Status Register](FEATURE-STATUS.md).
 
-**Status:** Proposed baseline — estimates require validation during implementation  
+**Status:** Vision — estimates are provisional and are not commitments.  
 **Total:** 18 systems / 79 feature entries
 
 Depth describes rule complexity. Size estimates implementation scope. Content volume estimates authored data, not code. S/M/L are relative estimates, not time commitments.
