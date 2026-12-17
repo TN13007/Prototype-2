@@ -26,7 +26,7 @@ WorldClock is on main. It exposes elapsed minutes, day number, hour and minute; 
 
 **Feature document:** [WS-01 — Clock](world-time/WS-01-clock.md)
 
-**Evidence:** [Implementation](../../scripts/world_clock.cs) · [Deterministic checks](../../tests/world_clock_checks/Program.cs) · [Merged PR #4](https://github.com/TN13007/Prototype-2/pull/4)
+**Evidence:** [Implementation](../../scripts/world_clock.cs) · [Deterministic checks](../../tests/world_clock_checks/Program.cs) · [Merged PR #4](https://github.com/TN13007/Prototype-2/pull/4) · [CI on main](https://github.com/TN13007/Prototype-2/actions/runs/50043136176) — passed
 
 ### WS-02 Calendar
 
