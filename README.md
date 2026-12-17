@@ -31,11 +31,12 @@ Run from the repository root:
 ```powershell
 godot --headless --editor --path . --quit
 dotnet build Game.csproj --configuration Release
+dotnet run --project tests/world_clock_checks/world_clock_checks.csproj --configuration Release
 godot --headless --build-solutions --path . --quit
 godot --headless --path . --quit-after 3
 ```
 
-GitHub Actions runs the core import, build and startup checks. These checks do not replace manual playtesting of input, visuals, timing, collisions or gameplay feel.
+GitHub Actions runs project import, build, deterministic rule checks and startup checks. These checks do not replace manual playtesting of input, visuals, timing, collisions or gameplay feel.
 
 ## Initialize a new project
 

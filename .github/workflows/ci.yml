@@ -50,6 +50,9 @@ jobs:
       - name: Build C# project
         run: dotnet build Game.csproj --configuration Release
 
+      - name: Run deterministic world clock checks
+        run: dotnet run --project tests/world_clock_checks/world_clock_checks.csproj --configuration Release
+
       - name: Generate Godot C# solution
         run: godot --headless --build-solutions --path . --quit
 
