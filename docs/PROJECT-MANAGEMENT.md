@@ -57,16 +57,11 @@ Use this lifecycle:
 
 **Idea / discovery → Draft vision or catalogue entry → prioritization → owner-approved scope → feature specification and acceptance → implementation Issue → branch / PR → verification → status synchronization → complete or deferred.**
 
-Keep these states distinct:
-- **Draft:** exploratory or unreviewed content.
-- **Vision:** intended direction/candidate capability, not selected implementation scope.
-- **Proposed:** concrete scope awaiting owner decision.
-- **Approved:** owner accepts the scope/behavior; implementation may not have started.
-- **In progress:** tracked implementation is underway.
-- **Implemented:** present in the designated baseline, but verification may be incomplete.
-- **Verified:** acceptance evidence exists on a specific baseline/commit, including required manual acceptance.
-- **Deferred:** postponed with a reason or revisit trigger.
-- **Superseded:** replaced by a newer decision/specification.
+Keep two dimensions separate:
+
+**Document / decision maturity:** Draft (exploratory), Vision (intended direction), Proposed (awaiting owner decision), Approved (owner accepted scope), Superseded (replaced by a newer decision).
+
+**Feature implementation status:** use the exact states in the [Feature Status Register](features/FEATURE-STATUS.md): Vision, Planned, In progress, Partial, Implemented, Deferred and Removed. Do not add local synonyms or a separate “Verified” status. “Verified” describes the evidence supporting acceptance; it is not a Feature Status Register state. The register's definitions are authoritative.
 
 The [Game Vision](GDD.md) owns current product direction. The [Feature Catalogue](features/FEATURE-CATALOG.md) indexes candidate capabilities. The [Feature Status Register](features/FEATURE-STATUS.md) is authoritative for implementation status. Detailed feature documents define selected behavior and acceptance. [System Dependencies](SYSTEM-DEPENDENCIES.md) remains a provisional hypothesis, not a mandatory build order.
 
