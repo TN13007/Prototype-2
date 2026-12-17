@@ -157,7 +157,7 @@ Approval to implement is not approval to merge. Merge authorization must be expl
 ## 7. Implement — smallest complete change
 
 - Work on a dedicated issue-scoped branch; never do task work directly on the default branch.
-- Use the latest verified base, or the explicitly required stacked PR head.
+- Use the latest verified base, or the explicitly required stacked PR head. CI must also run for PRs targeting that stacked branch; do not restrict the pull-request trigger to `main` only.
 - Make the smallest complete change that satisfies the approved objective.
 - Preserve existing behavior and contracts unless the change is explicitly approved.
 - Keep each function cohesive and responsibilities close to their owner.
