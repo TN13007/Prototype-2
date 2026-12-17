@@ -2,7 +2,8 @@ using System;
 using Godot;
 
 /// <summary>
-/// Verifies that the configured main scene can instantiate its C# root script.
+/// Verifies that the configured main scene loads, instantiates its C# root,
+/// and completes the root node's ready lifecycle.
 /// </summary>
 public partial class MainSceneSmokeTest : Node
 {
@@ -22,6 +23,14 @@ public partial class MainSceneSmokeTest : Node
             }
 
             AddChild(mainInstance);
+
+            if (!mainInstance.IsInsideTree() || !mainInstance.IsNodeReady())
+            {
+                throw new InvalidOperationException(
+                    "Main scene root did not complete its scene-tree ready lifecycle."
+                );
+            }
+
             GD.Print("MAIN_SCENE_SMOKE_TEST_PASSED");
             GetTree().Quit();
         }
