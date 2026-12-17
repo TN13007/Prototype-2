@@ -1,81 +1,354 @@
 # Working Workflow
 
-This document defines the end-to-end delivery process for this Godot C# project.
+This is the canonical end-to-end workflow for this repository. It applies to the owner and coding agents. `AGENTS.md` is the mandatory entry point; `CONTRIBUTING.md` is the contributor summary. Both point here instead of duplicating this playbook.
 
-## 1. Establish context
+The workflow is deliberately proportional: trivial, reversible edits use the short path; meaningful gameplay, design, architecture or behavior changes use every relevant phase, including preview and approval gates.
 
-Before changing anything:
-- Read README.md, CONTRIBUTING.md, AGENTS.md, this file and docs/PROJECT-STATUS.md.
-- Inspect branch, worktree, latest default-branch commit, open Issues and PRs.
-- Read only relevant product, design, architecture, testing and asset documents.
-- Inspect actual scripts, scenes, resources and tests. An Issue or unmerged PR is not proof of implementation.
-- If documentation and implementation disagree, verify against project data, code, tests or runtime.
+## Operating principles
 
-## 2. Define the outcome
+- **Evidence before assumptions.** Issues and design documents describe intent; the default-branch implementation, serialized Godot data, tests and observed runtime establish what exists.
+- **Player journey first.** Prioritize the smallest change that improves or validates a meaningful player journey.
+- **Gameplay before infrastructure.** Prefer a complete vertical slice over speculative systems, broad frameworks or premature polish.
+- **Small, reviewable changes.** One coherent objective per Issue/PR where practical. Avoid unrelated cleanup and scope expansion.
+- **Owner controls product decisions and merge.** The agent owns technical investigation and execution but never silently decides product intent or merges.
+- **Honest verification.** A check proves only what it actually exercised, on the exact commit it ran against.
 
-For meaningful work, establish objective, current behavior, scope/non-goals, observable acceptance criteria, dependencies/risks and verification. Use GitHub Issues for work that needs tracking. Prioritize by player journey and risk. Do not create an Issue for every trivial edit.
+## 0. Choose the appropriate depth
 
-## 3. Plan before implementation
+For a trivial, local, reversible change (for example, correcting a typo), use a short path: inspect the target and nearby conventions → make the edit → run the proportionate check → review the diff.
 
-For work with meaningful design or technical impact, write a short Implementation Brief in the Issue or PR:
-1. Evidence about current behavior and relevant scenes/scripts/resources.
-2. Proposed responsibilities and data flow.
-3. Expected files, scenes, resources and components affected.
-4. Acceptance criteria and failure behavior.
-5. Test and documentation strategy.
-6. Risks, dependencies and migration considerations.
+For a meaningful task, use the complete sequence:
 
-Product/design documents explain what experience is intended and why. Implementation documents explain how the current system works and how to change it safely.
+**Context Check → Objective → Predict & Plan → Concept Walk → Preview → Approval Gate → Implement → Verify → Reflect → Integrate / Document / Handoff**
 
-Prefer the smallest vertical slice that proves a meaningful outcome. Avoid speculative abstractions, oversized orchestrators, duplicated documentation and unrelated cleanup.
+Do not skip a phase merely to start coding sooner. A phase may be recorded as not applicable with a reason.
 
-## 4. Branch and implement
+## 1. Context Check — repo first
 
-- Never perform task work directly on the default branch.
-- Start from the latest default branch unless a dependency requires another base.
-- Use focused branch names and coherent commits.
-- Preserve unrelated user changes.
-- Follow existing Godot/C# conventions and resource ownership.
-- Validate external input at system boundaries.
-- Add/update tests with behavior changes.
+Before editing, establish the actual state of the repository.
 
-## 5. Verify before review
+### Inspect
 
-Run focused tests, the relevant full suite, C# build, Godot resource import, headless smoke checks and applicable validators. Open the editor and manually exercise changed gameplay when automation cannot establish behavior. Inspect the final diff for scope creep, broken resource references, generated files, secrets and stale documentation.
+1. Read `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, this workflow and `docs/PROJECT-STATUS.md`.
+2. Read the active Issue, related Issues/PRs, and only the relevant product, feature, technical, testing and asset documents.
+3. Inspect the current branch, worktree status, default-branch SHA, relevant remote refs, open PRs and dependencies.
+4. Inspect project configuration, affected scripts, scenes, resources, input mappings, signal connections, tests and all relevant references.
+5. Trace the real execution path: input/event → owner/composition → state/data change → notification or handoff → presentation/consumer.
+6. Check current implementation and test evidence. Classify the behavior as implemented, partial, absent, broken or unverified.
 
-Record exact commands, commit SHA, environment and observed results. Report Passed, Failed, Blocked, Skipped or Not run. A successful build is not proof that a feature behaves correctly.
+### Rules
 
-## 6. Pull Request and integration
+- An Issue, PR description, plan, feature catalogue entry or unmerged branch is not proof that behavior exists.
+- Do not infer runtime behavior from a class name or a design diagram. Inspect callers and serialized scene/resource data.
+- If documentation conflicts with implementation, record the discrepancy and establish which source is authoritative for the question.
+- Preserve unrelated local changes. Never reset, clean, overwrite or stage unrelated user work.
+- If the local worktree cannot be inspected, say so. Do not claim it is clean.
+- Do not start from a stale base. For stacked work, identify the exact dependency PR head and verify its status/checks before branching.
+- If required context is inaccessible, report the blocker and ask only for the missing information needed to proceed.
 
-A PR explains the problem, outcome, implementation, important decisions, scope, non-goals, acceptance criteria, verification evidence, documentation changes and limitations.
+### Expected output
 
-Before merge:
-- Review the complete diff.
-- Check correctness, regressions, maintainability, security, tests, assets and documentation.
-- Resolve feedback and rerun affected checks.
-- Confirm required CI checks passed on the exact latest PR head SHA.
-- Merge only when acceptance criteria are met and repository policy permits it.
+A concise **Context Report**: repository/branch/base SHA; worktree status or limitation; relevant Issues/PRs; files and execution path inspected; current behavior with evidence; discrepancies, dependencies and unknowns.
 
-Do not silently push to, rewrite or modify the default branch. Do not bypass failing required checks.
+## 2. Objective — define the outcome
 
-## 7. Synchronize documentation and close the loop
+Before implementation, make the task answer these questions:
 
-Update canonical documents in the same PR where practical:
-- Product behavior and design decisions → design/product document.
-- Responsibilities, data flow, contracts and schemas → technical document.
-- Setup, configuration and usage → README or setup guide.
-- Testing and acceptance rules → testing guide.
-- Asset source, import and license → asset pipeline.
-- Current implemented state, blockers and next handoff → docs/PROJECT-STATUS.md.
+- **Problem:** What player/user problem or project risk are we addressing?
+- **Outcome:** What should become possible, clearer, safer or more reliable?
+- **Scope:** What is included?
+- **Non-goals:** What must not change or be built?
+- **Constraints:** Which existing behavior, contracts, platform/tool versions, assets or data must be preserved?
+- **Acceptance criteria:** What observable evidence will prove the objective is met?
+- **Dependencies:** Which work or decisions must happen first?
 
-After merge, inspect the resulting default-branch tree and merge commit, verify docs match the merged behavior, update project status and close completed Issues. Remove obsolete branches when appropriate.
+For meaningful work, keep the objective in the GitHub Issue or a linked Product/Implementation Brief. Do not turn an exploratory idea into an approved feature merely by writing it down.
 
-## 8. Learning-first mode
+Acceptance criteria describe observable results, not implementation activity. “Add a manager” is not an outcome; “the player can complete the interaction once and see its result” is.
 
-Context Check → Objective → Predict & Plan → Concept Walk → Implement → Verify → Reflect → Integrate / Document.
+## 3. Predict & Plan — reason before changing
 
-Explain code through problem → responsibility → data flow → outcome.
+Map the current behavior and proposed change before editing.
+
+Consider:
+
+- Logic breaks: invalid transitions, incorrect ordering, stale state, duplicate execution, missed notifications.
+- Feature breakage: callers, scenes, resources, input actions, UI, save data or other consumers that may stop working.
+- Regression risks: shared state, lifecycle, timing, ordering, resource ownership, error paths and nearby player journeys.
+- Edge cases: null/missing data, invalid values, boundaries, repeated input, interrupted flow, unavailable resources and completion states.
+- Dependencies: required contracts versus optional integrations.
+- Uncertainty: what is known, assumed, or must be tested before a safe decision can be made.
+
+Separate the work into:
+1. **Required:** necessary to meet acceptance criteria.
+2. **Conditional risks:** relevant only if a stated condition is true; define how to check.
+3. **Optional improvements:** useful but not required; do not silently include them.
+
+Choose the smallest implementation plan that satisfies the objective. List likely files/scenes/resources, responsibilities, data flow, failure behavior, verification and documentation impact.
+
+### Prioritization
+
+Use player journey, risk reduction, dependencies and learning value to order work. Use MoSCoW when scope needs explicit trade-offs:
+
+- **MUST:** required for this increment to meet its objective.
+- **SHOULD:** important, but the increment can still deliver without it.
+- **COULD:** useful if cost and risk remain low.
+- **WON'T (this increment):** explicitly excluded now; not necessarily rejected forever.
+
+MoSCoW is a scope tool, not a substitute for acceptance criteria or evidence. Do not label every task MUST.
+
+### Expected output
+
+A short plan and risk list. For substantial work, record them in the Issue using the [Predict & Plan template](PREDICT-PLAN-TEMPLATE.md).
+
+## 4. Concept Walk — understand before implementation
+
+Use this phase when the owner is learning the relevant system or when the change crosses meaningful concepts.
+
+Explain in this order:
+
+1. **Problem:** what behavior or limitation are we solving?
+2. **Concepts:** what existing Godot/C# concepts are involved, and why?
+3. **Ownership:** which script/scene/resource owns each responsibility?
+4. **Execution flow:** what happens first, next and last?
+5. **Data flow:** what values enter, change and leave each step?
+6. **Outcome:** what should the player or another system observe?
+
+Use a small diagram, timeline, state table or concrete execution example when it makes the flow easier to reason about. Explain unfamiliar code through **problem → responsibility → data flow → outcome**. Do not bury the decision in a large code dump.
+
+Concept Walk teaches the relevant mechanism; it does not authorize a product or architecture change.
+
+## 5. Preview — before significant implementation
+
+For significant work, do not start implementation until a preview has been presented.
+
+The preview must include:
+
+1. Current behavior, grounded in inspected code/scenes/resources.
+2. Definite bugs or logic gaps.
+3. Conditional risks and the conditions that make them relevant.
+4. Optional improvements, clearly separated from required work.
+5. The smallest viable implementation plan.
+6. Proposed code/scene/resource/contract changes, including affected callers and data flow.
+7. Verification and documentation plan.
+8. Decisions that require owner approval.
+
+A preview is a review checkpoint, not a promise that the proposed code is already implemented. If investigation disproves an assumption, update the preview before proceeding.
+
+Use the [Code Preview template](CODE-PREVIEW-TEMPLATE.md) when a durable review record is useful.
+
+## 6. Approval Gate — ask only for decisions the owner owns
+
+The agent may make small, reversible technical choices when they follow repository conventions. State important assumptions and proceed.
+
+**Owner approval is required before:**
+
+- Changing product/gameplay intent, player experience or acceptance behavior.
+- Changing a public API, event/notification contract, scene contract or cross-system data contract.
+- Changing persisted data formats, save schemas or requiring a migration.
+- Introducing a hard-to-reverse architecture, platform or dependency decision.
+- Changing established user-visible behavior outside the accepted objective.
+- Merging a PR.
+
+Do not ask for approval for every variable name, private method, local refactor or reversible implementation detail. If a decision is genuinely ambiguous and materially affects behavior or future compatibility, stop at the gate and present the alternatives and consequences.
+
+Approval to implement is not approval to merge. Merge authorization must be explicit.
+
+## 7. Implement — smallest complete change
+
+- Work on a dedicated issue-scoped branch; never do task work directly on the default branch.
+- Use the latest verified base, or the explicitly required stacked PR head. CI must also run for PRs targeting that stacked branch; do not restrict the pull-request trigger to `main` only.
+- Make the smallest complete change that satisfies the approved objective.
+- Preserve existing behavior and contracts unless the change is explicitly approved.
+- Keep each function cohesive and responsibilities close to their owner.
+- Avoid speculative abstractions, unnecessary managers/interfaces/factories/event buses, unrelated refactors, dependency changes and generated-file churn.
+- Do not hard-code scene references or couple code to incidental node-tree ordering when an existing stable ownership path is available.
+- Validate input at system boundaries and define meaningful failure behavior.
+- Add or update tests for deterministic rules and important integration boundaries.
+- Keep serialized Godot data, resource UIDs, paths and references valid.
+- Update the plan if evidence forces a scope or approach change. If that change crosses an approval gate, stop and ask first.
+
+### Git conventions
+
+Branch pattern:
+
+`<type>/<issue-number>-<kebab-case-description>`
+
+Allowed types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
+
+Use Conventional Commits, for example:
+
+- `feat: add first-day activity selection`
+- `fix: prevent duplicate time advancement`
+- `docs: clarify feature lifecycle`
+- `test: cover day rollover boundaries`
+- `refactor: simplify scenario state flow`
+- `chore: update validation tooling`
+
+Keep commits focused and meaningful. Do not bundle unrelated formatting, generated files, secrets, machine-specific paths or cleanup.
+
+## 8. Verify — prove the accepted behavior
+
+Choose checks based on the changed boundary and risk. The exact commands and automated coverage are maintained only in [Repository Validation](VALIDATION.md).
+
+### Verification levels
+
+| Level | What it can establish | Examples |
+|---|---|---|
+| Static review | Structural consistency and detectable source/data errors | Diff review, naming, references, serialized scene checks |
+| Unit | Deterministic rules in isolation | Time calculations, state transitions, validation rules |
+| Integration | Real components work together | Godot nodes, signals, resources, lifecycle, persistence boundary |
+| Smoke | A critical entry point loads/starts | Main scene instantiation, startup |
+| End-to-end | A complete accepted player journey | Start → act → observe consequence → complete |
+| Manual acceptance | Human judgment | Game feel, visual readability, timing, audio, usability |
+| Export | Target build actually runs | Exported platform build and launch |
+
+A successful compile does not prove scene composition, UI behavior, input, gameplay correctness or game feel. A headless smoke test proves only the startup path it exercises.
+
+### Result states
+
+Every reported check must use one of these states:
+
+- **Passed:** executed on the stated commit and met its expected result.
+- **Failed:** executed and did not meet its expected result.
+- **Blocked:** could not execute because of a concrete blocker.
+- **Skipped:** deliberately not run, with a reason.
+- **Not run:** no execution was attempted.
+
+Never report an unrun check as passed. Do not describe code inspection as a test.
+
+### Evidence record
+
+Record the exact branch and commit SHA, environment/tool versions, command or manual scenario, result, relevant logs/evidence and limitations. CI must be checked on the exact latest PR head SHA, not an earlier commit.
+
+For manual checks, record preconditions, steps, expected result, observed result and what was not tested.
+
+Use the [Verification Report template](VERIFICATION-REPORT-TEMPLATE.md) for substantial work.
+
+## 9. Review and repair discipline
+
+Review the final diff against the original objective and classify findings:
+
+- **Definite bug:** a concrete incorrect behavior or defect supported by code, reproduction or test evidence.
+- **Conditional risk:** a plausible failure only if a stated condition or usage pattern occurs. Name the condition and how to verify it.
+- **Optional improvement:** a maintainability, clarity or future-proofing suggestion that is not required to meet the objective.
+
+Do not present preferences as bugs. Do not inflate hypothetical risks into certain failures. Fix acceptance-blocking defects before handoff; track unrelated improvements separately.
+
+**Two-failed-repairs stop rule:** after two unsuccessful attempts to repair the same failure, stop patching. Do not keep stacking speculative changes. Report:
+1. What was attempted and the observed result of each attempt.
+2. Current assumptions and evidence.
+3. The smallest diagnostic checks that can distinguish the likely causes (logs, isolated test, resource inspection, reproduction).
+4. The exact missing data or access needed from the owner.
+
+Then wait for that evidence before attempting another repair.
+
+## 10. Reflect — compare result with intent
+
+After verification, ask:
+
+- Does the change solve the original player/user problem?
+- Did it introduce complexity that the objective does not need?
+- Which assumptions were confirmed or disproved?
+- What did the tests prove, and what remains unverified?
+- Did implementation reveal a product/design question?
+- Is follow-up work genuinely necessary, or can it wait?
+
+Record learning and follow-up only when useful. Do not invent extra scope or turn every observation into a new Issue.
+
+## 11. Integrate / Document / Handoff
+
+Before opening or updating a PR:
+
+- Review the complete diff, changed paths and commit history.
+- Confirm the branch is correctly based/stacked and the Issue link is accurate.
+- Ensure acceptance criteria and non-goals are reflected in the PR.
+- Update affected canonical documents in the same PR where practical.
+- Run the repository validation and relevant focused checks.
+- Verify CI on the exact latest PR head SHA.
+- Report limitations and outstanding manual acceptance clearly.
+
+A PR must describe problem, outcome, implementation, scope/non-goals, important decisions, acceptance criteria, risk classification, verification evidence, documentation impact and remaining limitations.
+
+After merge, when explicitly authorized:
+
+1. Inspect the resulting default-branch tree and merge commit.
+2. Confirm the merged files and behavior match the reviewed PR.
+3. Synchronize project status and feature status with verified evidence.
+4. Close completed Issues and update dependent work.
+5. Remove obsolete branches when appropriate.
+6. Provide a concise handoff: completed, verified, not verified, remaining risks and next action.
+
+The owner reviews and explicitly authorizes every merge. Do not self-merge, even when CI is green.
+
+## Project planning and documentation lifecycle
+
+The project documents have distinct authority:
+
+| Document | Authority |
+|---|---|
+| [Game Vision / GDD](GDD.md) | Current intended player experience and product direction; living and revisable |
+| [Feature Catalogue](features/FEATURE-CATALOG.md) | Index of candidate capabilities; not an approval or implementation promise |
+| [Feature Status Register](features/FEATURE-STATUS.md) | Single source of truth for implementation status and evidence |
+| Feature specification | Scope, behavior, rules, examples and acceptance for one selected feature |
+| [System Dependencies](SYSTEM-DEPENDENCIES.md) | Provisional dependency hypotheses; not a mandatory roadmap |
+| Technical documentation | Actual responsibilities, execution/data flow, contracts, schemas and constraints |
+| [Project Status](PROJECT-STATUS.md) | Verified current baseline, blockers, milestone and next handoff |
+| [Project Management](PROJECT-MANAGEMENT.md) | Work-item, prioritization and feature lifecycle conventions |
+
+### Keep document maturity separate from implementation status
+
+These are two different dimensions and must not be mixed.
+
+**Document / decision maturity:**
+- **Draft:** exploratory content, open questions or an unreviewed proposal. It may change freely.
+- **Vision:** intended product direction or candidate capability, not selected implementation scope.
+- **Proposed:** a concrete scope awaiting owner decision.
+- **Approved:** the owner has accepted the product scope/behavior for implementation. This does not mean implementation has started.
+- **Superseded:** replaced by a newer decision/specification; retain a link to the replacement.
+
+**Feature implementation status:** use only the vocabulary defined in the [Feature Status Register](features/FEATURE-STATUS.md):
+- **Vision:** candidate capability without an implementation commitment.
+- **Planned:** selected with an agreed outcome and acceptance criteria; work has not started.
+- **In progress:** implementation is underway on a tracked branch/PR.
+- **Partial:** some behavior exists on the default branch, but completion intent is not met.
+- **Implemented:** defined behavior is merged into the default branch and relevant verification evidence is recorded.
+- **Deferred:** deliberately postponed.
+- **Removed:** no longer part of the current vision.
+
+“Verified” describes the evidence level for acceptance; it is not an additional Feature Status Register state. Do not mark a feature Implemented based on a draft, Issue or unmerged PR. Keep the register's definitions authoritative and link each status claim to evidence in the relevant merged baseline.
+
+### Feature lifecycle
+
+**Idea / discovery → Draft vision or feature entry → prioritization → owner-approved scope → feature specification and acceptance → Issue / branch → implementation → verification → status synchronization → completion or deferment.**
+
+Keep the Feature Catalogue concise and link each selected feature to its detailed specification and implementation tracking. Do not write detailed specifications for every speculative idea. A draft document is normal during exploration; approval is needed only when committing to scope or changing product direction.
+
+### Documentation synchronization
+
+At planning time, identify which documents could be affected. During implementation, update only the authoritative documents that the change actually alters. Before handoff, ensure status claims match the verified baseline. After merge, synchronize project status and feature status before dependent work relies on them.
+
+## Definition of Ready
+
+A meaningful task is ready when the problem/outcome, scope/non-goals, observable acceptance criteria, relevant context, important risks/dependencies and proportionate verification plan are clear. Product/contract decisions that require the owner are identified.
 
 ## Definition of Done
 
-A tracked task is done when acceptance criteria are met; relevant checks pass or accepted gaps are recorded; required manual verification is complete or explicitly outstanding; the diff is focused and reviewed; documentation is synchronized; and the PR is merged and Issue closed when GitHub tracking is used.
+A tracked task is done when accepted criteria are met; the diff is focused and reviewed; relevant checks have honest results; required manual acceptance is complete or explicitly outstanding; canonical docs/status are synchronized; CI is green on the exact latest PR head; and the owner has authorized merge. GitHub-tracked work is closed only after the agreed integration and handoff are complete.
+
+## Templates
+
+Use templates proportionally; do not force a large report for a trivial change.
+
+- [Product Brief](PRODUCT-BRIEF-TEMPLATE.md)
+- [Context Check Report](CONTEXT-CHECK-TEMPLATE.md)
+- [Implementation Brief](IMPLEMENTATION-BRIEF-TEMPLATE.md)
+- [Predict & Plan](PREDICT-PLAN-TEMPLATE.md)
+- [Code Preview](CODE-PREVIEW-TEMPLATE.md)
+- [Verification Report](VERIFICATION-REPORT-TEMPLATE.md)
+- [Reflect & Handoff](REFLECT-HANDOFF-TEMPLATE.md)
+- Pull Request: [repository PR template](../.github/PULL_REQUEST_TEMPLATE.md)
+
+## Automated validation
+
+Use the single local command and rely on [Repository Validation](VALIDATION.md) for its exact scope, requirements and limitations. Do not duplicate its command list in this workflow or claim that automated checks replace manual acceptance.

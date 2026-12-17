@@ -29,7 +29,7 @@ The first-day scenario proposed in [PR #6](https://github.com/TN13007/Prototype-
 
 ## Evidence
 
-- [WorldClock implementation](../../../scripts/world_clock.cs)
+- [WorldClock implementation](../../../scripts/WorldClock.cs)
 - [WorldClock deterministic checks](../../../tests/world_clock_checks/Program.cs)
 - [Open first-day scenario PR #6](https://github.com/TN13007/Prototype-2/pull/6)
 

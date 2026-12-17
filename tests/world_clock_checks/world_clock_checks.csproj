@@ -7,6 +7,6 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../scripts/world_clock.cs" Link="WorldClock.cs" />
+    <Compile Include="../../scripts/WorldClock.cs" Link="WorldClock.cs" />
   </ItemGroup>
 </Project>

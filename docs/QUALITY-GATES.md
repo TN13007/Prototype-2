@@ -1,6 +1,6 @@
 # Quality Gates
 
-Quality gates are evidence requirements, not a fixed list of tools.
+Quality gates are evidence requirements, not a fixed list of tools. The end-to-end process that applies them is defined in [Working Workflow](WORKFLOW.md).
 
 ## QA and QC
 
@@ -11,35 +11,56 @@ QA starts before implementation; QC produces evidence about a specific change or
 
 ## Definition of Ready
 
-A work item is ready when its outcome, scope, non-goals and observable acceptance criteria are clear; important dependencies and decisions are known; and a proportionate verification plan exists.
+A meaningful work item is ready when its outcome, scope, non-goals and observable acceptance criteria are clear; relevant context and important dependencies are understood; owner decisions are identified; and a proportionate verification plan exists.
 
 ## Definition of Done
 
-A tracked change is done when acceptance criteria are met; relevant automated checks pass or gaps are explicitly accepted; required manual acceptance is recorded; the diff is focused and reviewed; canonical documentation is synchronized; and the PR is merged and Issue closed when GitHub tracking is used.
+A tracked change is done when accepted criteria are met; relevant checks have honest results; required manual acceptance is complete or explicitly outstanding; the diff is focused and reviewed; canonical documentation is synchronized; CI is green on the exact latest PR head; and the owner has authorized merge.
 
 ## Verification levels
 
 | Level | Establishes | Examples |
 |---|---|---|
+| Static | Detectable structural/source/data consistency | Diff review, naming, references, serialized scene checks |
 | Unit | Deterministic rules in isolation | Pure C# calculations, validators, state rules |
-| Integration | Real collaborating components | Scene composition, resource loading, persistence boundary |
+| Integration | Real collaborating components | Scene composition, signals, resource loading, persistence boundary |
 | Contract | Compatibility with a defined interface/data format | Save schema, resource contract |
 | End-to-end | A complete player journey | Enter area → interact → receive result |
-| Smoke | Critical entry point starts | Import, main scene startup, exported build startup |
+| Smoke | A critical entry point starts | Import, main scene startup, exported build startup |
 | Manual acceptance | Human judgment | Input feel, visual readability, timing, animation, audio |
 
 Choose levels by risk. Do not add tests merely to increase test count.
 
 ## Risk-based test design
 
-Consider normal behavior, invalid/missing/unavailable input, boundaries, state invariants, regression cases and meaningful combinations of conditions. A test should fail when the intended behavior breaks.
+Consider normal behavior, invalid/missing/unavailable input, boundaries, state invariants, repeated or interrupted actions, regression cases and meaningful combinations of conditions. A test should fail when intended behavior breaks.
+
+## Review classification
+
+- **Definite bug:** concrete incorrect behavior supported by evidence.
+- **Conditional risk:** failure is plausible only under a named condition; state how to check it.
+- **Optional improvement:** useful but not required to meet the accepted objective.
+
+Do not present preferences as bugs or hypothetical risks as certain failures.
 
 ## Bug triage
 
 Severity describes impact; Priority describes urgency. A reproducible bug includes version/commit, platform, steps, expected and actual behavior, evidence and affected player journey. Track uncertain reproduction as an investigation rather than inventing a cause.
 
-## Evidence
+## Evidence and result states
 
-Record commit SHA, branch, exact command or manual scenario, Godot/.NET versions, platform, result, logs/screenshots and remaining limitations. Distinguish Passed, Failed, Blocked, Skipped and Not run.
+Record exact branch and commit SHA, environment/tool versions, command or manual scenario, result, relevant logs/evidence and remaining limitations.
 
-A headless startup test does not prove interactive gameplay, visual quality or game feel. See docs/GODOT-TESTING.md.
+Use only these result states:
+
+- **Passed:** executed on the stated commit and met the expected result.
+- **Failed:** executed and did not meet the expected result.
+- **Blocked:** could not execute because of a concrete blocker.
+- **Skipped:** deliberately not run, with a reason.
+- **Not run:** no execution was attempted.
+
+A headless startup test does not prove interactive gameplay, visual quality or game feel. A successful compile is not proof of gameplay correctness.
+
+## Automated validation
+
+[Repository Validation](VALIDATION.md) is the single source of truth for the unified command, prerequisites, coverage and limitations. Do not duplicate its detailed command list here. CI must pass on the exact latest PR head SHA; manual acceptance remains separate.
