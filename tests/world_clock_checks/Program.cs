@@ -20,7 +20,7 @@ internal static class Program
             TestFirstDayScenarioKeepsActionsLinear();
             TestFirstDayScenarioCompletesAfterSleep();
 
-            Console.WriteLine("All WorldClock checks passed.");
+            Console.WriteLine("All deterministic checks passed.");
             return 0;
         }
         catch (Exception exception)
@@ -222,7 +222,7 @@ internal static class Program
         }
 
         AssertEqual(true, scenario.IsComplete, "Scenario completion state");
-        AssertEqual(null, scenario.CurrentActionLabel, "Action after scenario completion");
+        AssertEqual<string?>(null, scenario.CurrentActionLabel, "Action after scenario completion");
         AssertEqual(
             "Bạn đã đi ngủ. Kịch bản hoàn thành!",
             scenario.CurrentText,
