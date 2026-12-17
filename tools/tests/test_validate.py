@@ -13,10 +13,10 @@ import validate
 
 class BranchTests(unittest.TestCase):
     def test_valid_issue_branch(self):
-        self.assertEqual([], validate.validate_branch("feat/12-first-day-scenario"))
+        self.assertEqual([], validate.validate_branch_name("feat/12-first-day-scenario"))
 
     def test_branch_requires_issue_number(self):
-        self.assertTrue(validate.validate_branch("feat/first-day-scenario"))
+        self.assertTrue(validate.validate_branch_name("feat/first-day-scenario"))
 
 
 class PathTests(unittest.TestCase):
