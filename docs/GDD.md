@@ -1,6 +1,6 @@
 # Game Design Document
 
-**Status:** Working foundation — product-owner review in progress  
+**Status:** Accepted product foundation — subject to revision as implementation provides evidence  
 **Product:** Text-based fantasy life simulation / RPG  
 **Reference:** Degrees of Lewdity (DOL), for studying time-based world simulation and text presentation only  
 **Engine baseline:** Godot 4.7.2 .NET / C#
