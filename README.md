@@ -62,6 +62,13 @@ GitHub Actions runs project import, build, deterministic rule checks and startup
 
 Remove unused placeholder directories after initialization. Do not create empty architecture layers to match this diagram.
 
+## Product vision and feature tracking
+
+- [Game Vision (GDD)](docs/GDD.md)
+- [Feature Catalogue](docs/features/FEATURE-CATALOG.md)
+- [Feature Status Register](docs/features/FEATURE-STATUS.md)
+- [Candidate System Dependencies](docs/SYSTEM-DEPENDENCIES.md)
+
 ## Canonical documents
 
 - [Working Workflow](docs/WORKFLOW.md)
