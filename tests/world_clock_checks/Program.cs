@@ -16,6 +16,9 @@ internal static class Program
             TestNegativeInitialMinute();
             TestNegativeAdvance();
             TestOverflowDoesNotChangeTimeOrNotify();
+            TestFirstDayScenarioStartsAtWakeUp();
+            TestFirstDayScenarioKeepsActionsLinear();
+            TestFirstDayScenarioCompletesAfterSleep();
 
             Console.WriteLine("All WorldClock checks passed.");
             return 0;
@@ -162,6 +165,77 @@ internal static class Program
 
         AssertEqual(long.MaxValue, clock.TotalMinutes, "Time after rejected overflow");
         AssertEqual(1, notificationCount, "Notification count after rejected overflow");
+    }
+
+    private static void TestFirstDayScenarioStartsAtWakeUp()
+    {
+        WorldClock clock = new(7, 0);
+        FirstDayScenario scenario = new(clock);
+
+        AssertEqual(false, scenario.IsComplete, "Scenario initial completion state");
+        AssertEqual(
+            "Bạn đã thức dậy. Một ngày mới bắt đầu. Mẹ đã chuẩn bị bữa sáng.",
+            scenario.CurrentText,
+            "Scenario initial text"
+        );
+        AssertEqual("Ăn sáng", scenario.CurrentActionLabel, "Scenario initial action");
+        AssertEqual(7, clock.Hour, "Scenario initial hour");
+        AssertEqual(0, clock.Minute, "Scenario initial minute");
+    }
+
+    private static void TestFirstDayScenarioKeepsActionsLinear()
+    {
+        WorldClock clock = new(7, 0);
+        FirstDayScenario scenario = new(clock);
+
+        scenario.SelectCurrentAction();
+        AssertEqual("Luyện kiếm", scenario.CurrentActionLabel, "Action after breakfast");
+        AssertEqual(7, clock.Hour, "Hour after breakfast");
+        AssertEqual(30, clock.Minute, "Minute after breakfast");
+
+        scenario.SelectCurrentAction();
+        AssertEqual("Trò chuyện với mẹ", scenario.CurrentActionLabel, "Action after training");
+
+        scenario.SelectCurrentAction();
+        AssertEqual("Nhận lời mẹ", scenario.CurrentActionLabel, "Action after talking to mother");
+        AssertEqual(10, clock.Hour, "Hour after talking to mother");
+        AssertEqual(45, clock.Minute, "Minute after talking to mother");
+
+        scenario.SelectCurrentAction();
+        AssertEqual(
+            "Đi hái thảo dược",
+            scenario.CurrentActionLabel,
+            "Gathering action after accepting mother's request"
+        );
+        AssertEqual(10, clock.Hour, "Hour after accepting request");
+        AssertEqual(45, clock.Minute, "Minute after accepting request");
+    }
+
+    private static void TestFirstDayScenarioCompletesAfterSleep()
+    {
+        WorldClock clock = new(7, 0);
+        FirstDayScenario scenario = new(clock);
+
+        while (!scenario.IsComplete)
+        {
+            scenario.SelectCurrentAction();
+        }
+
+        AssertEqual(true, scenario.IsComplete, "Scenario completion state");
+        AssertEqual(null, scenario.CurrentActionLabel, "Action after scenario completion");
+        AssertEqual(
+            "Bạn đã đi ngủ. Kịch bản hoàn thành!",
+            scenario.CurrentText,
+            "Scenario completion text"
+        );
+        AssertEqual(2L, clock.DayNumber, "Day after sleeping");
+        AssertEqual(3, clock.Hour, "Hour after sleeping");
+        AssertEqual(0, clock.Minute, "Minute after sleeping");
+
+        AssertThrows<InvalidOperationException>(
+            scenario.SelectCurrentAction,
+            "A completed scenario must not accept another action."
+        );
     }
 
     private static void AssertThrows<TException>(Action action, string failureMessage)
