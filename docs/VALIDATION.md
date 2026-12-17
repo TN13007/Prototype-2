@@ -36,3 +36,5 @@ The scene validator checks common serialized structure errors, resource declarat
 The Markdown validator checks ordinary inline relative links and GitHub-style heading anchors. It does not parse every Markdown extension or reference-link syntax.
 
 A successful headless smoke test proves that the main scene's C# root script can be instantiated. It does not prove UI quality, gameplay feel or the complete player journey. Those still require manual acceptance.
+
+Markdown relative links may target any existing repository file; heading-anchor validation applies only when the target is a Markdown file.
