@@ -1,11 +1,9 @@
 # Project Status and Handoff
 
-> Replace placeholders before treating the repository as initialized. This is the single living status and handoff document.
-
-**Project:** Godot C# Template  
-**Status:** Template / Active  
-**Last reviewed:** YYYY-MM-DD  
-**Default branch:** main
+**Project:** Text-based fantasy life simulation / RPG  
+**Status:** Product foundation accepted; first runtime foundation implemented and awaiting code review  
+**Last reviewed:** 2026-12-17  
+**Default branch:** main  
 
 ## Implemented baseline
 
@@ -16,33 +14,44 @@
 - Godot-specific development, testing, asset and release guides.
 - GitHub Issue/PR templates and baseline CI.
 
+No game-specific gameplay system is implemented yet.
+
+## Current design direction
+
+The product is a text-first fantasy life simulation RPG. The player enters a world that continues to operate independently, with time represented in hours and minutes. NPCs can act away from the player, pursue their own goals, interact with one another and remember meaningful events. Relationships are grounded primarily in those memories.
+
+The world follows consistent rules. The player is responsible for time, preparation, health and risk; the simulation does not automatically protect them from poor decisions.
+
+See [Game Design Document](GDD.md) for the current product foundation and the first illustrative player journey.
+
 ## Current milestone
 
-- **Milestone:** Initial template validation
-- **MUST:** Clone, import, build and launch successfully.
-- **SHOULD:** Add target-platform export presets when a project chooses its target.
-- **COULD:** Add test framework after deterministic gameplay logic exists.
-- **WON'T:** Prescribe a gameplay architecture or ship sample game systems.
+- **Milestone:** Build the first independently verifiable simulation foundation.
+- **Design reference:** The GDD now includes an everyday-life journey, a dungeon-party stress test and two identified coverage gaps.
+- **MUST:** Start with foundations that have no gameplay prerequisites and support the established player experience.
+- **SHOULD:** Connect the first foundations into a small NPC/dialogue/event slice as soon as their minimum contracts are stable.
+- **COULD:** Add further journey scenarios and refine the exploratory feature catalogue.
+- **WON'T:** Build a full map, needs/economy simulation or combat system in the first prototype.
 
-## Verification baseline
+## Canonical design documents
 
-| Check | Command / evidence | Result |
-|---|---|---|
-| Godot import | `godot --headless --editor --path . --quit` | Not run in this environment |
-| C# build | `dotnet build Game.csproj --configuration Release` | Not run in this environment |
-| Godot solution build | `godot --headless --build-solutions --path . --quit` | Not run in this environment |
-| Main scene smoke | `godot --headless --path . --quit-after 3` | Not run in this environment |
-| Manual editor/playtest | Open main scene and run | Not run in this environment |
-
-## Known limitations
-
-- Export presets and export templates are not included because target platforms are project-specific.
-- No unit-test framework is preconfigured; add one when there is meaningful deterministic logic to test.
-- CI headless checks do not verify input feel, visual quality, animation, audio or interactive gameplay.
+- [Game Design Document](GDD.md) — current product foundation and illustrative journey.
+- [Feature Catalogue](FEATURE-CATALOG.md) — exploratory draft; not accepted scope.
+- [System Dependencies and Development Order](SYSTEM-DEPENDENCIES.md) — exploratory draft; not an approved implementation roadmap.
 
 ## Next handoff
 
-- **Next action:** Clone the template with Godot 4.7.2 .NET and run the four validation commands in README.
-- **Reason:** Confirm the exact engine/.NET combination on a real editor installation.
-- **Acceptance:** Import, build, solution generation and main-scene smoke all pass; manual editor launch is clean.
-- **Owner decision required:** Choose export platform(s) when the project needs release packaging.
+- **Next action:** Review the implementation and API in [PR #4](https://github.com/TN13007/Prototype-2/pull/4). If accepted, merge it and integrate the clock with the first concrete player action.
+- **Reason:** The standalone clock is the first runtime foundation; its next value comes from being used by an actual activity rather than growing into a general time framework.
+- **Acceptance:** Deterministic clock checks and Godot CI pass; the owner reviews the implementation, API and scope before merge.
+- **Not included yet:** NPC schedules, event triggers, calendar dates, UI and save/load integration.
+
+## Verification baseline
+
+| Check | Result |
+|---|---|
+| Documentation cross-reference review | Required before PR |
+| Product decisions | Recorded in GDD; open questions remain explicit |
+| Feature catalogue / dependency map | Exploratory only; not accepted |
+| Godot import/build/headless checks | Not applicable to documentation-only changes |
+| Manual gameplay playtest | Not applicable; no gameplay implemented |
