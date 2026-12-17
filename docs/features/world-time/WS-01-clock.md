@@ -56,6 +56,7 @@ Sources:
 - [Implementation](../../../scripts/world_clock.cs)
 - [Deterministic checks](../../../tests/world_clock_checks/Program.cs)
 - [Merged PR #4](https://github.com/TN13007/Prototype-2/pull/4)
+- [CI run on the merged main commit](https://github.com/TN13007/Prototype-2/actions/runs/50043136176) — passed
 
 ## Completion boundary
 
