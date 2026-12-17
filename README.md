@@ -31,6 +31,7 @@ Run from the repository root:
 ```powershell
 godot --headless --editor --path . --quit
 dotnet build Game.csproj --configuration Release
+dotnet run --project tests/world_clock_checks/world_clock_checks.csproj --configuration Release
 godot --headless --build-solutions --path . --quit
 godot --headless --path . --quit-after 3
 ```
