@@ -1,6 +1,6 @@
 # WS-03 — Time Progression
 
-**Status:** Partial on `main`  
+**Status:** Partial on `main`; integration in progress in [PR #14](https://github.com/TN13007/Prototype-2/pull/14)  
 **Feature group:** WS — World Time
 
 ## Intended capability
@@ -13,7 +13,7 @@ This is a vision-level completion intent. The exact action model and its ownersh
 
 The `WorldClock` exposes `AdvanceMinutes(long)`, allowing a caller to advance elapsed time explicitly. This is the low-level capability needed by progression, but it does not itself define player actions, waiting, costs or action resolution.
 
-The first-day scenario proposed in [PR #6](https://github.com/TN13007/Prototype-2/pull/6) attaches fixed durations to authored linear steps. That PR is open and remains outside the `main` baseline; it must not be treated as implemented until merged and verified.
+The first-day scenario from the older [PR #6](https://github.com/TN13007/Prototype-2/pull/6) has been reconciled onto the current baseline in [PR #14](https://github.com/TN13007/Prototype-2/pull/14). PR #14 remains open and outside the `main` baseline; it must not be treated as implemented until merged and verified.
 
 ## Not implemented on main
 
@@ -31,7 +31,7 @@ The first-day scenario proposed in [PR #6](https://github.com/TN13007/Prototype-
 
 - [WorldClock implementation](../../../scripts/WorldClock.cs)
 - [WorldClock deterministic checks](../../../tests/world_clock_checks/Program.cs)
-- [Open first-day scenario PR #6](https://github.com/TN13007/Prototype-2/pull/6)
+- [Replacement first-day scenario PR #14](https://github.com/TN13007/Prototype-2/pull/14)
 
 ## Completion boundary
 
