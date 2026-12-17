@@ -296,19 +296,27 @@ The project documents have distinct authority:
 | [Project Status](PROJECT-STATUS.md) | Verified current baseline, blockers, milestone and next handoff |
 | [Project Management](PROJECT-MANAGEMENT.md) | Work-item, prioritization and feature lifecycle conventions |
 
-### Status vocabulary
+### Keep document maturity separate from implementation status
 
+These are two different dimensions and must not be mixed.
+
+**Document / decision maturity:**
 - **Draft:** exploratory content, open questions or an unreviewed proposal. It may change freely.
-- **Vision:** intended product direction or candidate capability, not yet selected for implementation.
+- **Vision:** intended product direction or candidate capability, not selected implementation scope.
 - **Proposed:** a concrete scope awaiting owner decision.
-- **Approved:** owner has accepted the scope/behavior for implementation; this does not mean it is implemented.
-- **In progress:** implementation work is underway on a tracked branch/Issue.
-- **Implemented:** code/content is present in the designated baseline, but verification may still be incomplete.
-- **Verified:** acceptance criteria have evidence on a specific commit/build and required manual acceptance is recorded.
-- **Deferred:** intentionally postponed; record the reason or trigger for revisiting.
+- **Approved:** the owner has accepted the product scope/behavior for implementation. This does not mean implementation has started.
 - **Superseded:** replaced by a newer decision/specification; retain a link to the replacement.
 
-Do not label a feature Implemented or Verified because a draft, Issue or unmerged PR describes it. The Feature Status Register must point to evidence in the relevant merged baseline.
+**Feature implementation status:** use only the vocabulary defined in the [Feature Status Register](features/FEATURE-STATUS.md):
+- **Vision:** candidate capability without an implementation commitment.
+- **Planned:** selected with an agreed outcome and acceptance criteria; work has not started.
+- **In progress:** implementation is underway on a tracked branch/PR.
+- **Partial:** some behavior exists on the default branch, but completion intent is not met.
+- **Implemented:** defined behavior is merged into the default branch and relevant verification evidence is recorded.
+- **Deferred:** deliberately postponed.
+- **Removed:** no longer part of the current vision.
+
+“Verified” describes the evidence level for acceptance; it is not an additional Feature Status Register state. Do not mark a feature Implemented based on a draft, Issue or unmerged PR. Keep the register's definitions authoritative and link each status claim to evidence in the relevant merged baseline.
 
 ### Feature lifecycle
 
