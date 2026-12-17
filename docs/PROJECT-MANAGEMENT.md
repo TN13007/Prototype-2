@@ -1,6 +1,6 @@
 # Project Management
 
-Use GitHub Issues and Projects as the operational source of truth. Keep the process lightweight.
+Use GitHub Issues and Projects as the operational source of truth. Keep the process lightweight. The complete execution sequence is in [Working Workflow](WORKFLOW.md).
 
 ## Work item types
 
@@ -35,10 +35,52 @@ Use native GitHub Issue types, parent/sub-issue relationships and milestones whe
 
 ## Backlog and triage
 
-Prioritize by player journey, risk reduction and dependencies. Split oversized Issues. Add a Spike when an important assumption is unknown. Close duplicates and obsolete requests. Reassess priority when evidence or scope changes.
+Prioritize by player journey, risk reduction, dependencies and learning value. Split oversized Issues. Add a time-boxed Spike when an important assumption is unknown. Close duplicates and obsolete requests. Reassess priority when evidence or scope changes.
 
 Keep Severity separate from Priority:
 - Severity: Blocker, Critical, Major, Minor, Trivial.
 - Priority: Critical, High, Medium, Low.
 
-Review active work regularly. Update docs/PROJECT-STATUS.md with verified progress, blockers and the next handoff. Do not add sprint ceremonies or velocity tracking unless coordination needs justify them.
+### MoSCoW scope
+
+Use MoSCoW when an increment needs explicit scope trade-offs:
+- **MUST:** required to meet this increment's objective.
+- **SHOULD:** important, but not essential for the increment to deliver.
+- **COULD:** useful if time/risk remain acceptable.
+- **WON'T (this increment):** deliberately excluded now, without implying permanent rejection.
+
+Do not use MoSCoW as a substitute for priority, acceptance criteria or owner approval. Keep the list short and tied to one outcome.
+
+## Product and feature lifecycle
+
+Use this lifecycle:
+
+**Idea / discovery → Draft vision or catalogue entry → prioritization → owner-approved scope → feature specification and acceptance → implementation Issue → branch / PR → verification → status synchronization → complete or deferred.**
+
+Keep two dimensions separate:
+
+**Document / decision maturity:** Draft (exploratory), Vision (intended direction), Proposed (awaiting owner decision), Approved (owner accepted scope), Superseded (replaced by a newer decision).
+
+**Feature implementation status:** use the exact states in the [Feature Status Register](features/FEATURE-STATUS.md): Vision, Planned, In progress, Partial, Implemented, Deferred and Removed. Do not add local synonyms or a separate “Verified” status. “Verified” describes the evidence supporting acceptance; it is not a Feature Status Register state. The register's definitions are authoritative.
+
+The [Game Vision](GDD.md) owns current product direction. The [Feature Catalogue](features/FEATURE-CATALOG.md) indexes candidate capabilities. The [Feature Status Register](features/FEATURE-STATUS.md) is authoritative for implementation status. Detailed feature documents define selected behavior and acceptance. [System Dependencies](SYSTEM-DEPENDENCIES.md) remains a provisional hypothesis, not a mandatory build order.
+
+A draft is normal during exploration. Do not write full specifications for every idea. Create a detailed feature specification when the feature is selected for meaningful planning. Link catalogue entries to detailed specifications and implementation Issues/PRs where applicable.
+
+## Documentation synchronization
+
+During planning, identify likely documentation impact. Update the authoritative document in the same PR where practical:
+- Product intent/player experience → Game Vision or Product Brief.
+- Candidate capability index → Feature Catalogue.
+- Actual implementation state/evidence → Feature Status Register.
+- One feature's approved rules/acceptance → its feature specification.
+- Responsibilities, execution/data flow, contracts and schemas → technical documentation.
+- Setup and usage → README or setup guide.
+- Verification rules → testing/quality documentation.
+- Current baseline, blockers and next handoff → Project Status.
+
+After merge, verify the docs against the merged tree and update status before dependent work relies on them. Do not mark unmerged work as implemented.
+
+## Review cadence
+
+Review active work and the next player journey regularly. Update [Project Status](PROJECT-STATUS.md) with verified progress, blockers and the next handoff. Do not add sprint ceremonies or velocity tracking unless coordination needs justify them.
