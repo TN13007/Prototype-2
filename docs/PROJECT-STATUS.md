@@ -1,10 +1,9 @@
 # Project Status and Handoff
 
 **Project:** Text-based fantasy life simulation / RPG  
-**Status:** Product foundation established; first runtime foundation implemented and awaiting code review  
+**Status:** Product foundation accepted; first runtime foundation implemented and awaiting code review  
 **Last reviewed:** 2026-12-17  
 **Default branch:** main  
-**Design branch:** docs/1-gdd-dependency-map
 
 ## Implemented baseline
 
