@@ -1,184 +1,154 @@
 # Game Design Document
 
-**Status:** Proposed baseline — requires product-owner review  
-**Product:** Simulation + Narrative text game  
-**Reference:** Degrees of Lewdity (DOL), for structural/gameplay study only  
-**Engine baseline:** Godot 4.7.2 .NET / C#  
-**Scope:** Initial product definition, not a final content specification
+**Status:** Working foundation — product-owner review in progress  
+**Product:** Text-based fantasy life simulation / RPG  
+**Reference:** Degrees of Lewdity (DOL), for studying time-based world simulation and text presentation only  
+**Engine baseline:** Godot 4.7.2 .NET / C#
 
 ## 1. Product direction
 
-Build a text-first game in which the player inhabits a persistent simulated world. NPCs have their own states and activities; time advances; locations and social relationships matter; events emerge from both authored scenarios and world conditions. The player experiences the world primarily through descriptions, dialogue, choices and consequences.
+A text-based life simulation RPG set in a modern fantasy world where ordinary life coexists with cultivation, nobles, hunters and gods.
 
-The intended combination is:
-- **Simulation:** world time, locations, NPC activity, needs, schedules and relationships continue to evolve.
-- **Narrative:** the player observes and influences that world through interactions, dialogue, events and consequential choices.
+The player creates a character and enters a world that already has its own people, routines, relationships and events. The game is experienced through descriptions, dialogue, choices, activities and turn-based encounters. There is no single mandatory life path: the player may study, work, train, hunt, cultivate, explore or remain close to family and community.
 
-DOL is a reference for the relationship between world simulation, player state, NPCs, events and text presentation. It is not a requirement to reproduce its setting, tone, content or every mechanic.
+The player begins at age 20. Character creation may define appearance, attributes, resources, housing and background. Initial background examples include living with both parents, living with only one parent, or being an orphan raised by a church. Family members and other important NPCs have their own wishes, secrets and daily lives.
 
-## 2. Player experience
+Content boundaries:
+- All characters are adults (18+).
+- No sexual content.
+- No card-based gameplay.
 
-The player should be able to:
-1. Understand where they are, what time it is and what is happening nearby.
-2. Choose an action, destination or person to interact with.
-3. See relevant requirements before committing to an action.
-4. Spend time and/or resources when the action resolves.
-5. Observe changes to the player, NPCs, relationships and world.
-6. Encounter authored or emergent events resulting from those changes.
-7. Make choices whose consequences can persist beyond the current scene.
-8. Save and resume a coherent world state.
+## 2. Intended player experience
 
-## 3. Core gameplay loop
+The player should feel that:
+- They are living inside a world, not selecting scenes from a story that waits for them.
+- Time matters. Activities take time, and the world continues while the player is occupied elsewhere.
+- NPCs have their own lives, relationships, memories and priorities.
+- Choices are meaningful because they change the world and can create consequences later.
+- The game does not need to protect the player from every poor decision. The rules stay consistent; the player is responsible for managing time, health, preparation and risk.
+- Different playthroughs can produce different personal histories, even when they begin from similar circumstances.
 
-```text
-Observe world state
-    ↓
-Choose destination / person / action
-    ↓
-Check prerequisites and available options
-    ↓
-Show requirements and expected costs
-    ↓
-Player confirms an action
-    ↓
-Resolve time, resource costs and outcome
-    ↓
-Update player, NPC and world state
-    ↓
-Evaluate schedules, reactions and event conditions
-    ↓
-Present narrative feedback and new choices
-    ↺
-```
+The intended appeal comes from two connected parts: thoughtful turn-based decisions and stories that emerge from the player's own actions in a simulated world.
 
-An action should expose its requirements before commitment whenever those requirements are knowable. Do not silently consume resources or advance time before the player confirms, unless a later product decision explicitly defines an automatic action.
+## 3. Core play loop
 
-## 4. Design principles
+1. Read the current situation: time, location, player condition, nearby people and relevant events.
+2. Choose an activity, destination or interaction.
+3. Spend the required time and resources while the world continues to progress.
+4. Resolve the activity, social situation or encounter.
+5. Apply the outcome to the player, NPCs and world.
+6. Let schedules, memories and world conditions produce later reactions or events.
+7. Decide what to do next.
 
-### 4.1 Simulation before scripted presentation
-Narrative output should reflect authoritative world state. A description must not claim that an NPC is at a location if the simulation says otherwise.
+This is a recurring loop, not a fixed sequence of daily turns. The player can change plans at any time, but time still passes and the world does not pause simply because the player changes their mind.
 
-### 4.2 Data-driven content
-NPC profiles, locations, dialogue, events, items and action definitions should be authored as data where practical. Avoid hard-coding individual story cases into general simulation logic.
+## 4. Foundational world rules
 
-### 4.3 Explicit action requirements
-Actions declare prerequisites, costs, time impact and outcomes. The UI can explain why an action is unavailable before the player selects it.
+### 4.1 Time is continuous and explicit
 
-### 4.4 Small vertical slices
-Implement the smallest complete player journey that proves a meaningful interaction between systems. Do not build all 18 systems as isolated frameworks before playtesting.
+In-game time is represented as hours and minutes. Actions and travel consume defined durations. NPCs can have schedules and time-dependent activities. Events may become possible at particular times or when world conditions are met.
 
-### 4.5 Separate simulation from narrative
-An event is something that happens in the world. Narrative is how that event is presented and interpreted. Dialogue is one interaction format, not the entire event system.
+The day is not divided into a fixed number of player turns.
 
-### 4.6 Dependency-first development
-Build the minimum prerequisite capability first. Dependent systems may start with a narrow contract and expand later. Optional integrations must not become hard prerequisites without a demonstrated gameplay need.
+### 4.2 The world continues without the player
 
-## 5. System catalogue
+NPCs are simulated even when they are not near the player. They can follow routines, pursue goals, interact with other NPCs and respond to changing conditions.
 
-The proposed scope contains **18 systems and 79 feature entries**. See:
-- [Feature Catalogue](FEATURE-CATALOG.md) for feature-level scope, depth and size.
-- [System Dependencies](SYSTEM-DEPENDENCIES.md) for required prerequisites, optional integrations, dependency counts and implementation order.
+An NPC may act when its conditions are satisfied. Authored scenarios may also define actions or outcomes that an NPC needs to complete. The player's presence is not a prerequisite for the world to progress.
 
-System IDs are stable references for future Issues and design changes:
+The exact implementation/update granularity is a technical question; the design expectation is that the world remains active beyond the player's immediate location.
 
-| ID | System | Purpose |
-|---|---|---|
-| WS | World Time | Time, calendar and world progression |
-| WM | World Map & Locations | Areas, places, travel and access |
-| PC | Player Character | Player identity, attributes and state |
-| NPC | NPC Simulation | NPC profiles, autonomous behavior and reactions |
-| NP | Needs & Personality | Needs, personality and motivation |
-| SC | Schedule | Planned NPC activities over time |
-| SR | Social Relations | Relationships, attitudes, trust and history |
-| IS | Interaction System | Actions, requirements, costs and outcomes |
-| DL | Dialogue System | Conversations and conditional choices |
-| EQ | Event & Quest System | World events, authored events and objectives |
-| NC | Narrative & Choices | Branching decisions and persistent consequences |
-| IV | Inventory & Items | Item ownership, use and transfer |
-| SP | Skills & Progression | Skills, growth and capability gates |
-| EC | Economy | Currency, prices, trade and income |
-| CB | Conflict & Combat | Conflict resolution, combat and injuries |
-| UI | UI & Presentation | Text, status, dialogue and world presentation |
-| SL | Save & Load | Persistent world-state serialization |
-| CA | Content Authoring | Authoring and validation of game content |
+### 4.3 NPC relationships are grounded in memory
 
-## 6. First playable target
+Relationships are based primarily on remembered events rather than a set of relationship meters.
 
-The first playable target is a small simulated day, not a complete world.
+Examples of potentially meaningful memories:
+- Someone helped, harmed, rescued or abandoned an NPC.
+- A promise was made, kept or broken.
+- A secret was revealed or concealed.
+- Two NPCs had a conflict, reconciliation or important shared experience.
 
-### Required experience
-- One player character.
-- A small map with a few distinct locations.
-- A small cast of NPCs.
-- World time can advance through player actions.
-- NPCs can occupy locations and perform a basic autonomous activity.
-- The player can inspect and interact with an NPC.
-- At least one dialogue with a conditional choice.
-- At least one world event can be triggered by time or state.
-- The player sees a persistent consequence of a choice.
-- The current world state can be saved and loaded.
+NPCs can remember events involving the player and events involving other NPCs. Their later reactions depend on what they remember, their personality and their current circumstances. The game should not reduce this history to a single friendship or hostility number as its primary representation.
 
-### Explicitly out of scope for this first target
-- Large open world.
-- Hundreds of NPCs or authored scenes.
-- Deep economy, extensive combat, crafting or complex skill trees.
-- Procedural generation of unrestricted narrative text.
-- Multiplayer.
-- Final art/audio production.
+### 4.4 Rules are consistent; consequences belong to the player
 
-The first target should prove the simulation-to-narrative loop before expanding content volume.
+The world should not silently rescue the player from the consequences of their decisions. Health, energy, time, preparation and other resources follow consistent rules. For example, entering a dangerous encounter while exhausted can lead to defeat or death.
 
-## 7. Feature sizing
+The design goal is not to anticipate and prevent every bad outcome. It is to make the rules understandable and let the world react consistently.
 
-Depth and implementation size are separate estimates.
+### 4.5 Stories emerge from simulation and authored content
 
-### Depth
-- **D1 — Basic:** one clear state change or behavior, few conditions.
-- **D2 — Intermediate:** multiple states, conditions or data variants.
-- **D3 — Deep:** long-lived state, multiple interacting rules or consequential outcomes.
+A story can begin from an authored scenario, an NPC goal, a schedule, a remembered event or a combination of world conditions. Once active, the world rules and character decisions determine what happens next.
 
-### Implementation size
-- **S — Small:** narrow behavior and limited integration.
-- **M — Medium:** several behaviors or a few system boundaries.
-- **L — Large:** broad rules, many edge cases or significant integration.
+Do not write a bespoke script for every possible player action. Author important situations and conditions; let the simulation produce the consequences that follow.
 
-These are relative planning estimates, not hour estimates. They should be revised after a vertical slice.
+## 5. Turn-based interactions
 
-### Content volume
-- **Low:** a few definitions or examples.
-- **Medium:** a reusable set of authored records/scenarios.
-- **High:** potentially many NPCs, dialogue lines, events, branches or item definitions. Content volume is not the same as code complexity.
+Social encounters and combat are two forms of consequential turn-based interaction. They should share the broad idea of reading a situation, choosing an action and resolving its consequences, while keeping their specific rules distinct.
 
-## 8. Scope and product decisions still open
+### Social encounters
 
-The following decisions are intentionally not assumed:
-- Setting, genre subgenre, tone and narrative themes.
-- Player identity customization and character creation depth.
-- Target audience and content rating.
-- Whether the world is turn-based, action-by-action or uses a hybrid time model.
-- World scale, number of locations and expected NPC population.
-- How much NPC behavior is simulated off-screen.
-- Whether combat is a major loop, an occasional system or excluded.
-- Whether the player can control, recruit or manage other characters.
-- Exact save-slot, autosave and rollback behavior.
-- Final UI layout and visual presentation.
+Use for situations where there is something meaningful to gain or lose, such as negotiation, persuasion, investigation or reconciliation.
 
-Resolve decisions when they materially affect the next vertical slice, not all at once.
+The other character's words and behavior provide clues about their current stance. The player may listen, ask questions, present evidence, make promises, compromise, apply pressure or leave. Outcomes can succeed fully, succeed with conditions, be postponed or break down. A failed interaction should still move the situation forward.
 
-## 9. Risks and design constraints
+### Combat
 
-- **Simulation cost:** Updating every NPC in detail can become expensive. Start with coarse off-screen updates and only add fidelity when needed.
-- **State contradictions:** Narrative, dialogue and UI must read the same authoritative state.
-- **Dependency cycles:** Two systems may exchange information without each requiring the other's full implementation. Define narrow contracts and optional integrations.
-- **Content explosion:** Branching dialogue and events can grow faster than code. Reuse conditions and outcomes, but keep authored content understandable.
-- **Save compatibility:** Save data will eventually need a version and migration policy. Do not lock a public save format before the first meaningful state model exists.
-- **Unclear player agency:** The UI must communicate requirements and costs before irreversible choices.
+Combat is a tactical encounter in which the player reads an opponent's intent and chooses actions based on position, condition, skills, equipment and available resources. The player may fight, retreat, rescue someone or attempt to capture an opponent. Preparation and the player's current condition matter.
 
-## 10. Acceptance of this GDD baseline
+Specific combat rules and the relationship between solo and party encounters remain open for later design.
 
-This document is ready for product review when:
-- The player experience and core loop represent the intended game.
-- The 18 system boundaries are understandable.
-- The first playable target is small enough to build and test.
-- Open decisions are visible rather than silently invented.
-- Feature scope and dependency order are traceable to the linked documents.
+## 6. Example player journey: a day with family and an unexpected encounter
+
+This is an illustrative scenario, not a mandatory scripted route.
+
+The player is a young man whose only close family member is his mother.
+
+- **Morning:** He wakes up and eats the breakfast his mother prepared.
+- **Morning activity:** He goes to the adventurers' training area to practice swordsmanship.
+- **Around noon:** He eats lunch and accepts a church request to gather medicinal herbs.
+- **Afternoon:** He travels out and gathers the herbs.
+- **Around 17:00:** On the way, he encounters a goblin. Neither side simply ignores the other; a fight begins and the goblin dies.
+- **After the fight:** He returns to the church, completes the request and receives treatment for his injuries.
+- **Evening:** He returns home. His mother scolds him because she is worried, then they eat dinner.
+- **Night:** He bathes, gets ready for bed and sleeps.
+
+The point of this example is the interaction between ordinary activities and world rules: time passes, activities have durations, a task leads the player somewhere, an unexpected encounter changes their condition, the church can respond to that condition, and the mother reacts based on her concern and what she knows.
+
+The sequence is not a fixed quest chain. It is one possible day that can be altered by the player's choices and by what the world is doing.
+
+## 7. Death and a new run
+
+When the player dies, the game produces a summary of what they did during that run. Important NPCs — including allies and enemies — may have their reactions included in the summary. A new run then begins.
+
+Whether the next run inherits any world history, consequences or legacy from the previous run is not decided yet.
+
+## 8. Current design boundaries
+
+The following are established at this stage:
+- Text-first fantasy life simulation RPG.
+- Player begins at age 20; all characters are adults.
+- In-game time uses hours and minutes.
+- NPCs continue to be simulated away from the player.
+- NPC relationships are grounded primarily in memories of meaningful events.
+- The world follows consistent rules and does not automatically protect the player from bad decisions.
+- Social encounters and combat are both turn-based interaction types.
+- Death ends the current run and produces a summary before a new run begins.
+
+The following remain open:
+- Whether a new run inherits history or legacy from previous runs.
+- The exact rules for how NPC memories are formed, retained and recalled.
+- The exact simulation update granularity and performance strategy.
+- Whether combat is primarily solo or can involve a party.
+- The first playable journey and its final content scope.
+- The detailed setting, locations, factions, character builds and progression.
+
+## 9. Design process
+
+Do not finalize the system catalogue, architecture or implementation roadmap from a list of imagined features.
+
+First, collect several concrete player-journey examples. Each example should show what the player does, what other characters do independently, what changes in the world and what consequences may appear later.
+
+Then compare the examples to identify the rules and capabilities they actually require. Only after that should the project define system boundaries, dependencies and a first playable scope.
+
+The current feature catalogue and dependency map are exploratory drafts. They are not accepted scope, implementation commitments or evidence that all listed systems are needed. Revisit them after the player journeys establish a clearer foundation.
