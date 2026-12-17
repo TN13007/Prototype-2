@@ -168,13 +168,11 @@ When the player dies, the game produces a summary of what they did during that r
 
 Whether the next run inherits any world history, consequences or legacy from the previous run is not decided yet.
 
-## 11. Current design boundaries
-
 When the player dies, the game produces a summary of what they did during that run. Important NPCs — including allies and enemies — may have their reactions included in the summary. A new run then begins.
 
 Whether the next run inherits any world history, consequences or legacy from the previous run is not decided yet.
 
-## 12. Current design boundaries
+## 11. Current design boundaries
 
 The following are established at this stage:
 - Text-first fantasy life simulation RPG.
