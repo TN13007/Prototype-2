@@ -1,3 +1,5 @@
+> **Exploratory draft — not accepted scope.** This catalogue was written before the player-journey foundation was established. Its system groups, feature entries and estimates are provisional. Do not use them as implementation commitments or create work items from them yet. Revisit after several concrete player journeys have been documented.
+
 # Feature Catalogue
 
 **Status:** Proposed baseline — estimates require validation during implementation  
@@ -13,15 +15,6 @@ Depth describes rule complexity. Size estimates implementation scope. Content vo
 | WS-02 | Calendar | D1 | S | Low | Time maps to day, date, month and year. |
 | WS-03 | Time progression | D2 | M | Low | Actions and waiting advance time by defined amounts. |
 | WS-04 | World tick | D3 | L | Low | Time advancement triggers registered world updates in a deterministic order. |
-
-## WM — World Map & Locations
-
-| ID | Feature | Depth | Size | Content | Completion intent |
-|---|---|---:|---:|---:|---|
-| WM-01 | World areas | D1 | S | Low | Areas group related locations. |
-| WM-02 | Locations | D2 | M | Medium | Authored places have identity, description and supported interactions. |
-| WM-03 | Travel | D2 | M | Medium | Player can move between reachable locations and pay any defined time cost. |
-| WM-04 | Access conditions | D2 | M | Medium | Location access can depend on time, permissions or state. |
 
 ## PC — Player Character
 
@@ -39,83 +32,83 @@ Depth describes rule complexity. Size estimates implementation scope. Content vo
 |---|---|---:|---:|---:|---|
 | NPC-01 | NPC profiles | D1 | M | High | NPC instances load stable identity and authored profile data. |
 | NPC-02 | Autonomous behavior | D3 | L | Medium | NPC can select and resolve a basic activity without direct player control. |
-| NPC-03 | Personal goals | D3 | L | High | NPC goals influence activity selection and can change over time. |
-| NPC-04 | NPC condition | D2 | M | Medium | NPC condition is stored and updated by world actions. |
-| NPC-05 | Reactions | D3 | L | High | NPC behavior can respond to relevant player/world changes. |
+| NPC-03 | NPC schedules | D2 | M | Medium | NPCs can follow time-based activity plans. |
+| NPC-04 | NPC reactions | D2 | M | Medium | NPCs can react to relevant world and player state. |
+| NPC-05 | NPC memory | D3 | L | High | NPCs can retain selected events for later behavior. |
 
 ## NP — Needs & Personality
 
 | ID | Feature | Depth | Size | Content | Completion intent |
 |---|---|---:|---:|---:|---|
-| NP-01 | Survival needs | D2 | M | Medium | Needs such as hunger and rest change over time and influence choices. |
-| NP-02 | Social needs | D2 | M | Medium | Social needs can influence interaction-seeking behavior. |
-| NP-03 | Personality traits | D2 | M | High | Traits modify defined behavior preferences or reactions. |
-| NP-04 | Motivation | D3 | L | High | Motivations rank or select goals based on character state. |
+| NP-01 | Needs | D2 | M | Medium | Character needs can change over time. |
+| NP-02 | Personality traits | D2 | M | Medium | Traits influence supported decisions and reactions. |
+| NP-03 | Motivation | D3 | L | Medium | Characters can pursue authored or emergent goals. |
+| NP-04 | Condition effects | D2 | M | Medium | Character condition can affect available actions. |
 
 ## SC — Schedule
 
 | ID | Feature | Depth | Size | Content | Completion intent |
 |---|---|---:|---:|---:|---|
-| SC-01 | Daily schedule | D2 | M | High | NPCs have planned activities associated with time ranges. |
-| SC-02 | Location timetable | D1 | S | Medium | Locations can define opening/availability periods. |
-| SC-03 | Schedule execution | D3 | L | Medium | NPCs attempt scheduled activities and handle unavailable destinations. |
-| SC-04 | Schedule deviation | D3 | L | High | Interruptions and conditions can alter a planned activity. |
+| SC-01 | Schedule definitions | D1 | S | Medium | Time-based activities can be authored. |
+| SC-02 | Schedule execution | D2 | M | Medium | NPCs can select activities according to time and conditions. |
+| SC-03 | Schedule exceptions | D2 | M | Medium | Events can interrupt or replace planned activities. |
+| SC-04 | Schedule conflicts | D2 | M | Medium | Conflicting activities can be resolved by defined rules. |
 
 ## SR — Social Relations
 
 | ID | Feature | Depth | Size | Content | Completion intent |
 |---|---|---:|---:|---:|---|
-| SR-01 | Relationship links | D1 | M | High | Two character IDs can have a persistent relationship record. |
-| SR-02 | Affinity | D2 | M | Low | Positive/negative affinity changes through defined causes. |
-| SR-03 | Trust | D2 | M | Low | Trust changes separately from affinity and can gate behavior. |
-| SR-04 | Attitude | D2 | M | Medium | Current attitude can represent liking, dislike or hostility. |
-| SR-05 | Relationship history | D3 | L | High | Significant interactions are recorded and can affect later responses. |
+| SR-01 | Relationship records | D2 | M | Medium | Character pairs can have a persistent relationship record. |
+| SR-02 | Attitudes | D2 | M | Medium | Characters can hold attitudes toward others. |
+| SR-03 | Relationship history | D3 | L | High | Significant interactions can be retained as history. |
+| SR-04 | NPC-to-NPC relations | D2 | M | Medium | Relationships can exist between non-player characters. |
+| SR-05 | Social reactions | D3 | L | High | History and character context can influence later reactions. |
 
 ## IS — Interaction System
 
 | ID | Feature | Depth | Size | Content | Completion intent |
 |---|---|---:|---:|---:|---|
-| IS-01 | Location interactions | D2 | M | High | Player can inspect and invoke supported actions at a location. |
-| IS-02 | Character interactions | D2 | M | High | Player can select an NPC and invoke available actions. |
-| IS-03 | Item interactions | D2 | M | Medium | Supported items expose context-appropriate actions. |
-| IS-04 | Requirements and costs | D3 | L | Medium | Actions expose prerequisites, time and resource costs before confirmation. |
-| IS-05 | Action resolution | D3 | L | Medium | Confirmed actions validate, resolve and apply defined outcomes once. |
+| IS-01 | Action definitions | D2 | M | Medium | Supported actions have data definitions. |
+| IS-02 | Requirements | D2 | M | Medium | Actions can define conditions for execution. |
+| IS-03 | Costs | D2 | M | Medium | Actions can consume time or resources. |
+| IS-04 | Outcomes | D2 | M | Medium | Actions can apply defined results. |
+| IS-05 | Interaction context | D2 | M | Medium | Actions can resolve against a target and world context. |
 
 ## DL — Dialogue System
 
 | ID | Feature | Depth | Size | Content | Completion intent |
 |---|---|---:|---:|---:|---|
-| DL-01 | Conversation flow | D1 | M | High | Dialogue content can be presented in ordered lines/turns. |
-| DL-02 | Dialogue choices | D2 | M | High | Player can choose among available responses. |
-| DL-03 | Conditional dialogue | D3 | L | High | Lines and choices can depend on world, character and relationship state. |
-| DL-04 | Contextual dialogue | D3 | L | High | Dialogue selection reflects location, time and recent events. |
+| DL-01 | Dialogue content | D2 | M | High | Conversations can be authored as data. |
+| DL-02 | Conditional choices | D3 | L | High | Available choices can depend on current context. |
+| DL-03 | Dialogue outcomes | D2 | M | Medium | Choices can change character or world state. |
+| DL-04 | Conversation flow | D2 | M | Medium | Conversations can continue, end or branch. |
 
 ## EQ — Event & Quest System
 
 | ID | Feature | Depth | Size | Content | Completion intent |
 |---|---|---:|---:|---:|---|
-| EQ-01 | Emergent events | D3 | L | High | Events can be triggered by world-state conditions. |
-| EQ-02 | Authored events | D2 | M | High | Authored event definitions can be evaluated and resolved. |
-| EQ-03 | Objectives and quests | D2 | L | High | Objectives track progress and completion conditions. |
-| EQ-04 | Event chains | D3 | L | High | One event outcome can enable or schedule later events. |
-| EQ-05 | Trigger conditions | D3 | L | Medium | Event triggers support time, location, actor and state conditions. |
+| EQ-01 | Event triggers | D2 | M | Medium | Events can become eligible from time or world conditions. |
+| EQ-02 | Event execution | D3 | L | High | Eligible events can resolve their defined effects. |
+| EQ-03 | Objectives | D2 | M | Medium | Tasks can track progress and completion. |
+| EQ-04 | Event interruption | D2 | M | Medium | Events can interrupt or alter ongoing activities. |
+| EQ-05 | Event history | D2 | M | Medium | Completed events can be retained for later reference. |
 
 ## NC — Narrative & Choices
 
 | ID | Feature | Depth | Size | Content | Completion intent |
 |---|---|---:|---:|---:|---|
-| NC-01 | Player decisions | D2 | M | High | Meaningful choices have explicit available options and outcomes. |
-| NC-02 | Branching | D3 | L | High | Choices can lead to distinct later content or state. |
-| NC-03 | Persistent consequences | D3 | L | High | Outcomes remain observable in later interactions or events. |
-| NC-04 | Emergent narrative presentation | D3 | L | High | Narrative text can summarize or contextualize simulated events without changing their authoritative state. |
+| NC-01 | Narrative context | D2 | M | High | Text can reflect current world and character state. |
+| NC-02 | Player choices | D2 | M | Medium | Choices can resolve into distinct outcomes. |
+| NC-03 | Persistent consequences | D3 | L | High | Outcomes can affect later situations. |
+| NC-04 | Run summary | D2 | M | Medium | A completed run can be summarized. |
 
 ## IV — Inventory & Items
 
 | ID | Feature | Depth | Size | Content | Completion intent |
 |---|---|---:|---:|---:|---|
-| IV-01 | Inventory | D1 | M | Medium | Characters can own and inspect item collections. |
-| IV-02 | Item definitions | D2 | M | High | Items have stable definitions, properties and stack rules where applicable. |
-| IV-03 | Item use | D2 | M | High | Using an item applies validated effects. |
+| IV-01 | Item definitions | D1 | S | Medium | Items have stable definitions. |
+| IV-02 | Item ownership | D2 | M | Medium | Characters can own and carry items. |
+| IV-03 | Item use | D2 | M | Medium | Supported items can be used through actions. |
 | IV-04 | Item transfer | D2 | M | Medium | Items can be given, received, bought or sold through supported actions. |
 
 ## SP — Skills & Progression
