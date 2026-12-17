@@ -58,7 +58,7 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 
 | Check | Result on `main` |
 |---|---|
-| Deterministic WorldClock checks | Included in the project test harness; CI result should be checked for the current commit |
+| Deterministic WorldClock checks | Passed in [CI run for main commit `a22aa17`](https://github.com/TN13007/Prototype-2/actions/runs/50043136176) |
 | First-day scenario checks | Pending PR #6; not part of the main baseline |
-| Godot import/build/headless checks | CI baseline; verify the latest run before claiming current pass |
+| Godot import/build/headless checks | Passed in [CI run for main commit `a22aa17`](https://github.com/TN13007/Prototype-2/actions/runs/50043136176) |
 | Manual scenario playtest | Pending owner review of PR #6 |
