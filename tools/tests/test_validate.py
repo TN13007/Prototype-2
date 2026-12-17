@@ -21,13 +21,13 @@ class BranchTests(unittest.TestCase):
 
 class PathTests(unittest.TestCase):
     def test_snake_case_resource_names(self):
-        self.assertEqual([], validate.validate_paths([
+        self.assertEqual([], validate.validate_changed_paths([
             "scenes/main_scene.tscn",
             "assets/player_portrait.png",
         ]))
 
     def test_csharp_file_uses_pascal_case(self):
-        self.assertTrue(validate.validate_paths(["scripts/main.cs"]))
+        self.assertTrue(validate.validate_changed_paths(["scripts/main.cs"]))
 
 
 class CSharpTests(unittest.TestCase):
@@ -37,7 +37,7 @@ class CSharpTests(unittest.TestCase):
             (root / "Main.cs").write_text(
                 "public partial class Other : Node {}", encoding="utf-8"
             )
-            self.assertTrue(validate.validate_csharp(root))
+            self.assertTrue(validate.validate_csharp_files(root))
 
     def test_matching_class_and_filename(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -45,7 +45,7 @@ class CSharpTests(unittest.TestCase):
             (root / "Main.cs").write_text(
                 "public partial class Main : Node {}", encoding="utf-8"
             )
-            self.assertEqual([], validate.validate_csharp(root))
+            self.assertEqual([], validate.validate_csharp_files(root))
 
 
 class SceneTests(unittest.TestCase):
@@ -59,7 +59,7 @@ class SceneTests(unittest.TestCase):
                 '[node name="Child" type="Node" parent="Missing"]\n',
                 encoding="utf-8",
             )
-            issues = validate.validate_scene(scene, root)
+            issues = validate.validate_scene_file(scene, root)
             self.assertTrue(any(
                 "parent path 'Missing' does not exist" in issue for issue in issues
             ))
@@ -74,7 +74,7 @@ class SceneTests(unittest.TestCase):
                 'script = ExtResource("missing")\n',
                 encoding="utf-8",
             )
-            issues = validate.validate_scene(scene, root)
+            issues = validate.validate_scene_file(scene, root)
             self.assertTrue(any("unknown id 'missing'" in issue for issue in issues))
 
     def test_instanced_scene_node_is_valid(self):
@@ -94,7 +94,7 @@ class SceneTests(unittest.TestCase):
                 '[node name="Child" parent="." instance=ExtResource("1_child")]\n',
                 encoding="utf-8",
             )
-            self.assertEqual([], validate.validate_scene(scene, root))
+            self.assertEqual([], validate.validate_scene_file(scene, root))
 
 
 class MarkdownTests(unittest.TestCase):
@@ -110,7 +110,7 @@ class MarkdownTests(unittest.TestCase):
                 check=True,
                 capture_output=True,
             )
-            self.assertEqual([], validate.validate_markdown(root))
+            self.assertEqual([], validate.validate_markdown_links(root))
 
     def test_missing_relative_link_is_reported(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -122,15 +122,15 @@ class MarkdownTests(unittest.TestCase):
                 check=True,
                 capture_output=True,
             )
-            self.assertTrue(validate.validate_markdown(root))
+            self.assertTrue(validate.validate_markdown_links(root))
 
     def test_heading_slug(self):
-        self.assertEqual("project-status", validate.slug("Project Status"))
+        self.assertEqual("project-status", validate.markdown_slug("Project Status"))
 
     def test_duplicate_heading_anchor(self):
         self.assertEqual(
             {"setup", "setup-1"},
-            validate.anchors("# Setup\n\n# Setup"),
+            validate.get_markdown_anchors("# Setup\n\n# Setup"),
         )
 
 
