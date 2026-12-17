@@ -1,14 +1,14 @@
 # Project Status and Handoff
 
 **Project:** Text-based fantasy life simulation / RPG  
-**Status:** First linear scenario slice implemented on PR #5; pending owner review  
+**Status:** First linear scenario slice implemented on PR #6; pending owner review  
 **Last reviewed:** 2026-12-17  
 **Default branch:** main
 
 ## Implemented baseline
 
 - Godot 4.7.2 .NET starter project and C# project targeting .NET 10.
-- Minimal main scene replaced by a visible first-day scenario interface in PR #5.
+- Minimal main scene replaced by a visible first-day scenario interface in PR #6.
 - Deterministic WorldClock with elapsed minutes, day rollover and a generic time-change notification.
 - Linear first-day scenario that advances the clock through authored actions and ends after sleep.
 - Generic workflow, AI instructions, project management and QA/QC guidance.
@@ -41,7 +41,7 @@ See [Game Design Document](GDD.md) for the current product foundation and illust
 
 ## Next handoff
 
-- **Next action:** Review [PR #5](https://github.com/TN13007/Prototype-2/pull/5), run the scenario in Godot and verify the displayed text, action order and time changes.
+- **Next action:** Review [PR #6](https://github.com/TN13007/Prototype-2/pull/5), run the scenario in Godot and verify the displayed text, action order and time changes.
 - **Reason:** Automated checks cover deterministic scenario progression, but only a manual playtest can confirm the UI is readable and behaves correctly in the editor/runtime.
 - **Acceptance:** WorldClock and scenario checks pass; Godot import/build/headless checks pass; manual UI playtest is recorded by the owner.
 - **Not included yet:** Branching dialogue, reusable quest authoring, NPC simulation, inventory, map, combat and save/load.
@@ -51,6 +51,6 @@ See [Game Design Document](GDD.md) for the current product foundation and illust
 | Check | Result |
 |---|---|
 | Deterministic WorldClock checks | Included in CI |
-| Deterministic first-day scenario checks | Included in PR #5 |
-| Godot import/build/headless checks | Required on PR #5 |
+| Deterministic first-day scenario checks | Included in PR #6 |
+| Godot import/build/headless checks | Required on PR #6 |
 | Manual scenario playtest | Pending owner review |
