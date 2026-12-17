@@ -41,7 +41,7 @@ See [Game Design Document](GDD.md) for the current product foundation and illust
 
 ## Next handoff
 
-- **Next action:** Review [PR #6](https://github.com/TN13007/Prototype-2/pull/5), run the scenario in Godot and verify the displayed text, action order and time changes.
+- **Next action:** Review [PR #6](https://github.com/TN13007/Prototype-2/pull/6), run the scenario in Godot and verify the displayed text, action order and time changes.
 - **Reason:** Automated checks cover deterministic scenario progression, but only a manual playtest can confirm the UI is readable and behaves correctly in the editor/runtime.
 - **Acceptance:** WorldClock and scenario checks pass; Godot import/build/headless checks pass; manual UI playtest is recorded by the owner.
 - **Not included yet:** Branching dialogue, reusable quest authoring, NPC simulation, inventory, map, combat and save/load.
