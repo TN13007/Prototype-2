@@ -28,7 +28,7 @@ WorldClock is on main. It exposes elapsed minutes, day number, hour and minute; 
 
 **Evidence:** [Implementation](../../scripts/world_clock.cs) · [Deterministic checks](../../tests/world_clock_checks/Program.cs) · [Merged PR #4](https://github.com/TN13007/Prototype-2/pull/4)
 
-### WS-02 — Calendar
+### WS-02 Calendar
 
 **Status:** Vision
 
@@ -56,7 +56,7 @@ WorldClock does not orchestrate NPCs, schedules or events. Consumers own their r
 
 ## WM — World Map & Locations
 
-### WM-01 — World areas
+### WM-01 World areas
 
 **Status:** Vision
 
@@ -64,7 +64,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### WM-02 — Locations
+### WM-02 Locations
 
 **Status:** Vision
 
@@ -72,7 +72,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### WM-03 — Travel
+### WM-03 Travel
 
 **Status:** Vision
 
@@ -80,7 +80,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### WM-04 — Access conditions
+### WM-04 Access conditions
 
 **Status:** Vision
 
@@ -90,7 +90,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## PC — Player Character
 
-### PC-01 — Identity
+### PC-01 Identity
 
 **Status:** Vision
 
@@ -98,7 +98,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### PC-02 — Attributes
+### PC-02 Attributes
 
 **Status:** Vision
 
@@ -106,7 +106,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### PC-03 — Condition
+### PC-03 Condition
 
 **Status:** Vision
 
@@ -114,7 +114,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### PC-04 — Needs
+### PC-04 Needs
 
 **Status:** Vision
 
@@ -122,7 +122,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### PC-05 — Personal actions
+### PC-05 Personal actions
 
 **Status:** Vision
 
@@ -132,7 +132,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## NPC — NPC Simulation
 
-### NPC-01 — NPC profiles
+### NPC-01 NPC profiles
 
 **Status:** Vision
 
@@ -140,7 +140,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### NPC-02 — Autonomous behavior
+### NPC-02 Autonomous behavior
 
 **Status:** Vision
 
@@ -148,7 +148,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### NPC-03 — Personal goals
+### NPC-03 Personal goals
 
 **Status:** Vision
 
@@ -156,7 +156,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### NPC-04 — NPC condition
+### NPC-04 NPC condition
 
 **Status:** Vision
 
@@ -164,7 +164,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### NPC-05 — Reactions
+### NPC-05 Reactions
 
 **Status:** Vision
 
@@ -174,7 +174,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## NP — Needs & Personality
 
-### NP-01 — Survival needs
+### NP-01 Survival needs
 
 **Status:** Vision
 
@@ -182,7 +182,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### NP-02 — Social needs
+### NP-02 Social needs
 
 **Status:** Vision
 
@@ -190,7 +190,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### NP-03 — Personality traits
+### NP-03 Personality traits
 
 **Status:** Vision
 
@@ -198,7 +198,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### NP-04 — Motivation
+### NP-04 Motivation
 
 **Status:** Vision
 
@@ -208,7 +208,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## SC — Schedule
 
-### SC-01 — Daily schedule
+### SC-01 Daily schedule
 
 **Status:** Vision
 
@@ -216,7 +216,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SC-02 — Location timetable
+### SC-02 Location timetable
 
 **Status:** Vision
 
@@ -224,7 +224,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SC-03 — Schedule execution
+### SC-03 Schedule execution
 
 **Status:** Vision
 
@@ -232,7 +232,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SC-04 — Schedule deviation
+### SC-04 Schedule deviation
 
 **Status:** Vision
 
@@ -242,7 +242,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## SR — Social Relations
 
-### SR-01 — Relationship links
+### SR-01 Relationship links
 
 **Status:** Vision
 
@@ -250,7 +250,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SR-02 — Affinity
+### SR-02 Affinity
 
 **Status:** Vision
 
@@ -258,7 +258,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SR-03 — Trust
+### SR-03 Trust
 
 **Status:** Vision
 
@@ -266,7 +266,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SR-04 — Attitude
+### SR-04 Attitude
 
 **Status:** Vision
 
@@ -274,7 +274,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SR-05 — Relationship history
+### SR-05 Relationship history
 
 **Status:** Vision
 
@@ -284,7 +284,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## IS — Interaction System
 
-### IS-01 — Location interactions
+### IS-01 Location interactions
 
 **Status:** Vision
 
@@ -292,7 +292,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### IS-02 — Character interactions
+### IS-02 Character interactions
 
 **Status:** Vision
 
@@ -300,7 +300,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### IS-03 — Item interactions
+### IS-03 Item interactions
 
 **Status:** Vision
 
@@ -308,7 +308,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### IS-04 — Requirements and costs
+### IS-04 Requirements and costs
 
 **Status:** Vision
 
@@ -316,7 +316,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### IS-05 — Action resolution
+### IS-05 Action resolution
 
 **Status:** Vision
 
@@ -326,7 +326,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## DL — Dialogue System
 
-### DL-01 — Conversation flow
+### DL-01 Conversation flow
 
 **Status:** Vision
 
@@ -334,7 +334,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### DL-02 — Dialogue choices
+### DL-02 Dialogue choices
 
 **Status:** Vision
 
@@ -342,7 +342,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### DL-03 — Conditional dialogue
+### DL-03 Conditional dialogue
 
 **Status:** Vision
 
@@ -350,7 +350,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### DL-04 — Contextual dialogue
+### DL-04 Contextual dialogue
 
 **Status:** Vision
 
@@ -360,7 +360,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## EQ — Event & Quest System
 
-### EQ-01 — Emergent events
+### EQ-01 Emergent events
 
 **Status:** Vision
 
@@ -368,7 +368,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### EQ-02 — Authored events
+### EQ-02 Authored events
 
 **Status:** Vision
 
@@ -376,7 +376,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### EQ-03 — Objectives and quests
+### EQ-03 Objectives and quests
 
 **Status:** Vision
 
@@ -384,7 +384,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### EQ-04 — Event chains
+### EQ-04 Event chains
 
 **Status:** Vision
 
@@ -392,7 +392,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### EQ-05 — Trigger conditions
+### EQ-05 Trigger conditions
 
 **Status:** Vision
 
@@ -402,7 +402,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## NC — Narrative & Choices
 
-### NC-01 — Player decisions
+### NC-01 Player decisions
 
 **Status:** Vision
 
@@ -410,7 +410,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### NC-02 — Branching
+### NC-02 Branching
 
 **Status:** Vision
 
@@ -418,7 +418,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### NC-03 — Persistent consequences
+### NC-03 Persistent consequences
 
 **Status:** Vision
 
@@ -426,7 +426,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### NC-04 — Emergent narrative presentation
+### NC-04 Emergent narrative presentation
 
 **Status:** Vision
 
@@ -436,7 +436,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## IV — Inventory & Items
 
-### IV-01 — Inventory
+### IV-01 Inventory
 
 **Status:** Vision
 
@@ -444,7 +444,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### IV-02 — Item definitions
+### IV-02 Item definitions
 
 **Status:** Vision
 
@@ -452,7 +452,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### IV-03 — Item use
+### IV-03 Item use
 
 **Status:** Vision
 
@@ -460,7 +460,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### IV-04 — Item transfer
+### IV-04 Item transfer
 
 **Status:** Vision
 
@@ -470,7 +470,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## SP — Skills & Progression
 
-### SP-01 — Skill definitions
+### SP-01 Skill definitions
 
 **Status:** Vision
 
@@ -478,7 +478,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SP-02 — Skill growth
+### SP-02 Skill growth
 
 **Status:** Vision
 
@@ -486,7 +486,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SP-03 — Skill requirements
+### SP-03 Skill requirements
 
 **Status:** Vision
 
@@ -494,7 +494,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SP-04 — Character progression
+### SP-04 Character progression
 
 **Status:** Vision
 
@@ -504,7 +504,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## EC — Economy
 
-### EC-01 — Currency
+### EC-01 Currency
 
 **Status:** Vision
 
@@ -512,7 +512,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### EC-02 — Shops
+### EC-02 Shops
 
 **Status:** Vision
 
@@ -520,7 +520,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### EC-03 — Pricing
+### EC-03 Pricing
 
 **Status:** Vision
 
@@ -528,7 +528,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### EC-04 — Income
+### EC-04 Income
 
 **Status:** Vision
 
@@ -538,7 +538,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## CB — Conflict & Combat
 
-### CB-01 — Conflict initiation
+### CB-01 Conflict initiation
 
 **Status:** Vision
 
@@ -546,7 +546,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### CB-02 — Combat resolution
+### CB-02 Combat resolution
 
 **Status:** Vision
 
@@ -554,7 +554,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### CB-03 — Injury outcomes
+### CB-03 Injury outcomes
 
 **Status:** Vision
 
@@ -562,7 +562,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### CB-04 — Social consequences
+### CB-04 Social consequences
 
 **Status:** Vision
 
@@ -572,7 +572,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## UI — UI & Presentation
 
-### UI-01 — Main game view
+### UI-01 Main game view
 
 **Status:** Vision
 
@@ -580,7 +580,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### UI-02 — Text presentation
+### UI-02 Text presentation
 
 **Status:** Vision
 
@@ -588,7 +588,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### UI-03 — Dialogue interface
+### UI-03 Dialogue interface
 
 **Status:** Vision
 
@@ -596,7 +596,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### UI-04 — Character status
+### UI-04 Character status
 
 **Status:** Vision
 
@@ -604,7 +604,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### UI-05 — World navigation UI
+### UI-05 World navigation UI
 
 **Status:** Vision
 
@@ -614,7 +614,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## SL — Save & Load
 
-### SL-01 — Save state
+### SL-01 Save state
 
 **Status:** Vision
 
@@ -622,7 +622,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SL-02 — Load state
+### SL-02 Load state
 
 **Status:** Vision
 
@@ -630,7 +630,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SL-03 — Save slots
+### SL-03 Save slots
 
 **Status:** Vision
 
@@ -638,7 +638,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### SL-04 — State consistency
+### SL-04 State consistency
 
 **Status:** Vision
 
@@ -648,7 +648,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ## CA — Content Authoring
 
-### CA-01 — NPC authoring
+### CA-01 NPC authoring
 
 **Status:** Vision
 
@@ -656,7 +656,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### CA-02 — Location authoring
+### CA-02 Location authoring
 
 **Status:** Vision
 
@@ -664,7 +664,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### CA-03 — Dialogue authoring
+### CA-03 Dialogue authoring
 
 **Status:** Vision
 
@@ -672,7 +672,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### CA-04 — Event authoring
+### CA-04 Event authoring
 
 **Status:** Vision
 
@@ -680,7 +680,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
-### CA-05 — Content validation
+### CA-05 Content validation
 
 **Status:** Vision
 
