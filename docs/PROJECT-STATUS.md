@@ -1,7 +1,7 @@
 # Project Status and Handoff
 
 **Project:** Text-based fantasy life simulation / RPG  
-**Status:** Product foundation and player-journey discovery  
+**Status:** Product foundation established; first runtime foundation queued  
 **Last reviewed:** 2026-12-17  
 **Default branch:** main  
 **Design branch:** docs/1-gdd-dependency-map
@@ -27,12 +27,12 @@ See [Game Design Document](GDD.md) for the current product foundation and the fi
 
 ## Current milestone
 
-- **Milestone:** Establish the intended player experience through concrete journeys.
-- **Tracking Issue:** #1 — Define the initial product foundation.
-- **MUST:** Record the established world rules and collect several representative player journeys.
-- **SHOULD:** Compare journeys to identify repeated rules, important variations and consequences.
-- **COULD:** Explore setting details, NPC examples, locations and character builds.
-- **WON'T:** Finalize a large feature catalogue, system architecture or dependency-first implementation roadmap before the player journeys clarify what the game needs.
+- **Milestone:** Build the first independently verifiable simulation foundation.
+- **Design reference:** The GDD now includes an everyday-life journey, a dungeon-party stress test and two identified coverage gaps.
+- **MUST:** Start with foundations that have no gameplay prerequisites and support the established player experience.
+- **SHOULD:** Connect the first foundations into a small NPC/dialogue/event slice as soon as their minimum contracts are stable.
+- **COULD:** Add further journey scenarios and refine the exploratory feature catalogue.
+- **WON'T:** Build a full map, needs/economy simulation or combat system in the first prototype.
 
 ## Canonical design documents
 
@@ -42,10 +42,10 @@ See [Game Design Document](GDD.md) for the current product foundation and the fi
 
 ## Next handoff
 
-- **Next action:** Add more concrete player-journey examples.
-- **Reason:** One example is not enough to distinguish the game's recurring rules from details unique to a single situation.
-- **Acceptance:** Several journeys describe player actions, independent NPC activity, world-state changes and later consequences. Use them to derive the minimum required gameplay capabilities.
-- **Owner decision required:** The project owner will provide or review additional journey examples before system decomposition.
+- **Next action:** Implement a minimal in-game clock as the first standalone runtime foundation.
+- **Reason:** The clock has no gameplay prerequisites and supports timed actions, schedules, events and later off-screen simulation.
+- **Acceptance:** The clock can be initialized, queried and advanced by an explicit number of in-game minutes, including day rollover, without depending on real-world time or a scene tree.
+- **Not included:** NPC schedules, event triggers, calendar dates, UI and save/load integration.
 
 ## Verification baseline
 
