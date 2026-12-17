@@ -8,11 +8,19 @@ public sealed class WorldClock
 
     private long _totalMinutes;
 
+    public long TotalMinutes => _totalMinutes;
+
     public long DayNumber => (_totalMinutes / MinutesPerDay) + 1;
 
     public int Hour => (int)((_totalMinutes % MinutesPerDay) / MinutesPerHour);
 
     public int Minute => (int)(_totalMinutes % MinutesPerHour);
+
+    /// <summary>
+    /// Raised once after a successful non-zero advance.
+    /// Parameters are the previous and current total elapsed in-game minutes.
+    /// </summary>
+    public event Action<long, long>? TimeChanged;
 
     public WorldClock(int initialHour, int initialMinute)
     {
@@ -36,6 +44,14 @@ public sealed class WorldClock
             throw new ArgumentOutOfRangeException(nameof(minutes));
         }
 
+        if (minutes == 0)
+        {
+            return;
+        }
+
+        long previousTotalMinutes = _totalMinutes;
         _totalMinutes = checked(_totalMinutes + minutes);
+
+        TimeChanged?.Invoke(previousTotalMinutes, _totalMinutes);
     }
 }
