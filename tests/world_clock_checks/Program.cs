@@ -8,10 +8,14 @@ internal static class Program
             TestMinuteAndHourAdvance();
             TestDayRollover();
             TestZeroAdvance();
+            TestTimeChangedNotification();
+            TestZeroAdvanceDoesNotNotify();
             TestInvalidInitialHour();
+            TestNegativeInitialHour();
             TestInvalidInitialMinute();
+            TestNegativeInitialMinute();
             TestNegativeAdvance();
-            TestOverflow();
+            TestOverflowDoesNotChangeTimeOrNotify();
 
             Console.WriteLine("All WorldClock checks passed.");
             return 0;
@@ -27,6 +31,7 @@ internal static class Program
     {
         WorldClock clock = new(8, 30);
 
+        AssertEqual(510L, clock.TotalMinutes, "Initial total minutes");
         AssertEqual(1L, clock.DayNumber, "Initial day");
         AssertEqual(8, clock.Hour, "Initial hour");
         AssertEqual(30, clock.Minute, "Initial minute");
@@ -37,6 +42,7 @@ internal static class Program
         WorldClock clock = new(8, 50);
         clock.AdvanceMinutes(25);
 
+        AssertEqual(555L, clock.TotalMinutes, "Total minutes after normal advance");
         AssertEqual(1L, clock.DayNumber, "Day after normal advance");
         AssertEqual(9, clock.Hour, "Hour after normal advance");
         AssertEqual(15, clock.Minute, "Minute after normal advance");
@@ -65,65 +71,112 @@ internal static class Program
         AssertEqual(0, clock.Minute, "Minute after zero advance");
     }
 
+    private static void TestTimeChangedNotification()
+    {
+        WorldClock clock = new(8, 0);
+        int notificationCount = 0;
+        long previousTotalMinutes = -1;
+        long currentTotalMinutes = -1;
+
+        clock.TimeChanged += (previous, current) =>
+        {
+            notificationCount++;
+            previousTotalMinutes = previous;
+            currentTotalMinutes = current;
+        };
+
+        clock.AdvanceMinutes(5 * 60);
+
+        AssertEqual(1, notificationCount, "Notification count after multi-hour advance");
+        AssertEqual(480L, previousTotalMinutes, "Previous total minutes in notification");
+        AssertEqual(780L, currentTotalMinutes, "Current total minutes in notification");
+        AssertEqual(13, clock.Hour, "Clock hour after notification");
+    }
+
+    private static void TestZeroAdvanceDoesNotNotify()
+    {
+        WorldClock clock = new(8, 0);
+        int notificationCount = 0;
+        clock.TimeChanged += (_, _) => notificationCount++;
+
+        clock.AdvanceMinutes(0);
+
+        AssertEqual(0, notificationCount, "Notification count after zero advance");
+    }
+
     private static void TestInvalidInitialHour()
     {
-        try
-        {
-            _ = new WorldClock(24, 0);
-        }
-        catch (ArgumentOutOfRangeException)
-        {
-            return;
-        }
+        AssertThrows<ArgumentOutOfRangeException>(
+            () => _ = new WorldClock(24, 0),
+            "An initial hour of 24 must be rejected."
+        );
+    }
 
-        throw new InvalidOperationException("An initial hour of 24 must be rejected.");
+    private static void TestNegativeInitialHour()
+    {
+        AssertThrows<ArgumentOutOfRangeException>(
+            () => _ = new WorldClock(-1, 0),
+            "A negative initial hour must be rejected."
+        );
     }
 
     private static void TestInvalidInitialMinute()
     {
-        try
-        {
-            _ = new WorldClock(0, 60);
-        }
-        catch (ArgumentOutOfRangeException)
-        {
-            return;
-        }
+        AssertThrows<ArgumentOutOfRangeException>(
+            () => _ = new WorldClock(0, 60),
+            "An initial minute of 60 must be rejected."
+        );
+    }
 
-        throw new InvalidOperationException("An initial minute of 60 must be rejected.");
+    private static void TestNegativeInitialMinute()
+    {
+        AssertThrows<ArgumentOutOfRangeException>(
+            () => _ = new WorldClock(0, -1),
+            "A negative initial minute must be rejected."
+        );
     }
 
     private static void TestNegativeAdvance()
     {
         WorldClock clock = new(10, 0);
 
-        try
-        {
-            clock.AdvanceMinutes(-1);
-        }
-        catch (ArgumentOutOfRangeException)
-        {
-            return;
-        }
-
-        throw new InvalidOperationException("A negative time advance must be rejected.");
+        AssertThrows<ArgumentOutOfRangeException>(
+            () => clock.AdvanceMinutes(-1),
+            "A negative time advance must be rejected."
+        );
+        AssertEqual(600L, clock.TotalMinutes, "Time after rejected negative advance");
     }
 
-    private static void TestOverflow()
+    private static void TestOverflowDoesNotChangeTimeOrNotify()
     {
         WorldClock clock = new(0, 0);
+        int notificationCount = 0;
+        clock.TimeChanged += (_, _) => notificationCount++;
+
         clock.AdvanceMinutes(long.MaxValue);
 
+        AssertThrows<OverflowException>(
+            () => clock.AdvanceMinutes(1),
+            "Time overflow must be rejected."
+        );
+
+        AssertEqual(long.MaxValue, clock.TotalMinutes, "Time after rejected overflow");
+        AssertEqual(1, notificationCount, "Notification count after rejected overflow");
+    }
+
+    private static void AssertThrows<TException>(Action action, string failureMessage)
+        where TException : Exception
+    {
         try
         {
-            clock.AdvanceMinutes(1);
+            action();
         }
-        catch (OverflowException)
+        catch (TException)
         {
             return;
         }
 
-        throw new InvalidOperationException("Time overflow must be rejected.");
+        throw new InvalidOperationException(failureMessage);
     }
 
     private static void AssertEqual<T>(T expected, T actual, string description)
