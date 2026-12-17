@@ -8,5 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../scripts/WorldClock.cs" Link="WorldClock.cs" />
+    <Compile Include="../../scripts/FirstDayScenario.cs" Link="FirstDayScenario.cs" />
   </ItemGroup>
 </Project>

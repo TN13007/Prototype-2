@@ -16,8 +16,10 @@ internal static class Program
             TestNegativeInitialMinute();
             TestNegativeAdvance();
             TestOverflowDoesNotChangeTimeOrNotify();
+            TestFirstDayScenarioRejectsNullClock();
+            TestFirstDayScenarioProgressesEveryStep();
 
-            Console.WriteLine("All WorldClock checks passed.");
+            Console.WriteLine("All deterministic checks passed.");
             return 0;
         }
         catch (Exception exception)
@@ -162,6 +164,72 @@ internal static class Program
 
         AssertEqual(long.MaxValue, clock.TotalMinutes, "Time after rejected overflow");
         AssertEqual(1, notificationCount, "Notification count after rejected overflow");
+    }
+
+
+    private sealed record ScenarioStepExpectation(
+        string Text,
+        string ActionLabel,
+        long DayNumber,
+        int Hour,
+        int Minute
+    );
+
+    private static readonly ScenarioStepExpectation[] ScenarioSteps =
+    [
+        new("Bạn đã thức dậy. Một ngày mới bắt đầu. Mẹ đã chuẩn bị bữa sáng.", "Ăn sáng", 1, 7, 30),
+        new("Bạn ăn sáng xong. Bạn quyết định đến khu luyện tập của mạo hiểm giả.", "Luyện kiếm", 1, 10, 30),
+        new("Buổi luyện kiếm kết thúc. Bạn trở về nhà và trò chuyện với mẹ.", "Trò chuyện với mẹ", 1, 10, 45),
+        new("Mẹ nhờ bạn hái thảo dược. Bà cần chúng để chuẩn bị thuốc.", "Nhận lời mẹ", 1, 10, 45),
+        new("Bạn đã nhận lời giúp mẹ. Bây giờ bạn có thể đi hái thảo dược.", "Đi hái thảo dược", 1, 16, 45),
+        new("Bạn đã thu thập đủ thảo dược cần thiết.", "Trở về nhà", 1, 17, 45),
+        new("Bạn trở về nhà. Mẹ đang chờ để nhận số thảo dược.", "Đưa thảo dược cho mẹ", 1, 18, 0),
+        new("Bạn đưa thảo dược cho mẹ. Bà cảm ơn bạn.", "Ăn tối", 1, 19, 0),
+        new("Hai mẹ con dùng bữa tối. Một ngày dài sắp kết thúc.", "Đi ngủ", 2, 3, 0)
+    ];
+
+    private static void TestFirstDayScenarioRejectsNullClock()
+    {
+        AssertThrows<ArgumentNullException>(
+            () => _ = new FirstDayScenario(null!),
+            "A scenario must reject a null WorldClock."
+        );
+    }
+
+    private static void TestFirstDayScenarioProgressesEveryStep()
+    {
+        WorldClock clock = new(7, 0);
+        FirstDayScenario scenario = new(clock);
+
+        AssertEqual(false, scenario.IsComplete, "Scenario initial completion state");
+
+        foreach (ScenarioStepExpectation step in ScenarioSteps)
+        {
+            AssertEqual(step.Text, scenario.CurrentText, $"Scenario text before {step.ActionLabel}");
+            AssertEqual(step.ActionLabel, scenario.CurrentActionLabel, $"Current action before {step.ActionLabel}");
+
+            scenario.SelectCurrentAction();
+
+            AssertEqual(step.DayNumber, clock.DayNumber, $"Day after {step.ActionLabel}");
+            AssertEqual(step.Hour, clock.Hour, $"Hour after {step.ActionLabel}");
+            AssertEqual(step.Minute, clock.Minute, $"Minute after {step.ActionLabel}");
+        }
+
+        AssertEqual(true, scenario.IsComplete, "Scenario completion state");
+        AssertEqual("Bạn đã đi ngủ. Kịch bản hoàn thành!", scenario.CurrentText, "Scenario completion text");
+        AssertEqual<string?>(null, scenario.CurrentActionLabel, "Action after scenario completion");
+        AssertEqual(2L, clock.DayNumber, "Final scenario day");
+        AssertEqual(3, clock.Hour, "Final scenario hour");
+        AssertEqual(0, clock.Minute, "Final scenario minute");
+
+        AssertThrows<InvalidOperationException>(
+            scenario.SelectCurrentAction,
+            "A completed scenario must not accept another action."
+        );
+
+        AssertEqual(2L, clock.DayNumber, "Day after rejected post-completion action");
+        AssertEqual(3, clock.Hour, "Hour after rejected post-completion action");
+        AssertEqual(0, clock.Minute, "Minute after rejected post-completion action");
     }
 
     private static void AssertThrows<TException>(Action action, string failureMessage)
