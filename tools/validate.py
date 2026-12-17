@@ -156,7 +156,7 @@ def markdown_files(root=ROOT):
     return sorted(root/p for p in set(result.stdout.splitlines()) if p.lower().endswith(".md"))
 
 def validate_markdown(root=ROOT):
-    files=markdown_files(root); known={p.resolve() for p in files}; issues=[]
+    files=markdown_files(root); issues=[]
     for source in files:
         if not source.is_file(): continue
         relative=source.relative_to(root).as_posix()
@@ -171,7 +171,7 @@ def validate_markdown(root=ROOT):
                 except ValueError:
                     issues.append(f"{relative}:{number}: link escapes repository: {target}"); continue
                 if destination.is_dir(): continue
-                if destination not in known or not destination.is_file():
+                if not destination.is_file():
                     issues.append(f"{relative}:{number}: missing relative link target: {target}"); continue
                 if parsed.fragment and destination.suffix.lower()==".md":
                     if unquote(parsed.fragment) not in anchors(destination.read_text(encoding="utf-8")):

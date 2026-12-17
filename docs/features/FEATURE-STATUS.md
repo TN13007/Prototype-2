@@ -26,7 +26,7 @@ WorldClock is on main. It exposes elapsed minutes, day number, hour and minute; 
 
 **Feature document:** [WS-01 — Clock](world-time/WS-01-clock.md)
 
-**Evidence:** [Implementation](../../scripts/world_clock.cs) · [Deterministic checks](../../tests/world_clock_checks/Program.cs) · [Merged PR #4](https://github.com/TN13007/Prototype-2/pull/4) · [CI on main](https://github.com/TN13007/Prototype-2/actions/runs/50043136176) — passed
+**Evidence:** [Implementation](../../scripts/WorldClock.cs) · [Deterministic checks](../../tests/world_clock_checks/Program.cs) · [Merged PR #4](https://github.com/TN13007/Prototype-2/pull/4) · [CI on main](https://github.com/TN13007/Prototype-2/actions/runs/50043136176) — passed
 
 ### WS-02 Calendar
 
@@ -44,7 +44,7 @@ The clock can be advanced explicitly through AdvanceMinutes, but reusable player
 
 **Feature document:** [WS-03 — Time Progression](world-time/WS-03-time-progression.md)
 
-**Evidence:** [WorldClock API](../../scripts/world_clock.cs) · [Open first-day scenario PR #6](https://github.com/TN13007/Prototype-2/pull/6)
+**Evidence:** [WorldClock API](../../scripts/WorldClock.cs) · [Open first-day scenario PR #6](https://github.com/TN13007/Prototype-2/pull/6)
 
 ### WS-04 World tick
 

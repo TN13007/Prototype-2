@@ -1,6 +1,7 @@
 """Unit tests for repository validation helpers."""
 from __future__ import annotations
 
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -78,6 +79,32 @@ class SceneTests(unittest.TestCase):
 
 
 class MarkdownTests(unittest.TestCase):
+    def test_relative_link_to_csharp_file_is_valid(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "scripts").mkdir()
+            (root / "scripts" / "Main.cs").write_text("class Main {}", encoding="utf-8")
+            (root / "README.md").write_text("[Main](scripts/Main.cs)", encoding="utf-8")
+            subprocess.run(
+                ["git", "init", "--quiet"],
+                cwd=root,
+                check=True,
+                capture_output=True,
+            )
+            self.assertEqual([], validate.validate_markdown(root))
+
+    def test_missing_relative_link_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "README.md").write_text("[Missing](scripts/Missing.cs)", encoding="utf-8")
+            subprocess.run(
+                ["git", "init", "--quiet"],
+                cwd=root,
+                check=True,
+                capture_output=True,
+            )
+            self.assertTrue(validate.validate_markdown(root))
+
     def test_heading_slug(self):
         self.assertEqual("project-status", validate.slug("Project Status"))
 
