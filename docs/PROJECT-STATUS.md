@@ -1,7 +1,7 @@
 # Project Status and Handoff
 
 **Project:** Text-based fantasy life simulation / RPG  
-**Status:** Product foundation established; first runtime foundation queued  
+**Status:** Product foundation established; first runtime foundation implemented and awaiting code review  
 **Last reviewed:** 2026-12-17  
 **Default branch:** main  
 **Design branch:** docs/1-gdd-dependency-map
@@ -42,9 +42,9 @@ See [Game Design Document](GDD.md) for the current product foundation and the fi
 
 ## Next handoff
 
-- **Next action:** Review CI and owner acceptance for [PR #4](https://github.com/TN13007/Prototype-2/pull/4), then integrate the clock with the first concrete player action.
+- **Next action:** Review the implementation and API in [PR #4](https://github.com/TN13007/Prototype-2/pull/4). If accepted, merge it and integrate the clock with the first concrete player action.
 - **Reason:** The standalone clock is the first runtime foundation; its next value comes from being used by an actual activity rather than growing into a general time framework.
-- **Acceptance:** Clock checks and Godot CI pass; the owner reviews the API and scope before merge.
+- **Acceptance:** Deterministic clock checks and Godot CI pass; the owner reviews the implementation, API and scope before merge.
 - **Not included yet:** NPC schedules, event triggers, calendar dates, UI and save/load integration.
 
 ## Verification baseline
