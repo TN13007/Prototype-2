@@ -1,8 +1,8 @@
-> **Exploratory draft — not an approved roadmap.** This dependency model was derived from the earlier speculative system catalogue, before the player-journey foundation was established. Its system boundaries, prerequisite edges and implementation order are provisional. Revisit only after concrete player journeys establish the capabilities the game actually needs.
+> **Vision hypothesis — not an approved architecture or roadmap.** This model records possible relationships between candidate capabilities. Its system boundaries, prerequisite edges and development layers are provisional and may be discarded or reshaped as player journeys reveal what the game actually needs.
 
-# System Dependencies and Development Order
+# Candidate System Dependencies
 
-**Status:** Proposed dependency model — validate as the design becomes concrete  
+**Status:** Vision hypothesis — validate against concrete player journeys before relying on it  
 **Systems:** 18  
 **Feature entries:** 79
 
@@ -253,3 +253,8 @@ When adding or changing a system:
 7. Revisit implementation order only when the new prerequisite changes what can be built independently.
 8. Record how the system can be tested alone: its test harness, required input fixtures and expected observable results.
 9. For each dependency, state the minimum contract, whether a fake is useful, and when a real integration check is required.
+
+
+## Relationship to the feature catalogue
+
+This document is a hypothesis about possible dependencies, not a build order. The [Game Vision](GDD.md) describes the intended experience, the [Feature Catalogue](features/FEATURE-CATALOG.md) lists candidate capabilities, and the [Feature Status Register](features/FEATURE-STATUS.md) records what is actually implemented. A dependency written here does not make a feature approved or required for the next milestone.
