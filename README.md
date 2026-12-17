@@ -36,7 +36,7 @@ godot --headless --build-solutions --path . --quit
 godot --headless --path . --quit-after 3
 ```
 
-GitHub Actions runs project import, build, deterministic rule checks and startup checks. These checks do not replace manual playtesting of input, visuals, timing, collisions or gameplay feel.
+GitHub Actions runs project import, build, deterministic WorldClock and first-day scenario checks, and startup checks. These checks do not replace manual playtesting of UI, input, visuals, timing or gameplay feel.
 
 ## Initialize a new project
 
