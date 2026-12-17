@@ -1,6 +1,6 @@
 # Product Brief — Project / Feature
 
-- **Status:** Draft / Proposed / Accepted / Superseded
+- **Status:** Draft / Vision / Proposed / Approved / Superseded
 - **Owner:** TBD
 - **Last updated:** YYYY-MM-DD
 - **Related:** Issues / research / decision records
