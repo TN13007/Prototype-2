@@ -36,3 +36,8 @@ Re-test the changed journey and nearby systems that share its input, scene, reso
 ## Export validation
 
 For release candidates, install matching export templates, export the configured target platform and launch the exported build. Editor startup and headless smoke tests do not prove exported builds work.
+
+
+## Repository-wide validation
+
+Use docs/VALIDATION.md for the unified local command. It includes static scene/resource checks and a runtime integration smoke test that verifies the main scene's C# root type can be instantiated. It does not replace manual playtesting of the changed player journey.

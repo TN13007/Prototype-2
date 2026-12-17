@@ -43,3 +43,8 @@ Severity describes impact; Priority describes urgency. A reproducible bug includ
 Record commit SHA, branch, exact command or manual scenario, Godot/.NET versions, platform, result, logs/screenshots and remaining limitations. Distinguish Passed, Failed, Blocked, Skipped and Not run.
 
 A headless startup test does not prove interactive gameplay, visual quality or game feel. See docs/GODOT-TESTING.md.
+
+
+## Unified automated gate
+
+The repository's CI and local workflow use tools/validate.py as the single entry point. It runs validator unit tests, naming/branch checks, scene/resource checks, Markdown checks, Godot import, .NET build, deterministic checks, solution generation and main-scene C# instantiation. CI must be green on the exact latest PR head SHA.

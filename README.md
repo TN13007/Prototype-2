@@ -26,17 +26,15 @@ If godot is not on PATH, use the full path to the Godot 4.7.2 .NET console execu
 
 ## Validation
 
-Run from the repository root:
+Run from a feature branch and the repository root:
 
 ```powershell
-godot --headless --editor --path . --quit
-dotnet build Game.csproj --configuration Release
-dotnet run --project tests/world_clock_checks/world_clock_checks.csproj --configuration Release
-godot --headless --build-solutions --path . --quit
-godot --headless --path . --quit-after 3
+python tools/validate.py --base origin/main --head HEAD --branch (git branch --show-current) --check-branch
 ```
 
-GitHub Actions runs project import, build, deterministic rule checks and startup checks. These checks do not replace manual playtesting of input, visuals, timing, collisions or gameplay feel.
+The unified command runs validator unit tests, naming and changed-path checks, C# filename/type checks, scene/resource checks, Markdown links/anchors, Godot import, .NET Release build, deterministic checks, solution generation and a main-scene C# instantiation smoke test. GitHub Actions uses the same command.
+
+These checks do not replace manual playtesting of UI, input, visuals, timing or gameplay feel.
 
 ## Initialize a new project
 

@@ -79,3 +79,16 @@ Explain code through problem → responsibility → data flow → outcome.
 ## Definition of Done
 
 A tracked task is done when acceptance criteria are met; relevant checks pass or accepted gaps are recorded; required manual verification is complete or explicitly outstanding; the diff is focused and reviewed; documentation is synchronized; and the PR is merged and Issue closed when GitHub tracking is used.
+
+
+## Automated enforcement
+
+Run the unified repository validator before review:
+
+```powershell
+python tools/validate.py --base origin/main --head HEAD --branch (git branch --show-current) --check-branch
+```
+
+The command runs validator unit tests, changed-path and branch checks, C# filename/primary-type checks, TSCN structure/resource checks, Markdown relative-link/anchor checks, Godot import, .NET Release build, deterministic checks, solution generation and the main-scene script-instantiation smoke test. GitHub Actions runs this same entry point on the exact PR head.
+
+These static checks are early defect detectors, not replacements for Godot's parser or manual playtesting. See docs/VALIDATION.md for conventions, coverage and limitations.

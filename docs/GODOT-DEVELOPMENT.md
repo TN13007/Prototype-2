@@ -11,7 +11,7 @@ global.json pins the .NET SDK and Godot.NET.Sdk MSBuild SDK. The csproj intentio
 
 ## Project structure
 
-Use lowercase snake_case for authored file and directory paths unless an established convention says otherwise. Use PascalCase for C# types and Godot node names when that is the project convention.
+Use lowercase snake_case for authored scene, resource and asset paths. C# source filenames and their primary types use matching PascalCase names; Godot node names and C# types also use PascalCase. Preserve established documentation names and folders.
 
 - scenes/: authored .tscn files.
 - scripts/: C# scripts.

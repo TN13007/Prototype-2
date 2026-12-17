@@ -39,3 +39,8 @@ Record exact commands, environment, commit and results. Distinguish automated ch
 ## Pull Requests
 
 Use the PR template. Explain the problem, outcome, scope, non-goals, implementation, acceptance criteria, verification evidence and documentation impact. Link Issues accurately. The repository owner reviews and merges PRs.
+
+
+## Automated validation
+
+Run the unified command documented in docs/VALIDATION.md before opening a PR. CI runs the same command with full Git history so it can validate changed paths and the issue-scoped branch name. A passing compile alone is not sufficient.

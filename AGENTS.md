@@ -5,7 +5,7 @@ These instructions apply to coding agents working in this repository. Read the c
 ## Required context check
 
 Before editing:
-1. Read README.md, CONTRIBUTING.md, docs/WORKFLOW.md and docs/PROJECT-STATUS.md.
+1. Read README.md, CONTRIBUTING.md, docs/WORKFLOW.md and docs/PROJECT-STATUS.md and docs/VALIDATION.md.
 2. Read the active Issue, related PRs and only relevant design, architecture, testing and asset documents.
 3. Inspect the actual branch, worktree, base commit, project configuration, affected scenes/resources, implementation and tests.
 4. Trace the path from player input or external event through scene/script ownership to state change and presentation.
@@ -52,3 +52,8 @@ Keep automated tests, Godot import/build/headless checks and manual playtesting 
 Context Check → Objective → Predict & Plan → Concept Walk → Implement → Verify → Reflect → Integrate / Document.
 
 Explain code through problem → responsibility → data flow → outcome.
+
+
+## Mandatory automated validation
+
+Before review, run the unified command documented in docs/VALIDATION.md. Do not substitute a build-only check. It includes validator unit tests, branch/path naming, C# filename/type compatibility, TSCN/resource checks, Markdown links/anchors, Godot import, .NET build, deterministic checks, solution generation and main-scene C# instantiation. Report the exact result and commit SHA. CI must pass on the latest PR head.
