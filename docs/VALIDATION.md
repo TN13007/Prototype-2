@@ -40,3 +40,5 @@ A successful headless smoke test proves that the main scene's C# root script can
 Markdown relative links may target any existing repository file; heading-anchor validation applies only when the target is a Markdown file.
 
 The TSCN checker also accepts scene-instance nodes using instance=ExtResource(...), while still verifying that the referenced resource ID exists.
+
+The Python validators use only the standard library; no extra Python packages are required.
