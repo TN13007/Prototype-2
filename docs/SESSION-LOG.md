@@ -53,3 +53,13 @@ _None recorded in this log yet._
 - **PR #30 verification:** CI run [#56](https://github.com/TN13007/Prototype-2/actions/runs/50517811841) passed on exact head `1a488e26229065f12c4b5d7892c7e99afae9cf18`: 41 Python tests; GitHub metadata, scene, Markdown and naming validation; Godot import; .NET Release build (0 warnings/errors); deterministic checks; solution generation; main-scene smoke test; and C# style/whitespace checks (IDE1006, IDE0011, IDE0040).
 - **Final PR #14 verification:** CI run [#57](https://github.com/TN13007/Prototype-2/actions/runs/50517969252) passed on the exact PR #14 head `fb3384a9a53ece48ba00ea8e2f7d43fb99958f01`. It passed all 41 Python tests, metadata/scene/Markdown/naming validators, Godot import, .NET Release build (0 warnings/errors), deterministic checks, solution generation, main-scene smoke test, C# style checks for IDE1006/IDE0011/IDE0040 across all four changed C# files, and whitespace verification.
 - **Current result:** the CI failures recorded above are resolved on PR #14's verified head. PR #14 remains open for owner review; no merge to `main` was performed.
+
+
+### 2026-12-20 — Player action slice implementation started (Issue #33 / PR #39)
+
+- **Owner decision:** Approved a typed C# action model for the first slice, `WorldClock` as the sole time owner, player-owned state mutation, and replacing the fixed linear first-day flow with repeatable small actions.
+- **Base:** PR #14 branch `refactor/10-integrate-first-day-scenario`, exact parent head `3b9c83c7b478e7636d1a7b5e14c6f13e21d48ef3`; PR #14 remains open and unmerged.
+- **Implementation branch:** `feat/33-player-actions-and-state`, stacked on that exact PR #14 head.
+- **Scope:** Add `PlayerState`, typed action definitions/catalogue/service, Train and Rest, dynamic action-list UI, and deterministic checks. NPC behavior, social state, scheduling, generic event bus and world tick remain out of scope.
+- **Prototype balance assumptions:** Training starts at 0; fatigue starts at 20 on a 0–100 scale. Train costs 60 minutes, adds 1 training and 20 fatigue; Rest costs 60 minutes and removes 20 fatigue. Train is available through fatigue 80; Rest is available from fatigue 20. These are provisional tuning values, not long-term balance commitments.
+- **Verification limitation:** The connected repository workflow is available, but this execution container has neither .NET SDK nor Godot installed. Do not claim local build/import/playtest; rely on CI for automated verification and request owner UI playtest after CI passes.
