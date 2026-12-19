@@ -523,7 +523,7 @@ def main() -> int:
             args.dotnet,
             "run",
             "--project",
-            "tests/world_clock_checks/world_clock_checks.csproj",
+            "tests/world_clock_checks/WorldClockChecks.csproj",
             "--configuration",
             "Release",
         ],

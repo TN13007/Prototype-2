@@ -15,7 +15,7 @@ This file preserves engineering findings and handoff context across work session
 
 ## Open findings
 
-_None recorded in this log yet._
+- PR #14 head `1205bd17ab06e8c36c84e11fa04c6d8ad1c800d9` fails CI run #51 because `tests/world_clock_checks/world_clock_checks.csproj` violates the PascalCase C# project-file naming rule. A focused follow-up is in progress on `fix/27-world-clock-checks-project-name`.
 
 ## Session entries
 
@@ -27,3 +27,10 @@ _None recorded in this log yet._
 - **Gap review:** the repo had no durable session/error log, no general system lifecycle guide/template, no topic reference map under `docs/ai/`, and no PR-title validator. Existing workflow, product, feature, testing, asset, release and project-management documents were retained as canonical sources.
 - **Scope decision:** add only reusable RPG-relevant guidance and metadata validation. Do not copy OnlineGame multiplayer implementation notes or add agent-vendor-specific adapters/prompts/roles/skills.
 - **Verification at the time of this entry:** the new changes had not yet received their own CI result. Verify the exact latest PR head before treating this work as complete.
+
+### 2026-12-20 — CI repair: test project filename (Issue #27 / PR #14)
+
+- **Observed:** CI run #51 on PR #14 head `1205bd17ab06e8c36c84e11fa04c6d8ad1c800d9` failed in `tools/check_project_naming.py` with: `tests/world_clock_checks/world_clock_checks.csproj: C# project file stem must use PascalCase segments.`
+- **Verified cause:** the naming validator intentionally applies PascalCase to `.csproj` files under `tests/`; the existing test project filename was lowercase. The 39 Python tests, GitHub metadata, scene and Markdown checks passed before the naming failure.
+- **Repair plan:** rename the test project to `WorldClockChecks.csproj`, update the unified validation command, add direct regression tests for the naming rule and clarify it in `docs/VALIDATION.md`.
+- **Verification:** pending CI on the focused follow-up PR; do not treat PR #14 as green yet.
