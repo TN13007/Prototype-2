@@ -1,7 +1,7 @@
 # Project Status and Handoff
 
 **Project:** Text-based fantasy life simulation / RPG  
-**Status:** Runtime foundation and repository workflow baseline implemented; first-day scenario integration is in progress in PR #14  
+**Status:** Runtime foundation and repository workflow baseline implemented; reusable player-action slice is in progress in stacked PR #39  
 **Last reviewed:** 2026-12-17  
 **Default branch:** main
 
@@ -19,7 +19,7 @@
 
 The workflow and validation baseline was integrated by [PR #9](https://github.com/TN13007/Prototype-2/pull/9), merged into `main` at commit `0837112149a0990b9f683a69a1ecf83beacaaa4e`.
 
-No player-facing gameplay scenario is merged into `main` yet. The first-day scenario is being reconciled on [PR #14](https://github.com/TN13007/Prototype-2/pull/14); it is not part of the baseline until merged.
+No player-facing gameplay scenario is merged into `main` yet. PR #14 contains the earlier linear first-day scenario; [PR #39](https://github.com/TN13007/Prototype-2/pull/39) stacks an approved reusable player-action loop on that branch and replaces the fixed sequence. Both remain outside `main` until merged.
 
 ## Current product direction
 
@@ -30,7 +30,8 @@ The canonical product direction is [Game Vision](GDD.md). It is a living vision,
 ## Implemented feature status
 
 - **WS-01 — Clock:** Implemented on `main`. See [feature specification](features/world-time/WS-01-clock.md).
-- **WS-03 — Time Progression:** Partial on `main`; first-day scenario integration is in progress in [PR #14](https://github.com/TN13007/Prototype-2/pull/14). See [feature status](features/FEATURE-STATUS.md#ws-03-time-progression).
+- **WS-03 — Time Progression:** Partial on `main`; reusable player actions are in progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39). See [feature status](features/FEATURE-STATUS.md#ws-03-time-progression).
+- **PC-02 / PC-03 / PC-05:** Player training progress, fatigue and the first reusable actions are in progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39).
 - **WS-04 — World Tick:** Deferred. Time consumers own their reactions; no central tick scheduler exists.
 - All other catalogue entries remain Vision until scope is selected and implementation begins.
 
@@ -38,11 +39,11 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 
 ## Current milestone
 
-- **Milestone:** Integrate and verify the first authored player journey against the merged runtime/workflow baseline.
-- **MUST:** Verify the reconciled first-day scenario in [PR #14](https://github.com/TN13007/Prototype-2/pull/14): action order, every time change, UI node contract and completion after sleep.
-- **SHOULD:** Use the scenario to identify the smallest reusable action/time-progression behavior actually needed.
-- **COULD:** Refine additional player journeys and the Vision-level feature catalogue.
-- **WON'T:** Build a full map, needs/economy simulation, combat system or general-purpose quest framework as part of this narrow slice.
+- **Milestone:** Deliver a reusable player-action loop with player-owned outcomes.
+- **MUST:** Player can choose Train or Rest; availability is recalculated from fatigue; accepted actions update PlayerState and WorldClock exactly once; rejected actions change neither.
+- **SHOULD:** Keep the UI temporary and test the action pipeline without introducing NPC/social systems yet.
+- **COULD:** Refine activity copy and initial balance after owner playtest.
+- **WON'T:** Add NPC reactions, relationship/memory, schedules, world tick, map, inventory, combat or save/load in this increment.
 
 ## Canonical product and feature documents
 
@@ -53,10 +54,10 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 
 ## Next handoff
 
-- **Next action:** Complete CI verification for [PR #14](https://github.com/TN13007/Prototype-2/pull/14), then perform and record the manual first-day UI playtest.
-- **Starting point:** PR #14 is based directly on current `main` commit `0837112149a0990b9f683a69a1ecf83beacaaa4e`; it carries the scenario behavior forward without importing stale workflow changes from PR #6.
-- **Important:** PR #6 is an older, diverged draft and must not be merged as-is. PR #14 is its replacement implementation; close PR #6 only after the replacement's automated checks pass.
-- **Acceptance:** Preserve the agreed first-day action order, displayed text, labels, durations and completion behavior unless the owner approves a behavior change. Automated checks must cover intermediate transitions and final time; Godot import/build/headless checks must pass; manual UI playtest must be recorded by the owner.
+- **Next action:** Complete full CI for [PR #39](https://github.com/TN13007/Prototype-2/pull/39), then owner-playtest Train/Rest availability, state changes and clock progression.
+- **Starting point:** PR #39 is stacked on PR #14 head `3b9c83c7b478e7636d1a7b5e14c6f13e21d48ef3`; it replaces the fixed nine-step sequence with a small repeatable action list.
+- **Important:** PR #14 remains open and unmerged. PR #39 must be reviewed against its stacked base; neither PR is merged into `main` without explicit owner authorization.
+- **Acceptance:** Automated checks cover available/unavailable actions, player state changes, time costs and clock overflow. Godot import/build/headless smoke test must pass; manual UI playtest remains separate.
 - **Not included yet:** Branching dialogue, reusable quest authoring, NPC simulation, inventory, map, combat and save/load.
 
 ## Verification baseline
