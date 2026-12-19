@@ -258,3 +258,35 @@ When adding or changing a system:
 ## Relationship to the feature catalogue
 
 This document is a hypothesis about possible dependencies, not a build order. The [Game Vision](GDD.md) describes the intended experience, the [Feature Catalogue](features/FEATURE-CATALOG.md) lists candidate capabilities, and the [Feature Status Register](features/FEATURE-STATUS.md) records what is actually implemented. A dependency written here does not make a feature approved or required for the next milestone.
+
+
+## 8. Approved first vertical slice — player actions
+
+The broad graph above remains a vision hypothesis. The following smaller dependency chain is approved for the current first vertical slice and is based on the Train/Rest player journey.
+
+```mermaid
+flowchart TD
+  WC[WorldClock]
+  PS[PlayerState]
+  DEF[PlayerActionDefinition and Catalog]
+  AV[Action Availability]
+  EX[Action Validation and Execution]
+  UI[Main action list]
+  WC --> EX
+  PS --> AV
+  DEF --> AV
+  AV --> EX
+  DEF --> EX
+  EX --> PS
+  EX --> WC
+  EX --> UI
+```
+
+- `WorldClock` remains the sole owner of elapsed in-game time.
+- `PlayerState` owns training progress and fatigue; action code submits an outcome through its state mutation method rather than setting properties.
+- The catalogue contains only concrete supported actions. It is data, not a global manager.
+- Availability is queried from current player state and recalculated after every outcome.
+- Execution revalidates the selected action before applying its time cost and state outcome.
+- The current UI presents the available actions but does not own action rules.
+- NPC State, social relationships, memory, NPC autonomy, world-event dispatch and a general world tick are not prerequisites for this slice.
+- Add an additional abstraction only when a second real use case needs it; do not turn this small chain into a universal action/event framework.
