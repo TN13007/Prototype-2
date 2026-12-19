@@ -507,6 +507,7 @@ def main() -> int:
             "test_*.py",
             "-v",
         ],
+        [sys.executable, "tools/check_github_metadata.py"],
         [sys.executable, "tools/check_scenes.py"],
         [sys.executable, "tools/check_markdown.py"],
         [sys.executable, "tools/check_project_naming.py", "--base", args.base, "--head", args.head, "--branch", args.branch] + (["--check-branch"] if args.check_branch else []),
