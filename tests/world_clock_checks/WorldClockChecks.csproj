@@ -8,6 +8,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../scripts/WorldClock.cs" Link="WorldClock.cs" />
-    <Compile Include="../../scripts/FirstDayScenario.cs" Link="FirstDayScenario.cs" />
+    <Compile Include="../../scripts/PlayerState.cs" Link="PlayerState.cs" />
+    <Compile Include="../../scripts/PlayerActionDefinition.cs" Link="PlayerActionDefinition.cs" />
+    <Compile Include="../../scripts/PlayerActionCatalog.cs" Link="PlayerActionCatalog.cs" />
+    <Compile Include="../../scripts/PlayerActionService.cs" Link="PlayerActionService.cs" />
   </ItemGroup>
 </Project>

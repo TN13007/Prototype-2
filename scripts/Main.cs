@@ -2,60 +2,66 @@ using System;
 using Godot;
 
 /// <summary>
-/// Presents and advances the first-day scenario.
+/// Presents the current player state and the actions currently available to the player.
 /// </summary>
 public partial class Main : Control
 {
     private WorldClock? _worldClock;
-    private FirstDayScenario? _scenario;
+    private PlayerState? _playerState;
+    private PlayerActionService? _actionService;
+    private VBoxContainer? _actionList;
 
     public override void _Ready()
     {
         _worldClock = new WorldClock(7, 0);
-        _scenario = new FirstDayScenario(_worldClock);
+        _playerState = new PlayerState();
+        _actionService = new PlayerActionService(_playerState, _worldClock);
+        _actionList = GetNode<VBoxContainer>("%ActionList");
 
-        GetNode<Button>("%ActionButton").Pressed += OnActionPressed;
-        UpdateView();
+        UpdateView("Bạn vừa thức dậy. Hôm nay bạn có thể tự chọn việc mình muốn làm.");
     }
 
-    private void OnActionPressed()
+    private void OnActionPressed(string actionId)
     {
-        FirstDayScenario scenario = _scenario
-            ?? throw new InvalidOperationException("FirstDayScenario has not been initialized.");
+        PlayerActionService actionService = _actionService
+            ?? throw new InvalidOperationException("PlayerActionService has not been initialized.");
 
-        if (scenario.IsComplete)
-        {
-            return;
-        }
-
-        scenario.SelectCurrentAction();
-        UpdateView();
+        PlayerActionResult result = actionService.TryExecute(actionId);
+        UpdateView(result.Message);
     }
 
-    private void UpdateView()
+    private void UpdateView(string storyText)
     {
         WorldClock clock = _worldClock
             ?? throw new InvalidOperationException("WorldClock has not been initialized.");
-        FirstDayScenario scenario = _scenario
-            ?? throw new InvalidOperationException("FirstDayScenario has not been initialized.");
+        PlayerState playerState = _playerState
+            ?? throw new InvalidOperationException("PlayerState has not been initialized.");
+        PlayerActionService actionService = _actionService
+            ?? throw new InvalidOperationException("PlayerActionService has not been initialized.");
+        VBoxContainer actionList = _actionList
+            ?? throw new InvalidOperationException("ActionList has not been initialized.");
 
         GetNode<Label>("%DayLabel").Text = $"Ngày {clock.DayNumber}";
         GetNode<Label>("%TimeLabel").Text = $"{clock.Hour:00}:{clock.Minute:00}";
-        GetNode<RichTextLabel>("%StoryText").Text = scenario.CurrentText;
+        GetNode<Label>("%TrainingLabel").Text = $"Luyện tập: {playerState.Training}";
+        GetNode<Label>("%FatigueLabel").Text =
+            $"Mệt mỏi: {playerState.Fatigue}/{PlayerState.MaximumFatigue}";
+        GetNode<RichTextLabel>("%StoryText").Text = storyText;
 
-        Button actionButton = GetNode<Button>("%ActionButton");
-        actionButton.Visible = !scenario.IsComplete;
-        if (!scenario.IsComplete)
+        foreach (Node child in actionList.GetChildren())
         {
-            actionButton.Text = scenario.CurrentActionLabel
-                ?? throw new InvalidOperationException("An active scenario step must have an action.");
+            actionList.RemoveChild(child);
+            child.QueueFree();
         }
 
-        Label statusLabel = GetNode<Label>("%StatusLabel");
-        statusLabel.Visible = scenario.IsComplete;
-        if (scenario.IsComplete)
+        foreach (PlayerActionDefinition action in actionService.GetAvailableActions())
         {
-            statusLabel.Text = "KỊCH BẢN HOÀN THÀNH";
+            Button button = new()
+            {
+                Text = $"{action.Label} · {action.DurationMinutes} phút"
+            };
+            button.Pressed += () => OnActionPressed(action.Id);
+            actionList.AddChild(button);
         }
     }
 }

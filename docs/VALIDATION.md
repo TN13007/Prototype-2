@@ -38,9 +38,9 @@ The scene validator checks common serialized structure errors, resource declarat
 
 The Markdown validator checks ordinary inline relative links and GitHub-style heading anchors. It does not parse every Markdown extension or reference-link syntax.
 
-The main-scene smoke test loads `res://scenes/main.tscn`, verifies that its root instantiates as `Main`, adds it to the test scene tree, and asserts that the root is inside the tree and has completed its ready lifecycle. This verifies the current minimal main-scene startup contract. It does not prove UI quality, gameplay feel or the complete player journey.
+The main-scene smoke test loads `res://scenes/main.tscn`, verifies that its root instantiates as `Main`, adds it to the test scene tree, and asserts that the root is inside the tree and has completed its ready lifecycle. The first action-slice smoke test also checks the required time/player-state labels and that two actions are initially available. It does not prove UI quality, gameplay feel or the complete player journey.
 
-The current main scene contains no UI nodes. Assertions for required UI nodes must be added with the feature that introduces that UI; they must not be guessed or imported from an unrelated, unmerged gameplay branch. Manual acceptance remains necessary for UI behavior and the complete player journey.
+The main scene smoke test asserts the temporary player-action UI contract introduced by the current stacked feature branch. Update these assertions with the feature that intentionally changes the main UI. Manual acceptance remains necessary for UI behavior and the complete player journey.
 
 Markdown relative links may target any existing repository file; heading-anchor validation applies only when the target is a Markdown file.
 
