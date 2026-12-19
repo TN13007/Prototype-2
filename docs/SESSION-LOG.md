@@ -42,4 +42,5 @@ This file preserves engineering findings and handoff context across work session
 - **Exact diagnostics:** `scripts/FirstDayScenario.cs(10,44)` and `(59,26)` — IDE1006, missing `_` prefix for private fields.
 - **Verified cause:** `.editorconfig` requires private fields to use `_` + camelCase. `Steps` and `CompletionText` are private static fields and violate that rule; this is naming-only and does not require behavior changes.
 - **Repair:** rename them to `_steps` and `_completionText`, updating their references only. No scenario behavior or public API changes.
-- **Verification:** pending CI on the focused follow-up PR and then a fresh CI run on PR #14's new head.
+- **Additional CI finding:** run #55 on PR #30 stopped at GitHub metadata validation because the PR title used unsupported type `style`; corrected the title to `fix: align FirstDayScenario private fields with C# naming rules`. The code fix was not reached by that run.
+- **Verification:** pending CI on the corrected PR title and then a fresh CI run on PR #14's new head.
