@@ -38,9 +38,9 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### WS-03 Time progression
 
-**Status:** Partial on `main`; In progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39)
+**Status:** Partial on `main`; implemented on the unmerged [PR #14](https://github.com/TN13007/Prototype-2/pull/14) branch
 
-The current `main` baseline supports explicit clock advancement but does not yet contain a reusable player-facing action flow. PR #39 adds a repeatable Train/Rest slice on top of PR #14; both remain outside the implemented baseline until merged.
+The current `main` baseline supports explicit clock advancement but does not yet contain a reusable player-facing action flow. The PR #14 branch adds a repeatable Train/Rest slice; it remains outside the implemented baseline until PR #14 is merged.
 
 **Feature document:** [WS-03 — Time Progression](world-time/WS-03-time-progression.md)
 
@@ -100,7 +100,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### PC-02 Attributes
 
-**Status:** In progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39)
+**Status:** In progress on the unmerged [PR #14](https://github.com/TN13007/Prototype-2/pull/14) branch
 
 `PlayerState` currently tracks a small training-progress value for the first action slice. This is not the complete attribute model.
 
@@ -108,7 +108,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### PC-03 Condition
 
-**Status:** In progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39)
+**Status:** In progress on the unmerged [PR #14](https://github.com/TN13007/Prototype-2/pull/14) branch
 
 `PlayerState` currently tracks fatigue on a 0–100 scale for the first action slice. This is not a complete needs or condition simulation.
 
@@ -124,7 +124,7 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### PC-05 Personal actions
 
-**Status:** In progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39)
+**Status:** In progress on the unmerged [PR #14](https://github.com/TN13007/Prototype-2/pull/14) branch
 
 The first reusable player action flow supports Train and Rest with availability, validation, time costs and player-owned outcomes.
 
@@ -134,9 +134,11 @@ The first reusable player action flow supports Train and Rest with availability,
 
 ### NPC-01 NPC profiles
 
-**Status:** Vision
+**Status:** In progress in [Issue #34](https://github.com/TN13007/Prototype-2/issues/34)
 
-Candidate capability only. No implementation scope or acceptance criteria have been approved.
+A minimal NPC profile provides stable identity data independently from runtime state and interaction rules. The current slice uses one generic sample NPC; it does not special-case a family member or other named character.
+
+**Evidence:** [Issue #34](https://github.com/TN13007/Prototype-2/issues/34) · [NpcProfile](../../scripts/NpcProfile.cs)
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
@@ -166,9 +168,11 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### NPC-05 Reactions
 
-**Status:** Vision
+**Status:** In progress in [Issue #34](https://github.com/TN13007/Prototype-2/issues/34)
 
-Candidate capability only. No implementation scope or acceptance criteria have been approved.
+A narrow interaction service filters actions against the selected NPC's Busy/Free state, revalidates execution and returns an immediate context-sensitive result. This is not full NPC autonomy or a general dialogue system.
+
+**Evidence:** [Issue #34](https://github.com/TN13007/Prototype-2/issues/34) · [NpcInteractionService](../../scripts/NpcInteractionService.cs)
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
@@ -294,9 +298,11 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### IS-02 Character interactions
 
-**Status:** Vision
+**Status:** In progress in [Issue #34](https://github.com/TN13007/Prototype-2/issues/34)
 
-Candidate capability only. No implementation scope or acceptance criteria have been approved.
+The current prototype presents only interactions available for the selected NPC's current context. This is a narrow first slice, not the complete character-interaction system.
+
+**Evidence:** [Issue #34](https://github.com/TN13007/Prototype-2/issues/34) · [NpcInteractionService](../../scripts/NpcInteractionService.cs)
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 

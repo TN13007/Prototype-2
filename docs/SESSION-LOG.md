@@ -63,3 +63,14 @@ _None recorded in this log yet._
 - **Scope:** Add `PlayerState`, typed action definitions/catalogue/service, Train and Rest, dynamic action-list UI, and deterministic checks. NPC behavior, social state, scheduling, generic event bus and world tick remain out of scope.
 - **Prototype balance assumptions:** Training starts at 0; fatigue starts at 20 on a 0–100 scale. Train costs 60 minutes, adds 1 training and 20 fatigue; Rest costs 60 minutes and removes 20 fatigue. Train is available through fatigue 80; Rest is available from fatigue 20. These are provisional tuning values, not long-term balance commitments.
 - **Verification limitation:** The connected repository workflow is available, but this execution container has neither .NET SDK nor Godot installed. Do not claim local build/import/playtest; rely on CI for automated verification and request owner UI playtest after CI passes.
+
+
+### 2026-12-20 — Context-sensitive NPC interaction slice (Issue #34)
+
+- **Owner decision:** Use a generic NPC test sample; a family member or other named NPC is profile data, not a special-case rule. Keep player self-actions in `PlayerActionService` and NPC interactions in a separate `NpcInteractionService`; do not introduce a global action context/registry.
+- **Research principles applied:** Filter available interactions against the selected NPC; keep irrelevant actions out of the visible list; distinguish availability from the NPC's context-dependent response; let state-owning systems resolve consequences.
+- **Base:** PR #14 branch head `d139ab09df4dd619f1317016369bf24466db646b`. CI run [#70](https://github.com/TN13007/Prototype-2/actions/runs/50522201763) passed on this exact SHA before this work began.
+- **Implementation branch:** `feat/34-stateful-npc-interactions`, created from that exact verified head.
+- **Scope:** Generic NPC profile; NPC-owned Busy/Free state; contextual interaction availability; Greet response differs by context; Talk is available only while Free; Ask for Help changes Free to Busy; a test-only control switches Busy/Free; deterministic tests and main-scene smoke assertions.
+- **Explicit limits:** No relationships, memory, schedules, goals, autonomy, dialogue framework, global action registry or world tick. NPC interactions do not advance `WorldClock` in this prototype slice; interaction time costs need a later concrete design.
+- **Verification limitation:** Connected GitHub tools can update repository content and CI, but the local Godot/.NET worktree is unavailable. Do not claim local build, scene run or manual playtest.

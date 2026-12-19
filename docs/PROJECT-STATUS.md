@@ -1,7 +1,7 @@
 # Project Status and Handoff
 
 **Project:** Text-based fantasy life simulation / RPG  
-**Status:** Runtime foundation and repository workflow baseline implemented; reusable player-action slice is in progress in stacked PR #39  
+**Status:** Runtime/workflow foundation and reusable player-action slice implemented on the open PR #14 branch; context-sensitive NPC interaction slice is in progress on Issue #34  
 **Last reviewed:** 2026-12-17  
 **Default branch:** main
 
@@ -19,7 +19,7 @@
 
 The workflow and validation baseline was integrated by [PR #9](https://github.com/TN13007/Prototype-2/pull/9), merged into `main` at commit `0837112149a0990b9f683a69a1ecf83beacaaa4e`.
 
-No player-facing gameplay scenario is merged into `main` yet. PR #14 contains the earlier linear first-day scenario; [PR #39](https://github.com/TN13007/Prototype-2/pull/39) stacks an approved reusable player-action loop on that branch and replaces the fixed sequence. Both remain outside `main` until merged.
+No player-facing gameplay slice is merged into `main` yet. PR #14 remains open and unmerged. [PR #39](https://github.com/TN13007/Prototype-2/pull/39) was merged into the PR #14 branch, replacing the fixed first-day sequence with reusable Train/Rest actions. Issue #34 adds a separate context-filtered NPC interaction service on a branch stacked on the verified PR #14 head.
 
 ## Current product direction
 
@@ -30,8 +30,9 @@ The canonical product direction is [Game Vision](GDD.md). It is a living vision,
 ## Implemented feature status
 
 - **WS-01 — Clock:** Implemented on `main`. See [feature specification](features/world-time/WS-01-clock.md).
-- **WS-03 — Time Progression:** Partial on `main`; reusable player actions are in progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39). See [feature status](features/FEATURE-STATUS.md#ws-03-time-progression).
-- **PC-02 / PC-03 / PC-05:** Player training progress, fatigue and the first reusable actions are in progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39).
+- **WS-03 — Time Progression:** Partial on `main`; reusable Train/Rest actions are implemented on the unmerged PR #14 branch. See [feature status](features/FEATURE-STATUS.md#ws-03-time-progression).
+- **PC-02 / PC-03 / PC-05:** Player training progress, fatigue and the first reusable actions are implemented on the unmerged PR #14 branch.
+- **NPC-01 / NPC-05 / IS-02:** Generic NPC identity, Busy/Free state and immediate context-sensitive interactions are in progress under Issue #34.
 - **WS-04 — World Tick:** Deferred. Time consumers own their reactions; no central tick scheduler exists.
 - All other catalogue entries remain Vision until scope is selected and implementation begins.
 
@@ -39,11 +40,11 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 
 ## Current milestone
 
-- **Milestone:** Deliver a reusable player-action loop with player-owned outcomes.
-- **MUST:** Player can choose Train or Rest; availability is recalculated from fatigue; accepted actions update PlayerState and WorldClock exactly once; rejected actions change neither.
-- **SHOULD:** Keep the UI temporary and test the action pipeline without introducing NPC/social systems yet.
-- **COULD:** Refine activity copy and initial balance after owner playtest.
-- **WON'T:** Add NPC reactions, relationship/memory, schedules, world tick, map, inventory, combat or save/load in this increment.
+- **Milestone:** Validate one contextual NPC interaction on top of the reusable player-action slice.
+- **MUST:** NPC profile identity is data-driven; NPC state owns Busy/Free; available interactions are filtered by that state; execution revalidates availability; greeting produces different responses; accepted help changes the NPC to Busy.
+- **SHOULD:** Keep the test UI small and make the contextual list visible without introducing a global action framework.
+- **COULD:** Refine interaction copy after owner playtest.
+- **WON'T:** Add relationship scores, memory, schedules, goals, autonomy, world tick, generic dialogue, generic action registry, map, inventory, combat or save/load. NPC interactions do not advance WorldClock in this prototype slice.
 
 ## Canonical product and feature documents
 
@@ -54,11 +55,11 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 
 ## Next handoff
 
-- **Next action:** Complete full CI for [PR #39](https://github.com/TN13007/Prototype-2/pull/39), then owner-playtest Train/Rest availability, state changes and clock progression.
-- **Starting point:** PR #39 is stacked on PR #14 head `3b9c83c7b478e7636d1a7b5e14c6f13e21d48ef3`; it replaces the fixed nine-step sequence with a small repeatable action list.
-- **Important:** PR #14 remains open and unmerged. PR #39 must be reviewed against its stacked base; neither PR is merged into `main` without explicit owner authorization.
-- **Acceptance:** Automated checks cover available/unavailable actions, player state changes, time costs and clock overflow. Godot import/build/headless smoke test must pass; manual UI playtest remains separate.
-- **Not included yet:** Branching dialogue, reusable quest authoring, NPC simulation, inventory, map, combat and save/load.
+- **Next action:** Complete CI for Issue #34's PR, then owner-playtest Busy/Free filtering, greeting responses and the help interaction's state transition.
+- **Starting point:** Issue #34 branch `feat/34-stateful-npc-interactions` is stacked on PR #14 head `d139ab09df4dd619f1317016369bf24466db646b`; PR #14 remains open and unmerged.
+- **Important:** PR #39 is already merged into PR #14's branch. Do not merge PR #14 or the Issue #34 follow-up without explicit owner authorization.
+- **Acceptance:** Automated checks cover contextual interaction availability, context-sensitive greeting, state mutation, rejection of a repeated help request while Busy, and main-scene NPC UI smoke assertions. Full Godot/.NET CI and manual UI playtest remain separate.
+- **Not included yet:** NPC autonomy, relationships, memory, schedules, branching dialogue, reusable quest authoring, inventory, map, combat and save/load.
 
 ## Verification baseline
 
@@ -68,8 +69,8 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 | Godot import and .NET Release build | Passed in [CI run #39](https://github.com/TN13007/Prototype-2/actions/runs/50061691830) |
 | Deterministic WorldClock checks | Passed in [CI run #39](https://github.com/TN13007/Prototype-2/actions/runs/50061691830) |
 | Main-scene root instantiation and ready-lifecycle smoke test | Passed in [CI run #39](https://github.com/TN13007/Prototype-2/actions/runs/50061691830) |
-| First-day scenario checks | Not part of the current `main` baseline; included in PR #14 and pending CI |
-| Manual first-day scenario playtest | Not run; required before PR #14 is ready for owner acceptance |
+| PR #14 player-action slice | Passed in [CI run #70](https://github.com/TN13007/Prototype-2/actions/runs/50522201763) on exact head `d139ab09df4dd619f1317016369bf24466db646b` |
+| Manual Train/Rest playtest | Owner previously reported successful test; NPC interactions not yet playtested |
 
 ## Workflow completion and tracking
 
