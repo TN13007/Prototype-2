@@ -497,6 +497,12 @@ internal static class Program
         AssertEqual(false, memory.TryRemember(conversation, knowledge), "Ordinary conversation is not selected for memory");
         AssertEqual(1, memory.Memories.Count, "Only the selected event is remembered");
         AssertEqual(true, memory.RemembersPromiseMadeTo("player"), "Memory can be queried by its promise target");
+
+        NpcKnowledge witnessKnowledge = new("npc_b");
+        NpcMemory witnessMemory = new("npc_b");
+        AssertEqual(true, witnessKnowledge.TryLearnFromWitnessing(promise), "Witness learns the promise");
+        AssertEqual(true, witnessMemory.TryRemember(promise, witnessKnowledge), "Witness can remember a known promise");
+        AssertEqual(1, witnessMemory.Memories.Count, "Witness retains the selected promise");
     }
 
     private static void TestSocialStateRejectsDuplicateEventIds()

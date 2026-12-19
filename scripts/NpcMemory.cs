@@ -33,8 +33,7 @@ public sealed class NpcMemory
             !knowledge.TryGetRecord(socialEvent.Id, out KnowledgeRecord? knowledgeRecord) ||
             knowledgeRecord is null ||
             knowledgeRecord.SocialEvent != socialEvent ||
-            socialEvent.EventType != SocialEventType.HelpPromiseMade ||
-            socialEvent.ActorId != CharacterId
+            socialEvent.EventType != SocialEventType.HelpPromiseMade
         )
         {
             return false;
