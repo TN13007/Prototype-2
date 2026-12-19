@@ -27,7 +27,16 @@ public partial class Main : Control
 
         _selectedNpc = new NpcProfile("sample_npc", "NPC mẫu");
         _selectedNpcState = new NpcState();
-        _npcInteractionService = new NpcInteractionService();
+
+        RelationshipState relationshipState = new("player", _selectedNpc.Id);
+        NpcKnowledge npcKnowledge = new(_selectedNpc.Id);
+        NpcMemory npcMemory = new(_selectedNpc.Id);
+        _npcInteractionService = new NpcInteractionService(
+            "player",
+            relationshipState,
+            npcKnowledge,
+            npcMemory
+        );
         _npcInteractionList = GetNode<HBoxContainer>("%NpcInteractionList");
         _npcNameLabel = GetNode<Label>("%NpcNameLabel");
         _npcStatusLabel = GetNode<Label>("%NpcStatusLabel");

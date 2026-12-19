@@ -15,7 +15,8 @@ public static class NpcInteractionCatalog
                     true,
                     false,
                     "Bạn chào {npc}, nhưng họ đang bận nên chỉ đáp lại ngắn gọn.",
-                    "Bạn chào {npc}. Họ vui vẻ đáp lại và sẵn sàng trò chuyện."
+                    "Bạn chào {npc}. Họ vui vẻ đáp lại và sẵn sàng trò chuyện.",
+                    "Bạn chào {npc}. Họ đáp lại và nhắc rằng mình đã hứa sẽ giúp bạn."
                 ),
                 new NpcInteractionDefinition(
                     "talk",
@@ -31,7 +32,8 @@ public static class NpcInteractionCatalog
                     false,
                     true,
                     "Bạn chưa thể nhờ {npc} giúp vì họ đang bận.",
-                    "Bạn nhờ {npc} giúp đỡ. Họ tạm gác việc riêng để hỗ trợ bạn."
+                    "Bạn nhờ {npc} giúp đỡ. Họ hứa sẽ giúp bạn khi có thể.",
+                    CreatesEventType: SocialEventType.HelpPromiseMade
                 )
             });
 

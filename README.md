@@ -32,7 +32,7 @@ Run from a feature branch and the repository root:
 python tools/validate.py --base origin/main --head HEAD --branch (git branch --show-current) --check-branch
 ```
 
-The unified command runs validator unit tests, naming and changed-path checks, C# filename/type checks, scene/resource checks, Markdown links/anchors, Godot import, .NET Release build, deterministic WorldClock, player-action and NPC-interaction checks, solution generation and a main-scene smoke test that asserts the C# root, player UI, sample NPC state controls and contextual interaction list. GitHub Actions uses the same command.
+The unified command runs validator unit tests, naming and changed-path checks, C# filename/type checks, scene/resource checks, Markdown links/anchors, Godot import, .NET Release build, deterministic WorldClock, player-action, NPC-interaction and social-state checks, solution generation and a main-scene smoke test that asserts the C# root, player UI, sample NPC state controls and contextual interaction list. GitHub Actions uses the same command.
 
 These checks do not replace manual playtesting of UI, input, visuals, timing or gameplay feel.
 

@@ -32,6 +32,9 @@ internal static class Program
             TestNpcGreetingUsesProfileDataAndContext();
             TestAskForHelpChangesNpcStateAndCannotBeRepeatedWhileBusy();
             TestUnknownNpcInteractionDoesNotChangeState();
+            TestNpcKnowledgeRequiresAnExplicitSource();
+            TestNpcMemoryIsSelectiveAndRequiresKnowledge();
+            TestSocialStateRejectsDuplicateEventIds();
 
             Console.WriteLine("All deterministic checks passed.");
             return 0;
@@ -360,7 +363,8 @@ internal static class Program
 
     private static void TestNpcInteractionAvailabilityDependsOnContext()
     {
-        NpcInteractionService interactions = new();
+        NpcProfile npc = new("sample_npc", "NPC thử nghiệm");
+        NpcInteractionService interactions = CreateNpcInteractionService(npc);
         NpcInteractionDefinition[] freeInteractions = interactions.GetAvailableInteractions(new NpcState());
 
         AssertEqual(3, freeInteractions.Length, "Available interactions while NPC is free");
@@ -378,7 +382,7 @@ internal static class Program
     private static void TestNpcGreetingUsesProfileDataAndContext()
     {
         NpcProfile npc = new("sample_npc", "Người gác cổng");
-        NpcInteractionService interactions = new();
+        NpcInteractionService interactions = CreateNpcInteractionService(npc);
 
         NpcInteractionResult freeGreeting =
             interactions.TryExecute(npc, new NpcState(), "greet");
@@ -396,27 +400,121 @@ internal static class Program
     {
         NpcProfile npc = new("sample_npc", "NPC thử nghiệm");
         NpcState state = new();
-        NpcInteractionService interactions = new();
+        RelationshipState relationship = new("player", npc.Id);
+        NpcKnowledge knowledge = new(npc.Id);
+        NpcMemory memory = new(npc.Id);
+        NpcInteractionService interactions = new("player", relationship, knowledge, memory);
 
         NpcInteractionResult first = interactions.TryExecute(npc, state, "ask_for_help");
+
         AssertEqual(true, first.Succeeded, "First help request");
         AssertEqual(true, state.IsBusy, "NPC becomes busy after accepting help request");
+        AssertEqual(1, relationship.Facts.Count, "Relationship fact after accepted promise");
+        AssertEqual(SocialEventType.HelpPromiseMade, relationship.Facts[0].EventType, "Recorded relationship fact type");
+        AssertEqual(1, knowledge.Records.Count, "NPC knowledge after accepted promise");
+        AssertEqual(1, memory.Memories.Count, "NPC memory after accepted promise");
+
+        SocialEvent promise = memory.Memories[0];
+        AssertEqual(npc.Id, promise.ActorId, "NPC is the promise actor");
+        AssertEqual("player", promise.TargetId, "Player is the promise target");
+        AssertEqual(true, knowledge.TryGetRecord(promise.Id, out KnowledgeRecord? record), "NPC knows its own promise");
+        AssertEqual(KnowledgeSource.DirectExperience, record!.Source, "Promise knowledge source");
+
+        NpcInteractionResult greeting = interactions.TryExecute(npc, state, "greet");
+        AssertEqual(true, greeting.Succeeded, "Greeting after accepted promise");
+        AssertEqual(true, greeting.Message.Contains("đã hứa"), "Greeting reflects remembered promise");
 
         NpcInteractionResult repeated = interactions.TryExecute(npc, state, "ask_for_help");
         AssertEqual(false, repeated.Succeeded, "Repeated help request while NPC is busy");
         AssertEqual(true, state.IsBusy, "NPC remains busy after rejected repeated request");
+        AssertEqual(1, relationship.Facts.Count, "Rejected repeated request adds no relationship fact");
+        AssertEqual(1, knowledge.Records.Count, "Rejected repeated request adds no knowledge record");
+        AssertEqual(1, memory.Memories.Count, "Rejected repeated request adds no memory");
     }
 
     private static void TestUnknownNpcInteractionDoesNotChangeState()
     {
         NpcProfile npc = new("sample_npc", "NPC thử nghiệm");
         NpcState state = new();
-        NpcInteractionService interactions = new();
+        NpcInteractionService interactions = CreateNpcInteractionService(npc);
 
         NpcInteractionResult result = interactions.TryExecute(npc, state, "unknown");
 
         AssertEqual(false, result.Succeeded, "Unknown NPC interaction result");
         AssertEqual(false, state.IsBusy, "NPC state after unknown interaction");
+    }
+
+    private static NpcInteractionService CreateNpcInteractionService(NpcProfile npc)
+    {
+        return new NpcInteractionService(
+            "player",
+            new RelationshipState("player", npc.Id),
+            new NpcKnowledge(npc.Id),
+            new NpcMemory(npc.Id)
+        );
+    }
+
+    private static void TestNpcKnowledgeRequiresAnExplicitSource()
+    {
+        SocialEvent promise = new("promise-1", SocialEventType.HelpPromiseMade, "npc_a", "player");
+
+        NpcKnowledge uninformedNpc = new("npc_b");
+        AssertEqual(false, uninformedNpc.Knows(promise.Id), "An existing event is not automatically known");
+        AssertEqual(false, uninformedNpc.TryLearnFromDirectExperience(promise), "A non-participant cannot claim direct experience");
+        AssertEqual(false, uninformedNpc.Knows(promise.Id), "An unwitnessed event remains unknown");
+
+        NpcKnowledge participant = new("npc_a");
+        AssertEqual(true, participant.TryLearnFromDirectExperience(promise), "A participant learns through direct experience");
+        AssertEqual(true, participant.TryGetRecord(promise.Id, out KnowledgeRecord? directRecord), "Direct knowledge record exists");
+        AssertEqual(KnowledgeSource.DirectExperience, directRecord!.Source, "Direct experience source");
+
+        NpcKnowledge witness = new("npc_b");
+        AssertEqual(true, witness.TryLearnFromWitnessing(promise), "Caller can explicitly report a witnessed event");
+        AssertEqual(true, witness.TryGetRecord(promise.Id, out KnowledgeRecord? witnessRecord), "Witnessed knowledge record exists");
+        AssertEqual(KnowledgeSource.Witnessed, witnessRecord!.Source, "Witnessed source");
+
+        NpcKnowledge listener = new("npc_c");
+        AssertEqual(true, listener.TryLearnFromBeingTold(promise, "npc_a"), "Caller can explicitly report being told");
+        AssertEqual(true, listener.TryGetRecord(promise.Id, out KnowledgeRecord? toldRecord), "Told knowledge record exists");
+        AssertEqual(KnowledgeSource.Told, toldRecord!.Source, "Told source");
+        AssertEqual("npc_a", toldRecord.SourceCharacterId, "Identity of the teller");
+        AssertEqual(false, listener.TryLearnFromBeingTold(promise, "npc_c"), "An NPC cannot tell itself");
+    }
+
+    private static void TestNpcMemoryIsSelectiveAndRequiresKnowledge()
+    {
+        SocialEvent promise = new("promise-2", SocialEventType.HelpPromiseMade, "npc_a", "player");
+        SocialEvent conversation = new("conversation-1", SocialEventType.ConversationStarted, "npc_a", "player");
+        NpcKnowledge knowledge = new("npc_a");
+        NpcMemory memory = new("npc_a");
+
+        AssertEqual(false, memory.TryRemember(promise, knowledge), "Unknown events cannot become memories");
+        AssertEqual(true, knowledge.TryLearnFromDirectExperience(promise), "NPC learns the promise");
+        AssertEqual(true, knowledge.TryLearnFromDirectExperience(conversation), "NPC learns the conversation");
+        AssertEqual(true, memory.TryRemember(promise, knowledge), "Selected promise becomes a memory");
+        AssertEqual(false, memory.TryRemember(conversation, knowledge), "Ordinary conversation is not selected for memory");
+        AssertEqual(1, memory.Memories.Count, "Only the selected event is remembered");
+        AssertEqual(true, memory.RemembersPromiseMadeTo("player"), "Memory can be queried by its promise target");
+    }
+
+    private static void TestSocialStateRejectsDuplicateEventIds()
+    {
+        SocialEvent promise = new("promise-duplicate", SocialEventType.HelpPromiseMade, "npc_a", "player");
+        RelationshipState relationship = new("npc_a", "player");
+        NpcKnowledge knowledge = new("npc_a");
+        NpcMemory memory = new("npc_a");
+
+        AssertEqual(true, relationship.TryRecordFact(promise), "First relationship fact");
+        AssertEqual(false, relationship.TryRecordFact(promise), "Duplicate relationship fact");
+        AssertEqual(1, relationship.Facts.Count, "Relationship fact count after duplicate");
+
+        AssertEqual(true, knowledge.TryLearnFromDirectExperience(promise), "First knowledge record");
+        AssertEqual(false, knowledge.TryLearnFromBeingTold(promise, "npc_b"), "Duplicate knowledge from another source");
+        AssertEqual(1, knowledge.Records.Count, "Knowledge count after duplicate");
+
+        AssertEqual(true, memory.TryRemember(promise, knowledge), "First memory");
+        AssertEqual(false, memory.TryRemember(promise, knowledge), "Duplicate memory");
+        AssertEqual(1, memory.Memories.Count, "Memory count after duplicate");
     }
 
     private static void AssertThrows<TException>(Action action, string failureMessage)

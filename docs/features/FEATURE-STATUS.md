@@ -166,11 +166,11 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### NPC-05 Reactions
 
-**Status:** In progress in [PR #40](https://github.com/TN13007/Prototype-2/pull/40)
+**Status:** In progress in Issue [#35](https://github.com/TN13007/Prototype-2/issues/35)
 
-A narrow interaction service filters actions against the selected NPC's Busy/Free state, revalidates execution and returns an immediate context-sensitive result. This is not full NPC autonomy or a general dialogue system.
+A narrow interaction service filters actions against the selected NPC's Busy/Free state and revalidates execution. The first social consequence records an accepted help promise, the NPC's direct knowledge and selective memory; a later Greet can react to that memory. This is not full NPC autonomy or a general dialogue system.
 
-**Evidence:** [PR #40](https://github.com/TN13007/Prototype-2/pull/40) · [NpcInteractionService](../../scripts/NpcInteractionService.cs)
+**Evidence:** [Issue #35](https://github.com/TN13007/Prototype-2/issues/35) · [NpcInteractionService](../../scripts/NpcInteractionService.cs) · [NpcMemory](../../scripts/NpcMemory.cs)
 
 ## NP — Needs & Personality
 
@@ -244,11 +244,11 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### SR-01 Relationship links
 
-**Status:** Vision
+**Status:** In progress in Issue [#35](https://github.com/TN13007/Prototype-2/issues/35)
 
-Candidate capability only. No implementation scope or acceptance criteria have been approved.
+A minimal relationship state stores event-backed facts for one character pair. It does not calculate affinity, trust or a numeric relationship score.
 
-**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
+**Evidence:** [Issue #35](https://github.com/TN13007/Prototype-2/issues/35) · [RelationshipState](../../scripts/RelationshipState.cs)
 
 ### SR-02 Affinity
 
@@ -276,11 +276,11 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### SR-05 Relationship history
 
-**Status:** Vision
+**Status:** In progress in Issue [#35](https://github.com/TN13007/Prototype-2/issues/35)
 
-Candidate capability only. No implementation scope or acceptance criteria have been approved.
+The first recorded relationship fact is an NPC's accepted promise to help the player. The fact is tied to one immutable event ID and cannot be applied twice.
 
-**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
+**Evidence:** [Issue #35](https://github.com/TN13007/Prototype-2/issues/35) · [SocialEvent](../../scripts/SocialEvent.cs) · [RelationshipState](../../scripts/RelationshipState.cs)
 
 ## IS — Interaction System
 

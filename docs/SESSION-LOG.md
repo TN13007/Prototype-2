@@ -75,3 +75,13 @@ _None recorded in this log yet._
 - **Explicit limits:** No relationships, memory, schedules, goals, autonomy, dialogue framework, global action registry or world tick. NPC interactions do not advance `WorldClock` in this prototype slice; interaction time costs need a later concrete design.
 - **Automated verification:** CI run [#72](https://github.com/TN13007/Prototype-2/actions/runs/50523969833) passed on exact PR #40 head `7e0011cf9b8e719529d1d92af664d41380cef1f3`: 41 Python tests; scene, naming, Markdown and metadata validation; Godot import; .NET Release build (0 warnings/errors); deterministic WorldClock/player/NPC checks; solution generation; main-scene smoke test (`MAIN_SCENE_SMOKE_TEST_PASSED`); C# style (IDE1006, IDE0011, IDE0040) and whitespace checks.
 - **Verification limitation:** The local Godot/.NET worktree is unavailable, so no local build or manual UI playtest was performed. Owner UI acceptance remains pending.
+
+
+### 2026-12-20 — Relationship facts, NPC knowledge and selective memory (Issue #35)
+
+- **Owner decision:** Approved the accepted Ask for Help interaction as the first social event. It creates a promise, not proof that help was completed.
+- **Base:** PR #14 branch head `089e9a7f1203b95e319a463c3d15f997629cb681`; CI run [#74](https://github.com/TN13007/Prototype-2/actions/runs/50524771541) passed on that exact SHA.
+- **Implementation branch:** `feat/35-npc-knowledge-and-memory`, created from the verified PR #14 head.
+- **Scope:** Immutable `HelpPromiseMade` event; pair-owned relationship fact; per-NPC knowledge with DirectExperience, Witnessed and Told sources; selective promise memory; Greet reaction; deterministic tests.
+- **Explicit limits:** Witnessed is an explicit caller assertion because no location/presence system exists. Told requires a teller identity but does not implement rumor propagation. No inferred knowledge, global event history, relationship meters, promise fulfillment, schedules, goals, autonomy, world tick or save/load.
+- **Verification at implementation start:** Not yet run on this branch. The repository connector has no local Godot/.NET worktree; CI must verify the exact PR head. Manual UI playtest remains separate.

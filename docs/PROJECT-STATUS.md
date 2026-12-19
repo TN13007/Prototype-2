@@ -1,7 +1,7 @@
 # Project Status and Handoff
 
 **Project:** Text-based fantasy life simulation / RPG  
-**Status:** Runtime/workflow foundation and reusable player-action slice implemented on the open PR #14 branch; context-sensitive NPC interaction slice is in progress in PR #40  
+**Status:** Runtime/workflow, player-action and context-sensitive NPC interaction slices are implemented on the open PR #14 branch; NPC relationship facts, knowledge and memory are in progress in Issue #35  
 **Last reviewed:** 2026-12-20  
 **Default branch:** main
 
@@ -40,11 +40,11 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 
 ## Current milestone
 
-- **Milestone:** Validate one contextual NPC interaction on top of the reusable player-action slice.
-- **MUST:** NPC profile identity is data-driven; NPC state owns Busy/Free; available interactions are filtered by that state; execution revalidates availability; greeting produces different responses; accepted help changes the NPC to Busy.
-- **SHOULD:** Keep the test UI small and make the contextual list visible without introducing a global action framework.
-- **COULD:** Refine interaction copy after owner playtest.
-- **WON'T:** Add relationship scores, memory, schedules, goals, autonomy, world tick, generic dialogue, generic action registry, map, inventory, combat or save/load. NPC interactions do not advance WorldClock in this prototype slice.
+- **Milestone:** Give one accepted NPC interaction a persistent, knowledge-limited social consequence.
+- **MUST:** An accepted Ask for Help creates one `HelpPromiseMade` event; the NPC directly knows and selectively remembers it; the NPC/player relationship records the fact; a later Greet can mention the promise; repeated/rejected requests add no duplicate consequence.
+- **SHOULD:** Keep relationship facts, NPC knowledge and memory in separate state owners with explicit sources and event identity.
+- **COULD:** Add further event types only when a player journey requires them.
+- **WON'T:** Add relationship meters, inference, automatic witness detection, rumor propagation, global event history/event bus, schedules, goals, autonomy, world tick, generic dialogue, map, inventory, combat or save/load. NPC interactions still do not advance `WorldClock`.
 
 ## Canonical product and feature documents
 
@@ -55,11 +55,11 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 
 ## Next handoff
 
-- **Next action:** Owner-playtest [PR #40](https://github.com/TN13007/Prototype-2/pull/40): Busy/Free filtering, greeting responses and the help interaction's state transition.
-- **Starting point:** [PR #40](https://github.com/TN13007/Prototype-2/pull/40), branch `feat/34-stateful-npc-interactions`, is stacked on PR #14 head `d139ab09df4dd619f1317016369bf24466db646b` and currently verified through head `7e0011cf9b8e719529d1d92af664d41380cef1f3`; PR #14 remains open and unmerged.
-- **Important:** PR #39 is already merged into PR #14's branch. Do not merge PR #14 or PR #40 without explicit owner authorization.
-- **Acceptance:** Automated checks cover contextual interaction availability, context-sensitive greeting, state mutation, rejection of a repeated help request while Busy, and main-scene NPC UI smoke assertions; full CI passed in [run #72](https://github.com/TN13007/Prototype-2/actions/runs/50523969833) on exact head `7e0011cf9b8e719529d1d92af664d41380cef1f3`. Manual UI playtest remains separate and is still pending.
-- **Not included yet:** NPC autonomy, relationships, memory, schedules, branching dialogue, reusable quest authoring, inventory, map, combat and save/load.
+- **Next action:** Complete Issue #35 implementation and verify the exact latest PR head, then owner-playtest Ask for Help → Greet and confirm the promise is remembered without implying it was fulfilled.
+- **Starting point:** PR #14 branch head `089e9a7f1203b95e319a463c3d15f997629cb681`, verified by CI run #74; Issue #35 is stacked on this head. PR #14 remains open and unmerged.
+- **Important:** PR #39 and PR #40 are already integrated into PR #14's branch. Do not merge PR #14 or the Issue #35 PR without explicit owner authorization.
+- **Acceptance:** Deterministic tests cover knowledge sources, unknown/unwitnessed events, selective memory, duplicate IDs and the promise-to-Greet journey. Full CI and manual UI acceptance are separate.
+- **Not included yet:** NPC goals/autonomy, independent activities, schedules, automatic witness detection, rumor propagation, relationship meters, promise fulfillment/breaking, map, inventory, combat and save/load.
 
 ## Verification baseline
 
