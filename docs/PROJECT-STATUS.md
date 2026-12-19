@@ -1,7 +1,7 @@
 # Project Status and Handoff
 
 **Project:** Text-based fantasy life simulation / RPG  
-**Status:** Runtime/workflow foundation and reusable player-action slice implemented on the open PR #14 branch; context-sensitive NPC interaction slice is in progress on Issue #34  
+**Status:** Runtime/workflow foundation and reusable player-action slice implemented on the open PR #14 branch; context-sensitive NPC interaction slice is in progress in PR #40  
 **Last reviewed:** 2026-12-20  
 **Default branch:** main
 
@@ -55,10 +55,10 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 
 ## Next handoff
 
-- **Next action:** Complete CI for [PR #40](https://github.com/TN13007/Prototype-2/pull/40), then owner-playtest Busy/Free filtering, greeting responses and the help interaction's state transition.
-- **Starting point:** [PR #40](https://github.com/TN13007/Prototype-2/pull/40), branch `feat/34-stateful-npc-interactions`, is stacked on PR #14 head `d139ab09df4dd619f1317016369bf24466db646b`; PR #14 remains open and unmerged.
+- **Next action:** Owner-playtest [PR #40](https://github.com/TN13007/Prototype-2/pull/40): Busy/Free filtering, greeting responses and the help interaction's state transition.
+- **Starting point:** [PR #40](https://github.com/TN13007/Prototype-2/pull/40), branch `feat/34-stateful-npc-interactions`, is stacked on PR #14 head `d139ab09df4dd619f1317016369bf24466db646b` and currently verified through head `7e0011cf9b8e719529d1d92af664d41380cef1f3`; PR #14 remains open and unmerged.
 - **Important:** PR #39 is already merged into PR #14's branch. Do not merge PR #14 or PR #40 without explicit owner authorization.
-- **Acceptance:** Automated checks cover contextual interaction availability, context-sensitive greeting, state mutation, rejection of a repeated help request while Busy, and main-scene NPC UI smoke assertions. Full Godot/.NET CI and manual UI playtest remain separate.
+- **Acceptance:** Automated checks cover contextual interaction availability, context-sensitive greeting, state mutation, rejection of a repeated help request while Busy, and main-scene NPC UI smoke assertions; full CI passed in [run #72](https://github.com/TN13007/Prototype-2/actions/runs/50523969833) on exact head `7e0011cf9b8e719529d1d92af664d41380cef1f3`. Manual UI playtest remains separate and is still pending.
 - **Not included yet:** NPC autonomy, relationships, memory, schedules, branching dialogue, reusable quest authoring, inventory, map, combat and save/load.
 
 ## Verification baseline
@@ -70,7 +70,9 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 | Deterministic WorldClock checks | Passed in [CI run #39](https://github.com/TN13007/Prototype-2/actions/runs/50061691830) |
 | Main-scene root instantiation and ready-lifecycle smoke test | Passed in [CI run #39](https://github.com/TN13007/Prototype-2/actions/runs/50061691830) |
 | PR #14 player-action slice | Passed in [CI run #70](https://github.com/TN13007/Prototype-2/actions/runs/50522201763) on exact head `d139ab09df4dd619f1317016369bf24466db646b` |
-| Manual Train/Rest playtest | Owner previously reported successful test; NPC interactions not yet playtested |
+| PR #40 NPC interaction slice | Passed in [CI run #72](https://github.com/TN13007/Prototype-2/actions/runs/50523969833) on exact head `7e0011cf9b8e719529d1d92af664d41380cef1f3` |
+| Manual Train/Rest playtest | Owner previously reported successful test |
+| Manual NPC interaction playtest | Pending owner acceptance |
 
 ## Workflow completion and tracking
 
