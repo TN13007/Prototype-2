@@ -29,12 +29,13 @@ Before editing, establish the actual state of the repository.
 
 ### Inspect
 
-1. Read `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, this workflow and `docs/PROJECT-STATUS.md`.
+1. Read `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, this workflow, `docs/PROJECT-STATUS.md` and `docs/SESSION-LOG.md`.
 2. Read the active Issue, related Issues/PRs, and only the relevant product, feature, technical, testing and asset documents.
 3. Inspect the current branch, worktree status, default-branch SHA, relevant remote refs, open PRs and dependencies.
 4. Inspect project configuration, affected scripts, scenes, resources, input mappings, signal connections, tests and all relevant references.
 5. Trace the real execution path: input/event → owner/composition → state/data change → notification or handoff → presentation/consumer.
 6. Check current implementation and test evidence. Classify the behavior as implemented, partial, absent, broken or unverified.
+7. Review unresolved failures, previous repair attempts, owner decisions and next handoff in `docs/SESSION-LOG.md` before investigating. Do not repeat a failed attempt without new evidence or a changed hypothesis.
 
 ### Rules
 
@@ -85,6 +86,10 @@ Separate the work into:
 3. **Optional improvements:** useful but not required; do not silently include them.
 
 Choose the smallest implementation plan that satisfies the objective. List likely files/scenes/resources, responsibilities, data flow, failure behavior, verification and documentation impact.
+
+### System lifecycle design when applicable
+
+When work introduces or changes a long-lived Node/object, system ownership, shared Resources, signal/callback subscriptions, asynchronous work, scene transitions or other start/stop boundaries, design its lifecycle before implementation. Follow [System Lifecycle Design](SYSTEM-LIFECYCLE.md) and use [the lifecycle template](templates/system-lifecycle.md) for non-trivial changes. Identify runtime owner, owned versus borrowed resources, dependencies, startup/readiness/active/shutdown/cleanup behavior, late or duplicate events, partial failure, recovery and focused verification. Do not create a lifecycle document for a stateless helper or add a generic lifecycle framework just to satisfy the document.
 
 ### Prioritization
 
@@ -254,7 +259,7 @@ After verification, ask:
 - Did implementation reveal a product/design question?
 - Is follow-up work genuinely necessary, or can it wait?
 
-Record learning and follow-up only when useful. Do not invent extra scope or turn every observation into a new Issue.
+Record learning and follow-up only when useful. Do not invent extra scope or turn every observation into a new Issue. For each meaningful repository work session, append a concise dated entry to `docs/SESSION-LOG.md` when there are new failures, repair attempts, test/playtest findings, owner decisions or unresolved work. Preserve exact errors and SHAs where available; distinguish observed facts from hypotheses. Do not duplicate the entire Project Status or write a conversation transcript.
 
 ## 11. Integrate / Document / Handoff
 
@@ -347,6 +352,8 @@ Use templates proportionally; do not force a large report for a trivial change.
 - [Code Preview](CODE-PREVIEW-TEMPLATE.md)
 - [Verification Report](VERIFICATION-REPORT-TEMPLATE.md)
 - [Reflect & Handoff](REFLECT-HANDOFF-TEMPLATE.md)
+- [System Lifecycle Design](SYSTEM-LIFECYCLE.md) and [lifecycle template](templates/system-lifecycle.md)
+- [Session / Error Log](SESSION-LOG.md)
 - Pull Request: [repository PR template](../.github/PULL_REQUEST_TEMPLATE.md)
 
 ## Automated validation
