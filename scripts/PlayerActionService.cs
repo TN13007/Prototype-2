@@ -53,7 +53,7 @@ public sealed class PlayerActionService
 
         try
         {
-            _worldClock.AdvanceMinutes(action.DurationMinutes);
+            _ = checked(_worldClock.TotalMinutes + action.DurationMinutes);
         }
         catch (OverflowException)
         {
@@ -61,6 +61,7 @@ public sealed class PlayerActionService
         }
 
         _playerState.ApplyOutcome(action.TrainingChange, action.FatigueChange);
+        _worldClock.AdvanceMinutes(action.DurationMinutes);
 
         return new PlayerActionResult(true, action.ResultText, action.DurationMinutes);
     }
