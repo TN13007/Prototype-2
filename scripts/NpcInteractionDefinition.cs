@@ -7,5 +7,7 @@ public sealed record NpcInteractionDefinition(
     bool AvailableWhileBusy,
     bool MakesNpcBusy,
     string BusyResult,
-    string FreeResult
+    string FreeResult,
+    string? RememberedResult = null,
+    SocialEventType? CreatesEventType = null
 );

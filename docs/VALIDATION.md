@@ -15,7 +15,7 @@ GitHub Actions uses the same entry point. It runs:
 5. Standalone Markdown relative-link and heading-anchor checks (`tools/check_markdown.py`).
 6. Standalone project naming, authored JSON and Input Action checks (`tools/check_project_naming.py`).
 7. Godot headless editor import.
-8. .NET Release build, C# style/whitespace verification and deterministic WorldClock, player-action and NPC-interaction checks.
+8. .NET Release build, C# style/whitespace verification and deterministic WorldClock, player-action, NPC-interaction and social-state checks.
 9. Godot C# solution generation.
 10. Main-scene root instantiation and ready-lifecycle smoke test.
 11. GitHub PR title validation against the Pull Request event payload (skipped for non-PR local/push runs).

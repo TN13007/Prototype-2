@@ -75,3 +75,16 @@ _None recorded in this log yet._
 - **Explicit limits:** No relationships, memory, schedules, goals, autonomy, dialogue framework, global action registry or world tick. NPC interactions do not advance `WorldClock` in this prototype slice; interaction time costs need a later concrete design.
 - **Automated verification:** CI run [#72](https://github.com/TN13007/Prototype-2/actions/runs/50523969833) passed on exact PR #40 head `7e0011cf9b8e719529d1d92af664d41380cef1f3`: 41 Python tests; scene, naming, Markdown and metadata validation; Godot import; .NET Release build (0 warnings/errors); deterministic WorldClock/player/NPC checks; solution generation; main-scene smoke test (`MAIN_SCENE_SMOKE_TEST_PASSED`); C# style (IDE1006, IDE0011, IDE0040) and whitespace checks.
 - **Verification limitation:** The local Godot/.NET worktree is unavailable, so no local build or manual UI playtest was performed. Owner UI acceptance remains pending.
+
+
+### 2026-12-20 — Relationship facts, NPC knowledge and selective memory (Issue #35)
+
+- **Owner decision:** Approved the accepted Ask for Help interaction as the first social event. It creates a promise, not proof that help was completed.
+- **Base:** PR #14 branch head `089e9a7f1203b95e319a463c3d15f997629cb681`; CI run [#74](https://github.com/TN13007/Prototype-2/actions/runs/50524771541) passed on that exact SHA.
+- **Implementation branch:** `feat/35-npc-knowledge-and-memory`, created from the verified PR #14 head.
+- **Scope:** Immutable `HelpPromiseMade` event; pair-owned relationship fact; per-NPC knowledge with DirectExperience, Witnessed and Told sources; selective promise memory; Greet reaction; deterministic tests.
+- **Explicit limits:** Witnessed is an explicit caller assertion because no location/presence system exists. Told requires a teller identity but does not implement rumor propagation. No inferred knowledge, global event history, relationship meters, promise fulfillment, schedules, goals, autonomy, world tick or save/load.
+- **CI repair history:** Run #75 failed because `KnowledgeRecord` and `RelationshipFact` were declared in files with different primary-type names. Run #76 confirmed the same validator errors. The records were moved to `KnowledgeRecord.cs` and `RelationshipFact.cs`, and the test project references were updated.
+- **Automated verification:** CI run [#77](https://github.com/TN13007/Prototype-2/actions/runs/50526231178) passed on exact PR #41 head `02f188a16b023e79c23e3ed58fa0d716fc668313`: all 41 Python tests; GitHub metadata, scene, Markdown and C# naming validation; Godot 4.7.2 import; .NET Release build (0 warnings/errors); deterministic WorldClock/player/NPC/social-state checks (`All deterministic checks passed.`); Godot solution generation; main-scene smoke test (`MAIN_SCENE_SMOKE_TEST_PASSED`); IDE1006/IDE0011/IDE0040 and whitespace checks.
+- **Manual acceptance:** Not run. CI does not replace the owner UI playtest of Ask for Help → Greet. The connected repository workflow has no local Godot/.NET worktree.
+- **Current handoff:** PR #41 remains open and unmerged, stacked on PR #14. Owner UI acceptance and explicit merge authorization are still pending.
