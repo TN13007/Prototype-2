@@ -7,7 +7,7 @@ public sealed class FirstDayScenario
 {
     private sealed record ScenarioStep(string Text, string ActionLabel, long DurationMinutes);
 
-    private static readonly ScenarioStep[] Steps =
+    private static readonly ScenarioStep[] _steps =
     [
         new(
             "Bạn đã thức dậy. Một ngày mới bắt đầu. Mẹ đã chuẩn bị bữa sáng.",
@@ -56,18 +56,18 @@ public sealed class FirstDayScenario
         )
     ];
 
-    private const string CompletionText = "Bạn đã đi ngủ. Kịch bản hoàn thành!";
+    private const string _completionText = "Bạn đã đi ngủ. Kịch bản hoàn thành!";
 
     private readonly WorldClock _clock;
     private int _currentStepIndex;
 
     public string CurrentText =>
-        IsComplete ? CompletionText : Steps[_currentStepIndex].Text;
+        IsComplete ? _completionText : _steps[_currentStepIndex].Text;
 
     public string? CurrentActionLabel =>
-        IsComplete ? null : Steps[_currentStepIndex].ActionLabel;
+        IsComplete ? null : _steps[_currentStepIndex].ActionLabel;
 
-    public bool IsComplete => _currentStepIndex >= Steps.Length;
+    public bool IsComplete => _currentStepIndex >= _steps.Length;
 
     public FirstDayScenario(WorldClock clock)
     {
@@ -85,7 +85,7 @@ public sealed class FirstDayScenario
             throw new InvalidOperationException("The scenario is already complete.");
         }
 
-        ScenarioStep step = Steps[_currentStepIndex];
+        ScenarioStep step = _steps[_currentStepIndex];
         _clock.AdvanceMinutes(step.DurationMinutes);
         _currentStepIndex++;
     }
