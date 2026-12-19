@@ -12,5 +12,10 @@
     <Compile Include="../../scripts/PlayerActionDefinition.cs" Link="PlayerActionDefinition.cs" />
     <Compile Include="../../scripts/PlayerActionCatalog.cs" Link="PlayerActionCatalog.cs" />
     <Compile Include="../../scripts/PlayerActionService.cs" Link="PlayerActionService.cs" />
+    <Compile Include="../../scripts/NpcProfile.cs" Link="NpcProfile.cs" />
+    <Compile Include="../../scripts/NpcState.cs" Link="NpcState.cs" />
+    <Compile Include="../../scripts/NpcInteractionDefinition.cs" Link="NpcInteractionDefinition.cs" />
+    <Compile Include="../../scripts/NpcInteractionCatalog.cs" Link="NpcInteractionCatalog.cs" />
+    <Compile Include="../../scripts/NpcInteractionService.cs" Link="NpcInteractionService.cs" />
   </ItemGroup>
 </Project>
