@@ -1,3 +1,5 @@
+using System;
+
 internal static class Program
 {
     private static int Main()
@@ -16,15 +18,22 @@ internal static class Program
             TestNegativeInitialMinute();
             TestNegativeAdvance();
             TestOverflowDoesNotChangeTimeOrNotify();
-            TestFirstDayScenarioRejectsNullClock();
-            TestFirstDayScenarioProgressesEveryStep();
+            TestPlayerStateRejectsInvalidInitialValues();
+            TestPlayerStateRejectsInvalidOutcomeWithoutPartialMutation();
+            TestActionAvailability();
+            TestTrainingActionChangesPlayerAndTime();
+            TestRestActionChangesFatigueAndTime();
+            TestUnknownActionDoesNotChangeStateOrTime();
+            TestUnavailableActionDoesNotChangeStateOrTime();
+            TestClockOverflowRejectsActionWithoutChangingPlayer();
+            TestSeparateActionCallsEachApplyOnce();
 
             Console.WriteLine("All deterministic checks passed.");
             return 0;
         }
         catch (Exception exception)
         {
-            Console.Error.WriteLine(exception.Message);
+            Console.Error.WriteLine(exception);
             return 1;
         }
     }
@@ -166,70 +175,162 @@ internal static class Program
         AssertEqual(1, notificationCount, "Notification count after rejected overflow");
     }
 
-
-    private sealed record ScenarioStepExpectation(
-        string Text,
-        string ActionLabel,
-        long DayNumber,
-        int Hour,
-        int Minute
-    );
-
-    private static readonly ScenarioStepExpectation[] ScenarioSteps =
-    [
-        new("Bạn đã thức dậy. Một ngày mới bắt đầu. Mẹ đã chuẩn bị bữa sáng.", "Ăn sáng", 1, 7, 30),
-        new("Bạn ăn sáng xong. Bạn quyết định đến khu luyện tập của mạo hiểm giả.", "Luyện kiếm", 1, 10, 30),
-        new("Buổi luyện kiếm kết thúc. Bạn trở về nhà và trò chuyện với mẹ.", "Trò chuyện với mẹ", 1, 10, 45),
-        new("Mẹ nhờ bạn hái thảo dược. Bà cần chúng để chuẩn bị thuốc.", "Nhận lời mẹ", 1, 10, 45),
-        new("Bạn đã nhận lời giúp mẹ. Bây giờ bạn có thể đi hái thảo dược.", "Đi hái thảo dược", 1, 16, 45),
-        new("Bạn đã thu thập đủ thảo dược cần thiết.", "Trở về nhà", 1, 17, 45),
-        new("Bạn trở về nhà. Mẹ đang chờ để nhận số thảo dược.", "Đưa thảo dược cho mẹ", 1, 18, 0),
-        new("Bạn đưa thảo dược cho mẹ. Bà cảm ơn bạn.", "Ăn tối", 1, 19, 0),
-        new("Hai mẹ con dùng bữa tối. Một ngày dài sắp kết thúc.", "Đi ngủ", 2, 3, 0)
-    ];
-
-    private static void TestFirstDayScenarioRejectsNullClock()
+    private static void TestPlayerStateRejectsInvalidInitialValues()
     {
-        AssertThrows<ArgumentNullException>(
-            () => _ = new FirstDayScenario(null!),
-            "A scenario must reject a null WorldClock."
+        AssertThrows<ArgumentOutOfRangeException>(
+            () => _ = new PlayerState(-1, 20),
+            "Negative training must be rejected."
+        );
+        AssertThrows<ArgumentOutOfRangeException>(
+            () => _ = new PlayerState(0, PlayerState.MaximumFatigue + 1),
+            "Fatigue above the maximum must be rejected."
         );
     }
 
-    private static void TestFirstDayScenarioProgressesEveryStep()
+    private static void TestPlayerStateRejectsInvalidOutcomeWithoutPartialMutation()
     {
-        WorldClock clock = new(7, 0);
-        FirstDayScenario scenario = new(clock);
+        PlayerState player = new(3, 20);
 
-        AssertEqual(false, scenario.IsComplete, "Scenario initial completion state");
-
-        foreach (ScenarioStepExpectation step in ScenarioSteps)
-        {
-            AssertEqual(step.Text, scenario.CurrentText, $"Scenario text before {step.ActionLabel}");
-            AssertEqual(step.ActionLabel, scenario.CurrentActionLabel, $"Current action before {step.ActionLabel}");
-
-            scenario.SelectCurrentAction();
-
-            AssertEqual(step.DayNumber, clock.DayNumber, $"Day after {step.ActionLabel}");
-            AssertEqual(step.Hour, clock.Hour, $"Hour after {step.ActionLabel}");
-            AssertEqual(step.Minute, clock.Minute, $"Minute after {step.ActionLabel}");
-        }
-
-        AssertEqual(true, scenario.IsComplete, "Scenario completion state");
-        AssertEqual("Bạn đã đi ngủ. Kịch bản hoàn thành!", scenario.CurrentText, "Scenario completion text");
-        AssertEqual<string?>(null, scenario.CurrentActionLabel, "Action after scenario completion");
-        AssertEqual(2L, clock.DayNumber, "Final scenario day");
-        AssertEqual(3, clock.Hour, "Final scenario hour");
-        AssertEqual(0, clock.Minute, "Final scenario minute");
-
-        AssertThrows<InvalidOperationException>(
-            scenario.SelectCurrentAction,
-            "A completed scenario must not accept another action."
+        AssertEqual(
+            false,
+            player.CanApplyOutcome(1, -30),
+            "An outcome that would make fatigue negative must be rejected."
         );
 
-        AssertEqual(2L, clock.DayNumber, "Day after rejected post-completion action");
-        AssertEqual(3, clock.Hour, "Hour after rejected post-completion action");
-        AssertEqual(0, clock.Minute, "Minute after rejected post-completion action");
+        AssertThrows<InvalidOperationException>(
+            () => player.ApplyOutcome(1, -30),
+            "Applying an invalid outcome must fail."
+        );
+
+        AssertEqual(3, player.Training, "Training after rejected player outcome");
+        AssertEqual(20, player.Fatigue, "Fatigue after rejected player outcome");
+    }
+
+    private static void TestActionAvailability()
+    {
+        WorldClock clock = new(7, 0);
+        PlayerState player = new();
+        PlayerActionService actions = new(player, clock);
+
+        PlayerActionDefinition[] available = actions.GetAvailableActions();
+
+        AssertEqual(2, available.Length, "Initial available action count");
+        AssertEqual("train", available[0].Id, "First available action");
+        AssertEqual("rest", available[1].Id, "Second available action");
+
+        PlayerState exhaustedPlayer = new(0, PlayerState.MaximumFatigue);
+        PlayerActionService exhaustedActions = new(exhaustedPlayer, new WorldClock(7, 0));
+        PlayerActionDefinition[] exhaustedAvailable = exhaustedActions.GetAvailableActions();
+
+        AssertEqual(1, exhaustedAvailable.Length, "Available actions at maximum fatigue");
+        AssertEqual("rest", exhaustedAvailable[0].Id, "Only action at maximum fatigue");
+
+        PlayerState restedPlayer = new(0, 0);
+        PlayerActionService restedActions = new(restedPlayer, new WorldClock(7, 0));
+        PlayerActionDefinition[] restedAvailable = restedActions.GetAvailableActions();
+
+        AssertEqual(1, restedAvailable.Length, "Available actions at zero fatigue");
+        AssertEqual("train", restedAvailable[0].Id, "Only action at zero fatigue");
+    }
+
+    private static void TestTrainingActionChangesPlayerAndTime()
+    {
+        WorldClock clock = new(7, 0);
+        PlayerState player = new();
+        PlayerActionService actions = new(player, clock);
+
+        PlayerActionResult result = actions.TryExecute("train");
+
+        AssertEqual(true, result.Succeeded, "Training action result");
+        AssertEqual(60L, result.TimeCostMinutes, "Training action time cost");
+        AssertEqual(1, player.Training, "Training after training action");
+        AssertEqual(40, player.Fatigue, "Fatigue after training action");
+        AssertEqual(8, clock.Hour, "Hour after training action");
+        AssertEqual(0, clock.Minute, "Minute after training action");
+    }
+
+    private static void TestRestActionChangesFatigueAndTime()
+    {
+        WorldClock clock = new(7, 0);
+        PlayerState player = new(2, 40);
+        PlayerActionService actions = new(player, clock);
+
+        PlayerActionResult result = actions.TryExecute("rest");
+
+        AssertEqual(true, result.Succeeded, "Rest action result");
+        AssertEqual(60L, result.TimeCostMinutes, "Rest action time cost");
+        AssertEqual(2, player.Training, "Training after rest");
+        AssertEqual(20, player.Fatigue, "Fatigue after rest");
+        AssertEqual(8, clock.Hour, "Hour after rest");
+        AssertEqual(0, clock.Minute, "Minute after rest");
+    }
+
+    private static void TestUnknownActionDoesNotChangeStateOrTime()
+    {
+        WorldClock clock = new(7, 0);
+        PlayerState player = new();
+        PlayerActionService actions = new(player, clock);
+
+        PlayerActionResult result = actions.TryExecute("unknown");
+
+        AssertEqual(false, result.Succeeded, "Unknown action result");
+        AssertEqual(0L, result.TimeCostMinutes, "Unknown action time cost");
+        AssertEqual(0, player.Training, "Training after unknown action");
+        AssertEqual(20, player.Fatigue, "Fatigue after unknown action");
+        AssertEqual(420L, clock.TotalMinutes, "Time after unknown action");
+    }
+
+    private static void TestUnavailableActionDoesNotChangeStateOrTime()
+    {
+        WorldClock clock = new(7, 0);
+        PlayerState player = new(4, PlayerState.MaximumFatigue);
+        PlayerActionService actions = new(player, clock);
+
+        PlayerActionResult result = actions.TryExecute("train");
+
+        AssertEqual(false, result.Succeeded, "Unavailable action result");
+        AssertEqual(0L, result.TimeCostMinutes, "Unavailable action time cost");
+        AssertEqual(4, player.Training, "Training after unavailable action");
+        AssertEqual(PlayerState.MaximumFatigue, player.Fatigue, "Fatigue after unavailable action");
+        AssertEqual(420L, clock.TotalMinutes, "Time after unavailable action");
+
+        PlayerState restedPlayer = new(4, 0);
+        PlayerActionService restedActions = new(restedPlayer, clock);
+        PlayerActionResult restResult = restedActions.TryExecute("rest");
+
+        AssertEqual(false, restResult.Succeeded, "Rest action at zero fatigue");
+        AssertEqual(420L, clock.TotalMinutes, "Time after unavailable rest action");
+    }
+
+    private static void TestClockOverflowRejectsActionWithoutChangingPlayer()
+    {
+        WorldClock clock = new(0, 0);
+        clock.AdvanceMinutes(long.MaxValue);
+        PlayerState player = new();
+        PlayerActionService actions = new(player, clock);
+
+        PlayerActionResult result = actions.TryExecute("train");
+
+        AssertEqual(false, result.Succeeded, "Action result when clock overflows");
+        AssertEqual(0, player.Training, "Training after clock overflow");
+        AssertEqual(20, player.Fatigue, "Fatigue after clock overflow");
+        AssertEqual(long.MaxValue, clock.TotalMinutes, "Time after rejected action overflow");
+    }
+
+    private static void TestSeparateActionCallsEachApplyOnce()
+    {
+        WorldClock clock = new(7, 0);
+        PlayerState player = new();
+        PlayerActionService actions = new(player, clock);
+
+        PlayerActionResult first = actions.TryExecute("train");
+        PlayerActionResult second = actions.TryExecute("train");
+
+        AssertEqual(true, first.Succeeded, "First training action");
+        AssertEqual(true, second.Succeeded, "Second training action");
+        AssertEqual(2, player.Training, "Training after two separate requests");
+        AssertEqual(60, player.Fatigue, "Fatigue after two separate requests");
+        AssertEqual(540L, clock.TotalMinutes, "Time after two separate requests");
     }
 
     private static void AssertThrows<TException>(Action action, string failureMessage)

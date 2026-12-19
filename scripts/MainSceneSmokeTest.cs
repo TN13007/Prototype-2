@@ -3,7 +3,7 @@ using Godot;
 
 /// <summary>
 /// Verifies that the main scene loads, initializes its C# root and exposes
-/// every UI node required by the first-day scenario.
+/// the player-state and action-list UI required by the first gameplay slice.
 /// </summary>
 public partial class MainSceneSmokeTest : Node
 {
@@ -33,9 +33,17 @@ public partial class MainSceneSmokeTest : Node
 
             RequireNode<Label>(mainInstance, "%DayLabel");
             RequireNode<Label>(mainInstance, "%TimeLabel");
+            RequireNode<Label>(mainInstance, "%TrainingLabel");
+            RequireNode<Label>(mainInstance, "%FatigueLabel");
             RequireNode<RichTextLabel>(mainInstance, "%StoryText");
-            RequireNode<Button>(mainInstance, "%ActionButton");
-            RequireNode<Label>(mainInstance, "%StatusLabel");
+
+            VBoxContainer actionList = RequireNode<VBoxContainer>(mainInstance, "%ActionList");
+            if (actionList.GetChildCount() != 2)
+            {
+                throw new InvalidOperationException(
+                    $"Main scene must initially expose two player actions, but exposed {actionList.GetChildCount()}."
+                );
+            }
 
             GD.Print("MAIN_SCENE_SMOKE_TEST_PASSED");
             GetTree().Quit();
@@ -47,14 +55,12 @@ public partial class MainSceneSmokeTest : Node
         }
     }
 
-    private static void RequireNode<TNode>(Node root, string uniqueName)
+    private static TNode RequireNode<TNode>(Node root, string uniqueName)
         where TNode : Node
     {
-        if (root.GetNodeOrNull<TNode>(uniqueName) is null)
-        {
-            throw new InvalidOperationException(
+        return root.GetNodeOrNull<TNode>(uniqueName)
+            ?? throw new InvalidOperationException(
                 $"Main scene must contain a node named {uniqueName} of type {typeof(TNode).Name}."
             );
-        }
     }
 }
