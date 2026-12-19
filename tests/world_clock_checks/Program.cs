@@ -491,6 +491,8 @@ internal static class Program
         AssertEqual(false, memory.TryRemember(promise, knowledge), "Unknown events cannot become memories");
         AssertEqual(true, knowledge.TryLearnFromDirectExperience(promise), "NPC learns the promise");
         AssertEqual(true, knowledge.TryLearnFromDirectExperience(conversation), "NPC learns the conversation");
+        SocialEvent alteredPromise = new("promise-2", SocialEventType.HelpPromiseMade, "npc_a", "another_player");
+        AssertEqual(false, memory.TryRemember(alteredPromise, knowledge), "A matching event id cannot disguise different event data");
         AssertEqual(true, memory.TryRemember(promise, knowledge), "Selected promise becomes a memory");
         AssertEqual(false, memory.TryRemember(conversation, knowledge), "Ordinary conversation is not selected for memory");
         AssertEqual(1, memory.Memories.Count, "Only the selected event is remembered");

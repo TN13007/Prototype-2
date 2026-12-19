@@ -25,12 +25,13 @@ public partial class Main : Control
         _actionService = new PlayerActionService(_playerState, _worldClock);
         _actionList = GetNode<VBoxContainer>("%ActionList");
 
-        _selectedNpc = new NpcProfile("sample_npc", "NPC mẫu");
+        NpcProfile selectedNpc = new("sample_npc", "NPC mẫu");
+        _selectedNpc = selectedNpc;
         _selectedNpcState = new NpcState();
 
-        RelationshipState relationshipState = new("player", _selectedNpc.Id);
-        NpcKnowledge npcKnowledge = new(_selectedNpc.Id);
-        NpcMemory npcMemory = new(_selectedNpc.Id);
+        RelationshipState relationshipState = new("player", selectedNpc.Id);
+        NpcKnowledge npcKnowledge = new(selectedNpc.Id);
+        NpcMemory npcMemory = new(selectedNpc.Id);
         _npcInteractionService = new NpcInteractionService(
             "player",
             relationshipState,
