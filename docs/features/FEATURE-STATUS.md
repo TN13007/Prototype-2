@@ -38,9 +38,9 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### WS-03 Time progression
 
-**Status:** Partial on `main`; In progress in [PR #14](https://github.com/TN13007/Prototype-2/pull/14)
+**Status:** Partial on `main`; In progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39)
 
-The current `main` baseline supports explicit clock advancement but does not yet contain a player-facing action flow. PR #14 integrates the fixed first-day scenario and its UI; an open PR is not part of the implemented baseline.
+The current `main` baseline supports explicit clock advancement but does not yet contain a reusable player-facing action flow. PR #39 adds a repeatable Train/Rest slice on top of PR #14; both remain outside the implemented baseline until merged.
 
 **Feature document:** [WS-03 — Time Progression](world-time/WS-03-time-progression.md)
 
@@ -100,17 +100,17 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### PC-02 Attributes
 
-**Status:** Vision
+**Status:** In progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39)
 
-Candidate capability only. No implementation scope or acceptance criteria have been approved.
+`PlayerState` currently tracks a small training-progress value for the first action slice. This is not the complete attribute model.
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
 ### PC-03 Condition
 
-**Status:** Vision
+**Status:** In progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39)
 
-Candidate capability only. No implementation scope or acceptance criteria have been approved.
+`PlayerState` currently tracks fatigue on a 0–100 scale for the first action slice. This is not a complete needs or condition simulation.
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
@@ -124,9 +124,9 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### PC-05 Personal actions
 
-**Status:** Vision
+**Status:** In progress in [PR #39](https://github.com/TN13007/Prototype-2/pull/39)
 
-Candidate capability only. No implementation scope or acceptance criteria have been approved.
+The first reusable player action flow supports Train and Rest with availability, validation, time costs and player-owned outcomes.
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
