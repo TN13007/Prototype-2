@@ -204,7 +204,7 @@ internal static class Program
 
         AssertThrows<InvalidOperationException>(
             () => player.ApplyOutcome(1, -30),
-            "Applying an invalid player outcome must fail."
+            "Applying an invalid outcome must fail."
         );
 
         AssertEqual(3, player.Training, "Training after rejected player outcome");

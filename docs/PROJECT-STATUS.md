@@ -2,7 +2,7 @@
 
 **Project:** Text-based fantasy life simulation / RPG  
 **Status:** Runtime/workflow foundation and reusable player-action slice implemented on the open PR #14 branch; context-sensitive NPC interaction slice is in progress on Issue #34  
-**Last reviewed:** 2026-12-17  
+**Last reviewed:** 2026-12-20  
 **Default branch:** main
 
 ## Implemented baseline
@@ -34,7 +34,7 @@ The canonical product direction is [Game Vision](GDD.md). It is a living vision,
 - **PC-02 / PC-03 / PC-05:** Player training progress, fatigue and the first reusable actions are implemented on the unmerged PR #14 branch.
 - **NPC-01 / NPC-05 / IS-02:** Generic NPC identity, Busy/Free state and immediate context-sensitive interactions are in progress under Issue #34.
 - **WS-04 — World Tick:** Deferred. Time consumers own their reactions; no central tick scheduler exists.
-- All other catalogue entries remain Vision until scope is selected and implementation begins.
+- All catalogue entries not listed above remain Vision until scope is selected and implementation begins.
 
 The [Feature Status Register](features/FEATURE-STATUS.md) is the single source of truth for every feature's current status.
 
@@ -55,9 +55,9 @@ The [Feature Status Register](features/FEATURE-STATUS.md) is the single source o
 
 ## Next handoff
 
-- **Next action:** Complete CI for Issue #34's PR, then owner-playtest Busy/Free filtering, greeting responses and the help interaction's state transition.
-- **Starting point:** Issue #34 branch `feat/34-stateful-npc-interactions` is stacked on PR #14 head `d139ab09df4dd619f1317016369bf24466db646b`; PR #14 remains open and unmerged.
-- **Important:** PR #39 is already merged into PR #14's branch. Do not merge PR #14 or the Issue #34 follow-up without explicit owner authorization.
+- **Next action:** Complete CI for [PR #40](https://github.com/TN13007/Prototype-2/pull/40), then owner-playtest Busy/Free filtering, greeting responses and the help interaction's state transition.
+- **Starting point:** [PR #40](https://github.com/TN13007/Prototype-2/pull/40), branch `feat/34-stateful-npc-interactions`, is stacked on PR #14 head `d139ab09df4dd619f1317016369bf24466db646b`; PR #14 remains open and unmerged.
+- **Important:** PR #39 is already merged into PR #14's branch. Do not merge PR #14 or PR #40 without explicit owner authorization.
 - **Acceptance:** Automated checks cover contextual interaction availability, context-sensitive greeting, state mutation, rejection of a repeated help request while Busy, and main-scene NPC UI smoke assertions. Full Godot/.NET CI and manual UI playtest remain separate.
 - **Not included yet:** NPC autonomy, relationships, memory, schedules, branching dialogue, reusable quest authoring, inventory, map, combat and save/load.
 

@@ -134,13 +134,11 @@ The first reusable player action flow supports Train and Rest with availability,
 
 ### NPC-01 NPC profiles
 
-**Status:** In progress in [Issue #34](https://github.com/TN13007/Prototype-2/issues/34)
+**Status:** In progress in [PR #40](https://github.com/TN13007/Prototype-2/pull/40)
 
 A minimal NPC profile provides stable identity data independently from runtime state and interaction rules. The current slice uses one generic sample NPC; it does not special-case a family member or other named character.
 
-**Evidence:** [Issue #34](https://github.com/TN13007/Prototype-2/issues/34) · [NpcProfile](../../scripts/NpcProfile.cs)
-
-**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
+**Evidence:** [PR #40](https://github.com/TN13007/Prototype-2/pull/40) · [NpcProfile](../../scripts/NpcProfile.cs)
 
 ### NPC-02 Autonomous behavior
 
@@ -168,13 +166,11 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### NPC-05 Reactions
 
-**Status:** In progress in [Issue #34](https://github.com/TN13007/Prototype-2/issues/34)
+**Status:** In progress in [PR #40](https://github.com/TN13007/Prototype-2/pull/40)
 
 A narrow interaction service filters actions against the selected NPC's Busy/Free state, revalidates execution and returns an immediate context-sensitive result. This is not full NPC autonomy or a general dialogue system.
 
-**Evidence:** [Issue #34](https://github.com/TN13007/Prototype-2/issues/34) · [NpcInteractionService](../../scripts/NpcInteractionService.cs)
-
-**Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
+**Evidence:** [PR #40](https://github.com/TN13007/Prototype-2/pull/40) · [NpcInteractionService](../../scripts/NpcInteractionService.cs)
 
 ## NP — Needs & Personality
 
@@ -298,11 +294,11 @@ Candidate capability only. No implementation scope or acceptance criteria have b
 
 ### IS-02 Character interactions
 
-**Status:** In progress in [Issue #34](https://github.com/TN13007/Prototype-2/issues/34)
+**Status:** In progress in [PR #40](https://github.com/TN13007/Prototype-2/pull/40)
 
 The current prototype presents only interactions available for the selected NPC's current context. This is a narrow first slice, not the complete character-interaction system.
 
-**Evidence:** [Issue #34](https://github.com/TN13007/Prototype-2/issues/34) · [NpcInteractionService](../../scripts/NpcInteractionService.cs)
+**Evidence:** [PR #40](https://github.com/TN13007/Prototype-2/pull/40) · [NpcInteractionService](../../scripts/NpcInteractionService.cs)
 
 **Evidence:** See [Game Vision](../GDD.md) and [Feature Catalogue](FEATURE-CATALOG.md).
 
