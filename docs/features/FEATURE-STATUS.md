@@ -44,7 +44,7 @@ The current `main` baseline supports explicit clock advancement but does not yet
 
 **Feature document:** [WS-03 — Time Progression](world-time/WS-03-time-progression.md)
 
-**Evidence:** [WorldClock API](../../scripts/WorldClock.cs) · [Scenario implementation in PR #14](../../scripts/FirstDayScenario.cs) · [PR #14](https://github.com/TN13007/Prototype-2/pull/14)
+**Evidence:** [WorldClock API](../../scripts/WorldClock.cs) · [Player action implementation](../../scripts/PlayerActionService.cs) · [PR #39](https://github.com/TN13007/Prototype-2/pull/39) · [PR #14](https://github.com/TN13007/Prototype-2/pull/14)
 
 ### WS-04 World tick
 
