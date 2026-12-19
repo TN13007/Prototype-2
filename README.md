@@ -48,7 +48,10 @@ These checks do not replace manual playtesting of UI, input, visuals, timing or 
 
 ## Repository map
 
-- .github/: Issue / PR templates and CI.
+- .agents/: Portable repository-local agent skills.
+- .claude/: Claude Code skill adapters.
+- .cursor/: Cursor project rules.
+- .github/: Issue / PR templates, CI and GitHub Copilot agent tooling.
 - .vscode/: Recommended editor extensions.
 - assets/: Source art, audio and other game assets.
 - docs/: Workflow, QA, testing, asset and release guidance.
