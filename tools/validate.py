@@ -507,6 +507,9 @@ def main() -> int:
             "test_*.py",
             "-v",
         ],
+        [sys.executable, "tools/check_scenes.py"],
+        [sys.executable, "tools/check_markdown.py"],
+        [sys.executable, "tools/check_project_naming.py", "--base", args.base, "--head", args.head, "--branch", args.branch] + (["--check-branch"] if args.check_branch else []),
         [args.godot, "--headless", "--editor", "--path", ".", "--quit"],
         [
             args.dotnet,
@@ -514,6 +517,15 @@ def main() -> int:
             "Game.csproj",
             "--configuration",
             "Release",
+        ],
+        [
+            "dotnet", "format", "style", "Game.csproj", "--no-restore",
+            "--verify-no-changes", "--diagnostics", "IDE1006", "IDE0011", "IDE0040",
+            "--severity", "warn",
+        ],
+        [
+            "dotnet", "format", "whitespace", "Game.csproj", "--no-restore",
+            "--verify-no-changes",
         ],
         [
             args.dotnet,
