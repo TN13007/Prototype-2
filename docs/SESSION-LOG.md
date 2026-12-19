@@ -15,7 +15,7 @@ This file preserves engineering findings and handoff context across work session
 
 ## Open findings
 
-_None recorded in this log yet._
+- PR #14 still points to head `1205bd17ab06e8c36c84e11fa04c6d8ad1c800d9`, whose CI run #51 failed. The fix is green on PR #29 but has not yet been integrated; after owner-authorized integration, rerun CI on PR #14's new head before treating that branch as verified.
 
 ## Session entries
 
@@ -27,3 +27,11 @@ _None recorded in this log yet._
 - **Gap review:** the repo had no durable session/error log, no general system lifecycle guide/template, no topic reference map under `docs/ai/`, and no PR-title validator. Existing workflow, product, feature, testing, asset, release and project-management documents were retained as canonical sources.
 - **Scope decision:** add only reusable RPG-relevant guidance and metadata validation. Do not copy OnlineGame multiplayer implementation notes or add agent-vendor-specific adapters/prompts/roles/skills.
 - **Verification at the time of this entry:** the new changes had not yet received their own CI result. Verify the exact latest PR head before treating this work as complete.
+
+### 2026-12-20 — CI repair: test project filename (Issue #27 / PR #14)
+
+- **Observed:** CI run #51 on PR #14 head `1205bd17ab06e8c36c84e11fa04c6d8ad1c800d9` failed in `tools/check_project_naming.py` with: `tests/world_clock_checks/world_clock_checks.csproj: C# project file stem must use PascalCase segments.`
+- **Verified cause:** the naming validator intentionally applies PascalCase to `.csproj` files under `tests/`; the existing test project filename was lowercase. The 39 Python tests, GitHub metadata, scene and Markdown checks passed before the naming failure.
+- **Repair plan:** rename the test project to `WorldClockChecks.csproj`, update the unified validation command, add direct regression tests for the naming rule and clarify it in `docs/VALIDATION.md`.
+- **Repair commit:** `23b44602d1a8defc0dc164c8e1f0e538e11b98a6` on PR #29 renamed the test project, updated the unified command, added two naming regression tests and clarified the convention.
+- **Verification:** CI run [#52](https://github.com/TN13007/Prototype-2/actions/runs/50517061722) passed on exact PR #29 head `23b44602d1a8defc0dc164c8e1f0e538e11b98a6`: all 41 Python tests; GitHub metadata, scene, Markdown and naming validators; Godot import; .NET Release build (0 warnings/errors); deterministic checks; Godot solution generation; and main-scene smoke test. PR #14 remains unverified until PR #29 is integrated and CI is rerun there.

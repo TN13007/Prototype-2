@@ -26,6 +26,7 @@ Requirements: Python 3.12+, Git history containing the base ref, Godot 4.7.2 .NE
 
 - Authored scenes, resources, assets and their directories use lowercase snake_case.
 - C# source filenames and their primary class/record/struct use matching PascalCase. This avoids Godot C# script-discovery mismatches.
+- C# project file stems use PascalCase segments.
 - Python tool filenames and test directories use lowercase snake_case.
 - Godot node names and C# types use PascalCase.
 - Existing documentation filenames and established documentation folders are preserved.
