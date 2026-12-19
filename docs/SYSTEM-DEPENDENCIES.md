@@ -277,8 +277,7 @@ flowchart TD
   DEF --> AV
   AV --> EX
   DEF --> EX
-  EX --> PS
-  EX --> WC
+  PS --> EX
   EX --> UI
 ```
 
