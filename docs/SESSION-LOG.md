@@ -15,7 +15,7 @@ This file preserves engineering findings and handoff context across work session
 
 ## Open findings
 
-- PR #14 still points to head `1205bd17ab06e8c36c84e11fa04c6d8ad1c800d9`, whose CI run #51 failed. The fix is green on PR #29 but has not yet been integrated; after owner-authorized integration, rerun CI on PR #14's new head before treating that branch as verified.
+- PR #14 head `e0d64493b7c6bfd65de5f712c37e21d570ed8889` failed CI run #54 on two private static fields in `scripts/FirstDayScenario.cs` (IDE1006). A focused fix is in progress on `fix/10-first-day-scenario-field-naming`.
 
 ## Session entries
 
@@ -35,3 +35,11 @@ This file preserves engineering findings and handoff context across work session
 - **Repair plan:** rename the test project to `WorldClockChecks.csproj`, update the unified validation command, add direct regression tests for the naming rule and clarify it in `docs/VALIDATION.md`.
 - **Repair commit:** `23b44602d1a8defc0dc164c8e1f0e538e11b98a6` on PR #29 renamed the test project, updated the unified command, added two naming regression tests and clarified the convention.
 - **Verification:** CI run [#52](https://github.com/TN13007/Prototype-2/actions/runs/50517061722) passed on exact PR #29 head `23b44602d1a8defc0dc164c8e1f0e538e11b98a6`: all 41 Python tests; GitHub metadata, scene, Markdown and naming validators; Godot import; .NET Release build (0 warnings/errors); deterministic checks; Godot solution generation; and main-scene smoke test. PR #14 remains unverified until PR #29 is integrated and CI is rerun there.
+
+### 2026-12-20 — CI repair: FirstDayScenario private-field naming (Issue #10 / PR #14)
+
+- **Observed:** after PR #29 was merged into the PR #14 branch, CI run #54 on head `e0d64493b7c6bfd65de5f712c37e21d570ed8889` passed all 41 Python tests, metadata/scene/Markdown/project-naming validators, Godot import, .NET Release build, deterministic checks, solution generation and main-scene smoke test. It failed only in the changed-file C# style check.
+- **Exact diagnostics:** `scripts/FirstDayScenario.cs(10,44)` and `(59,26)` — IDE1006, missing `_` prefix for private fields.
+- **Verified cause:** `.editorconfig` requires private fields to use `_` + camelCase. `Steps` and `CompletionText` are private static fields and violate that rule; this is naming-only and does not require behavior changes.
+- **Repair:** rename them to `_steps` and `_completionText`, updating their references only. No scenario behavior or public API changes.
+- **Verification:** pending CI on the focused follow-up PR and then a fresh CI run on PR #14's new head.
