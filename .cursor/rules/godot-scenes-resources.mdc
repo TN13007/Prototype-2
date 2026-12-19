@@ -1,0 +1,9 @@
+---
+description: Safe editing rules for Godot scenes, resources, project settings and imported assets.
+globs: "scenes/**/*.tscn,resources/**/*.tres,assets/**/*,project.godot"
+alwaysApply: false
+---
+
+Follow `docs/GODOT-DEVELOPMENT.md`. Inspect the complete owning scene/resource and all references before editing. Preserve resource UIDs, resource IDs, node paths, signal connections and exported-property contracts.
+
+Do not edit generated `.godot/`, `bin/` or `obj/` output. Do not delete `.uid` or `.import` metadata as generic cleanup. After serialized edits, run Godot import and inspect affected scenes in the editor when available.

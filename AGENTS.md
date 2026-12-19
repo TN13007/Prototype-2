@@ -16,6 +16,17 @@ Then inspect the active Issue, related PRs, relevant product/technical/testing/a
 
 Follow every applicable phase in `docs/WORKFLOW.md`: Context Check → Objective → Predict & Plan → Concept Walk → Preview → Approval Gate → Implement → Verify → Reflect → Integrate / Document / Handoff. Use the short path only for trivial, reversible edits. Significant work requires a preview before implementation.
 
+## Repository agent assets
+
+Read [Agent Tooling](docs/AGENT-TOOLING.md) when setting up or using a coding agent in this repository.
+
+Use the repo-local skills when their triggers apply:
+- `repo-planning`: before meaningful feature, bug, architecture, or cross-file work; complete discovery, plan, preview and approval gate before implementation.
+- `godot-verification`: when changing C#, scenes, resources, project configuration, tests or build/validation behavior.
+- `pr-handoff`: before presenting substantial work for review; synchronize documentation and verify CI on the exact latest PR head.
+
+The skills augment this file and `docs/WORKFLOW.md`; they do not override them. If a tool cannot discover `.agents/skills/`, use the corresponding workflow section and templates directly.
+
 ## Repository evidence
 
 - The default-branch implementation is the current baseline. Issues, plans, feature catalogue entries and unmerged PRs are proposals until merged.

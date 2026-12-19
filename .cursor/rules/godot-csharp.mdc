@@ -1,0 +1,9 @@
+---
+description: C# conventions and implementation boundaries for Godot scripts and C# tests.
+globs: "scripts/**/*.cs,tests/**/*.cs"
+alwaysApply: false
+---
+
+Follow `docs/GODOT-DEVELOPMENT.md`. Match C# filenames to primary PascalCase types. Use explicit access modifiers and the existing nullable/warnings configuration. Keep each script cohesive and close to the behavior owner.
+
+Inspect callers before changing public contracts, events or signals. Avoid speculative interfaces, managers, factories, service locators and event buses. Add deterministic tests for meaningful rules and integration tests where correctness depends on Godot nodes/resources.

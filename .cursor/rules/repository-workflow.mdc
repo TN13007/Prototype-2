@@ -1,0 +1,13 @@
+---
+description: Core repository workflow, owner approval, scope control and evidence rules for all work.
+globs:
+alwaysApply: true
+---
+
+Read `AGENTS.md` and follow `docs/WORKFLOW.md` as the canonical process. Read the mandatory entry documents before repository tasks.
+
+For meaningful changes, complete Context Check → Objective → Predict & Plan → Concept Walk → Preview → Approval Gate before implementation. Never implement a significant change before explicit owner approval. Never merge without explicit owner authorization.
+
+Inspect the actual default-branch implementation, scenes, resources, callers and tests. Keep changes small, preserve serialized Godot references, avoid speculative architecture and unrelated cleanup. After two failed repairs of the same failure, stop and request diagnostic evidence.
+
+Use `docs/VALIDATION.md` for the authoritative checks. CI must pass on the exact latest PR head SHA. Report manual acceptance separately from automated tests.

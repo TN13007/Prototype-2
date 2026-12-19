@@ -32,7 +32,7 @@ Run from a feature branch and the repository root:
 python tools/validate.py --base origin/main --head HEAD --branch (git branch --show-current) --check-branch
 ```
 
-The unified command runs validator unit tests, naming and changed-path checks, C# filename/type checks, scene/resource checks, Markdown links/anchors, Godot import, .NET Release build, deterministic checks, solution generation and a main-scene C# instantiation smoke test. GitHub Actions uses the same command.
+The unified command runs validator unit tests, naming and changed-path checks, C# filename/type checks, scene/resource checks, Markdown links/anchors, Godot import, .NET Release build, solution generation and a main-scene C# instantiation smoke test. GitHub Actions uses the same command.
 
 These checks do not replace manual playtesting of UI, input, visuals, timing or gameplay feel.
 
@@ -54,7 +54,7 @@ These checks do not replace manual playtesting of UI, input, visuals, timing or 
 - docs/: Workflow, QA, testing, asset and release guidance.
 - resources/: Authored Godot resources.
 - scenes/: Authored Godot scenes.
-- scripts/: C# scripts attached to scenes or features.
+- scripts/: C# scripts.
 - tests/: Automated tests when needed.
 - tools/: Project-specific validation/build helpers.
 
@@ -70,6 +70,7 @@ Remove unused placeholder directories after initialization. Do not create empty 
 ## Canonical documents
 
 - [Working Workflow](docs/WORKFLOW.md)
+- [Agent Tooling](docs/AGENT-TOOLING.md)
 - [Project Management](docs/PROJECT-MANAGEMENT.md)
 - [Godot Development](docs/GODOT-DEVELOPMENT.md)
 - [Godot Testing](docs/GODOT-TESTING.md)
