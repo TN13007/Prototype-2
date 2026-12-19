@@ -507,6 +507,10 @@ def main() -> int:
             "test_*.py",
             "-v",
         ],
+        [sys.executable, "tools/check_github_metadata.py"],
+        [sys.executable, "tools/check_scenes.py"],
+        [sys.executable, "tools/check_markdown.py"],
+        [sys.executable, "tools/check_project_naming.py", "--base", args.base, "--head", args.head, "--branch", args.branch] + (["--check-branch"] if args.check_branch else []),
         [args.godot, "--headless", "--editor", "--path", ".", "--quit"],
         [
             args.dotnet,
@@ -544,7 +548,30 @@ def main() -> int:
         if run_command(command) != 0:
             return 1
 
-    print("\nAll repository, Godot and .NET checks passed.")
+    changed_csharp_paths = [
+        path for path in changed_paths if path.lower().endswith(".cs")
+    ]
+    if changed_csharp_paths:
+        for diagnostic in ("IDE1006", "IDE0011", "IDE0040"):
+            command = [
+                args.dotnet, "format", "style", "Game.csproj",
+                "--no-restore", "--verify-no-changes",
+                "--diagnostics", diagnostic, "--severity", "warn",
+                "--include", *changed_csharp_paths,
+            ]
+            if run_command(command) != 0:
+                return 1
+
+        if run_command([
+            args.dotnet, "format", "whitespace", "Game.csproj",
+            "--no-restore", "--verify-no-changes",
+            "--include", *changed_csharp_paths,
+        ]) != 0:
+            return 1
+    else:
+        print("\\nC# style/whitespace checks skipped: no C# files changed.")
+
+    print("\\nAll repository, Godot and .NET checks passed.")
     return 0
 
 

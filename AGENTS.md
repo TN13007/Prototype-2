@@ -11,6 +11,7 @@ Before any repository task, read:
 4. `docs/WORKFLOW.md` — the canonical end-to-end workflow
 5. `docs/PROJECT-STATUS.md`
 6. `docs/VALIDATION.md`
+7. `docs/SESSION-LOG.md` — unresolved failures, previous attempts and durable handoff notes
 
 Then inspect the active Issue, related PRs, relevant product/technical/testing/asset documents and the actual code/scenes/resources/tests/configuration affected by the task.
 
@@ -23,6 +24,9 @@ Follow every applicable phase in `docs/WORKFLOW.md`: Context Check → Objective
 - Before Godot edits, inspect the owning scene/resource, node hierarchy, exported properties, signals, input mappings, resource UIDs and all relevant references.
 - Preserve stable resource references and serialized identifiers. Do not edit generated `.godot/`, `bin/` or `obj/` content. Do not delete `.uid` or `.import` metadata as generic cleanup.
 - Preserve unrelated local changes. Never reset, clean, overwrite or stage unrelated user work. If local state is inaccessible, state that limitation.
+- Read `docs/SESSION-LOG.md` during Context Check. Preserve unresolved findings and record meaningful new failures, test/playtest outcomes and owner decisions there; do not use it as a chat transcript.
+- For changes to long-lived systems, ownership, dependencies, callbacks or start/stop behavior, follow `docs/SYSTEM-LIFECYCLE.md` and its template before implementation.
+- `docs/ai/` is a topic reference/index only. `docs/WORKFLOW.md` and the canonical project documents remain authoritative.
 
 ## Implementation guardrails
 
