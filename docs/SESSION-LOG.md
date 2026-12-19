@@ -15,7 +15,7 @@ This file preserves engineering findings and handoff context across work session
 
 ## Open findings
 
-- PR #14 head `e0d64493b7c6bfd65de5f712c37e21d570ed8889` failed CI run #54 on two private static fields in `scripts/FirstDayScenario.cs` (IDE1006). A focused fix is in progress on `fix/10-first-day-scenario-field-naming`.
+_None recorded in this log yet._
 
 ## Session entries
 
@@ -44,3 +44,12 @@ This file preserves engineering findings and handoff context across work session
 - **Repair:** rename them to `_steps` and `_completionText`, updating their references only. No scenario behavior or public API changes.
 - **Additional CI finding:** run #55 on PR #30 stopped at GitHub metadata validation because the PR title used unsupported type `style`; corrected the title to `fix: align FirstDayScenario private fields with C# naming rules`. The code fix was not reached by that run.
 - **Verification:** pending CI on the corrected PR title and then a fresh CI run on PR #14's new head.
+
+### 2026-12-20 — CI repair integrated and verified on PR #14 (PRs #29 and #30)
+
+- **PR #29 integration:** merged the PascalCase test-project filename repair into `refactor/10-integrate-first-day-scenario` at `e0d64493b7c6bfd65de5f712c37e21d570ed8889`.
+- **PR #30 integration:** renamed the private static fields in `scripts/FirstDayScenario.cs` to `_steps` and `_completionText`, preserving all scenario behavior. Merged at `fb3384a9a53ece48ba00ea8e2f7d43fb99958f01`.
+- **Metadata attempt:** CI run #55 rejected PR #30's initial `style:` title because the repository's accepted Conventional Commit types do not include it. The title was corrected to `fix:` before the successful run; this did not require source changes.
+- **PR #30 verification:** CI run [#56](https://github.com/TN13007/Prototype-2/actions/runs/50517811841) passed on exact head `1a488e26229065f12c4b5d7892c7e99afae9cf18`: 41 Python tests; GitHub metadata, scene, Markdown and naming validation; Godot import; .NET Release build (0 warnings/errors); deterministic checks; solution generation; main-scene smoke test; and C# style/whitespace checks (IDE1006, IDE0011, IDE0040).
+- **Final PR #14 verification:** CI run [#57](https://github.com/TN13007/Prototype-2/actions/runs/50517969252) passed on the exact PR #14 head `fb3384a9a53ece48ba00ea8e2f7d43fb99958f01`. It passed all 41 Python tests, metadata/scene/Markdown/naming validators, Godot import, .NET Release build (0 warnings/errors), deterministic checks, solution generation, main-scene smoke test, C# style checks for IDE1006/IDE0011/IDE0040 across all four changed C# files, and whitespace verification.
+- **Current result:** the CI failures recorded above are resolved on PR #14's verified head. PR #14 remains open for owner review; no merge to `main` was performed.
