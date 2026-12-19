@@ -32,7 +32,7 @@ Run from a feature branch and the repository root:
 python tools/validate.py --base origin/main --head HEAD --branch (git branch --show-current) --check-branch
 ```
 
-The unified command runs validator unit tests, naming and changed-path checks, C# filename/type checks, scene/resource checks, Markdown links/anchors, Godot import, .NET Release build, deterministic WorldClock and first-day scenario checks, solution generation and a main-scene smoke test that asserts the C# root and all five required UI nodes. GitHub Actions uses the same command.
+The unified command runs validator unit tests, naming and changed-path checks, C# filename/type checks, scene/resource checks, Markdown links/anchors, Godot import, .NET Release build, deterministic WorldClock, player-action and NPC-interaction checks, solution generation and a main-scene smoke test that asserts the C# root, player UI, sample NPC state controls and contextual interaction list. GitHub Actions uses the same command.
 
 These checks do not replace manual playtesting of UI, input, visuals, timing or gameplay feel.
 
@@ -40,7 +40,7 @@ These checks do not replace manual playtesting of UI, input, visuals, timing or 
 
 1. Rename Game.csproj, assembly and root namespace if needed. Keep names consistent.
 2. Update config/name and run/main_scene in project.godot.
-3. The current Main scene presents the first-day scenario; replace it only when implementing a deliberately scoped next vertical slice.
+3. The current Main scene presents a temporary Train/Rest and sample-NPC interaction slice; replace it only when implementing a deliberately scoped next vertical slice.
 4. Replace this README description and document actual setup/run/test commands.
 5. Review docs/PROJECT-STATUS.md and create a Product Brief if scope needs to be explicit.
 6. Configure GitHub Issues, Projects, labels, milestones and repository rules.

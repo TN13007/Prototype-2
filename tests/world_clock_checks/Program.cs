@@ -28,6 +28,10 @@ internal static class Program
             TestUnavailableActionDoesNotChangeStateOrTime();
             TestClockOverflowRejectsActionWithoutChangingPlayer();
             TestSeparateActionCallsEachApplyOnce();
+            TestNpcInteractionAvailabilityDependsOnContext();
+            TestNpcGreetingUsesProfileDataAndContext();
+            TestAskForHelpChangesNpcStateAndCannotBeRepeatedWhileBusy();
+            TestUnknownNpcInteractionDoesNotChangeState();
 
             Console.WriteLine("All deterministic checks passed.");
             return 0;
@@ -352,6 +356,67 @@ internal static class Program
         AssertEqual(2, player.Training, "Training after two separate requests");
         AssertEqual(60, player.Fatigue, "Fatigue after two separate requests");
         AssertEqual(540L, clock.TotalMinutes, "Time after two separate requests");
+    }
+
+    private static void TestNpcInteractionAvailabilityDependsOnContext()
+    {
+        NpcInteractionService interactions = new();
+        NpcInteractionDefinition[] freeInteractions = interactions.GetAvailableInteractions(new NpcState());
+
+        AssertEqual(3, freeInteractions.Length, "Available interactions while NPC is free");
+        AssertEqual("greet", freeInteractions[0].Id, "First free NPC interaction");
+        AssertEqual("talk", freeInteractions[1].Id, "Second free NPC interaction");
+        AssertEqual("ask_for_help", freeInteractions[2].Id, "Third free NPC interaction");
+
+        NpcInteractionDefinition[] busyInteractions =
+            interactions.GetAvailableInteractions(new NpcState(isBusy: true));
+
+        AssertEqual(1, busyInteractions.Length, "Available interactions while NPC is busy");
+        AssertEqual("greet", busyInteractions[0].Id, "Only busy NPC interaction");
+    }
+
+    private static void TestNpcGreetingUsesProfileDataAndContext()
+    {
+        NpcProfile npc = new("sample_npc", "Người gác cổng");
+        NpcInteractionService interactions = new();
+
+        NpcInteractionResult freeGreeting =
+            interactions.TryExecute(npc, new NpcState(), "greet");
+        NpcInteractionResult busyGreeting =
+            interactions.TryExecute(npc, new NpcState(isBusy: true), "greet");
+
+        AssertEqual(true, freeGreeting.Succeeded, "Greeting a free NPC");
+        AssertEqual(true, busyGreeting.Succeeded, "Greeting a busy NPC");
+        AssertEqual(true, freeGreeting.Message.Contains(npc.DisplayName), "Greeting uses profile display name");
+        AssertEqual(true, busyGreeting.Message.Contains(npc.DisplayName), "Busy greeting uses profile display name");
+        AssertEqual(false, freeGreeting.Message == busyGreeting.Message, "Greeting response differs by context");
+    }
+
+    private static void TestAskForHelpChangesNpcStateAndCannotBeRepeatedWhileBusy()
+    {
+        NpcProfile npc = new("sample_npc", "NPC thử nghiệm");
+        NpcState state = new();
+        NpcInteractionService interactions = new();
+
+        NpcInteractionResult first = interactions.TryExecute(npc, state, "ask_for_help");
+        AssertEqual(true, first.Succeeded, "First help request");
+        AssertEqual(true, state.IsBusy, "NPC becomes busy after accepting help request");
+
+        NpcInteractionResult repeated = interactions.TryExecute(npc, state, "ask_for_help");
+        AssertEqual(false, repeated.Succeeded, "Repeated help request while NPC is busy");
+        AssertEqual(true, state.IsBusy, "NPC remains busy after rejected repeated request");
+    }
+
+    private static void TestUnknownNpcInteractionDoesNotChangeState()
+    {
+        NpcProfile npc = new("sample_npc", "NPC thử nghiệm");
+        NpcState state = new();
+        NpcInteractionService interactions = new();
+
+        NpcInteractionResult result = interactions.TryExecute(npc, state, "unknown");
+
+        AssertEqual(false, result.Succeeded, "Unknown NPC interaction result");
+        AssertEqual(false, state.IsBusy, "NPC state after unknown interaction");
     }
 
     private static void AssertThrows<TException>(Action action, string failureMessage)

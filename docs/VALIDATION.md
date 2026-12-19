@@ -15,7 +15,7 @@ GitHub Actions uses the same entry point. It runs:
 5. Standalone Markdown relative-link and heading-anchor checks (`tools/check_markdown.py`).
 6. Standalone project naming, authored JSON and Input Action checks (`tools/check_project_naming.py`).
 7. Godot headless editor import.
-8. .NET Release build, C# style/whitespace verification and deterministic WorldClock checks.
+8. .NET Release build, C# style/whitespace verification and deterministic WorldClock, player-action and NPC-interaction checks.
 9. Godot C# solution generation.
 10. Main-scene root instantiation and ready-lifecycle smoke test.
 11. GitHub PR title validation against the Pull Request event payload (skipped for non-PR local/push runs).
@@ -38,9 +38,9 @@ The scene validator checks common serialized structure errors, resource declarat
 
 The Markdown validator checks ordinary inline relative links and GitHub-style heading anchors. It does not parse every Markdown extension or reference-link syntax.
 
-The main-scene smoke test loads `res://scenes/main.tscn`, verifies that its root instantiates as `Main`, adds it to the test scene tree, and asserts that the root is inside the tree and has completed its ready lifecycle. The first action-slice smoke test also checks the required time/player-state labels and that two actions are initially available. It does not prove UI quality, gameplay feel or the complete player journey.
+The main-scene smoke test loads `res://scenes/main.tscn`, verifies that its root instantiates as `Main`, adds it to the test scene tree, and asserts that the root is inside the tree and has completed its ready lifecycle. The gameplay-slice smoke test also checks the required time/player-state labels, two initial player actions, the selected NPC identity/state/test control and the three interactions initially available while that NPC is Free. It does not prove UI quality, gameplay feel or the complete player journey.
 
-The main scene smoke test asserts the temporary player-action UI contract introduced by the current stacked feature branch. Update these assertions with the feature that intentionally changes the main UI. Manual acceptance remains necessary for UI behavior and the complete player journey.
+The main scene smoke test asserts the temporary player-action and contextual NPC-interaction UI contract introduced by the current stacked feature branches. Update these assertions with any feature that intentionally changes the main UI. Manual acceptance remains necessary for UI behavior and the complete player journey.
 
 Markdown relative links may target any existing repository file; heading-anchor validation applies only when the target is a Markdown file.
 

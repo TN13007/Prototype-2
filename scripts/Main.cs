@@ -2,7 +2,7 @@ using System;
 using Godot;
 
 /// <summary>
-/// Presents the current player state and the actions currently available to the player.
+/// Presents player actions and context-appropriate interactions for the selected NPC.
 /// </summary>
 public partial class Main : Control
 {
@@ -10,6 +10,13 @@ public partial class Main : Control
     private PlayerState? _playerState;
     private PlayerActionService? _actionService;
     private VBoxContainer? _actionList;
+    private NpcProfile? _selectedNpc;
+    private NpcState? _selectedNpcState;
+    private NpcInteractionService? _npcInteractionService;
+    private HBoxContainer? _npcInteractionList;
+    private Label? _npcNameLabel;
+    private Label? _npcStatusLabel;
+    private Button? _npcStateToggleButton;
 
     public override void _Ready()
     {
@@ -17,6 +24,15 @@ public partial class Main : Control
         _playerState = new PlayerState();
         _actionService = new PlayerActionService(_playerState, _worldClock);
         _actionList = GetNode<VBoxContainer>("%ActionList");
+
+        _selectedNpc = new NpcProfile("sample_npc", "NPC mẫu");
+        _selectedNpcState = new NpcState();
+        _npcInteractionService = new NpcInteractionService();
+        _npcInteractionList = GetNode<HBoxContainer>("%NpcInteractionList");
+        _npcNameLabel = GetNode<Label>("%NpcNameLabel");
+        _npcStatusLabel = GetNode<Label>("%NpcStatusLabel");
+        _npcStateToggleButton = GetNode<Button>("%NpcStateToggleButton");
+        _npcStateToggleButton.Pressed += OnNpcStateTogglePressed;
 
         UpdateView("Bạn vừa thức dậy. Hôm nay bạn có thể tự chọn việc mình muốn làm.");
     }
@@ -28,6 +44,28 @@ public partial class Main : Control
 
         PlayerActionResult result = actionService.TryExecute(actionId);
         UpdateView(result.Message);
+    }
+
+    private void OnNpcInteractionPressed(string interactionId)
+    {
+        NpcProfile npc = _selectedNpc
+            ?? throw new InvalidOperationException("The selected NPC has not been initialized.");
+        NpcState state = _selectedNpcState
+            ?? throw new InvalidOperationException("The selected NPC state has not been initialized.");
+        NpcInteractionService interactionService = _npcInteractionService
+            ?? throw new InvalidOperationException("NpcInteractionService has not been initialized.");
+
+        NpcInteractionResult result = interactionService.TryExecute(npc, state, interactionId);
+        UpdateView(result.Message);
+    }
+
+    private void OnNpcStateTogglePressed()
+    {
+        NpcState state = _selectedNpcState
+            ?? throw new InvalidOperationException("The selected NPC state has not been initialized.");
+
+        state.SetBusy(!state.IsBusy);
+        UpdateView("Bạn đã đổi trạng thái NPC mẫu để kiểm thử các tương tác theo ngữ cảnh.");
     }
 
     private void UpdateView(string storyText)
@@ -48,12 +86,7 @@ public partial class Main : Control
             $"Mệt mỏi: {playerState.Fatigue}/{PlayerState.MaximumFatigue}";
         GetNode<RichTextLabel>("%StoryText").Text = storyText;
 
-        foreach (Node child in actionList.GetChildren())
-        {
-            actionList.RemoveChild(child);
-            child.QueueFree();
-        }
-
+        ClearChildren(actionList);
         foreach (PlayerActionDefinition action in actionService.GetAvailableActions())
         {
             Button button = new()
@@ -62,6 +95,52 @@ public partial class Main : Control
             };
             button.Pressed += () => OnActionPressed(action.Id);
             actionList.AddChild(button);
+        }
+
+        UpdateNpcView();
+    }
+
+    private void UpdateNpcView()
+    {
+        NpcProfile npc = _selectedNpc
+            ?? throw new InvalidOperationException("The selected NPC has not been initialized.");
+        NpcState state = _selectedNpcState
+            ?? throw new InvalidOperationException("The selected NPC state has not been initialized.");
+        NpcInteractionService interactionService = _npcInteractionService
+            ?? throw new InvalidOperationException("NpcInteractionService has not been initialized.");
+        HBoxContainer interactionList = _npcInteractionList
+            ?? throw new InvalidOperationException("NpcInteractionList has not been initialized.");
+        Label npcNameLabel = _npcNameLabel
+            ?? throw new InvalidOperationException("NpcNameLabel has not been initialized.");
+        Label npcStatusLabel = _npcStatusLabel
+            ?? throw new InvalidOperationException("NpcStatusLabel has not been initialized.");
+        Button stateToggleButton = _npcStateToggleButton
+            ?? throw new InvalidOperationException("NpcStateToggleButton has not been initialized.");
+
+        npcNameLabel.Text = $"{npc.DisplayName} (đang chọn)";
+        npcStatusLabel.Text = state.IsBusy ? "Trạng thái: Đang bận" : "Trạng thái: Rảnh";
+        stateToggleButton.Text = state.IsBusy
+            ? "Chuyển sang Free (test)"
+            : "Chuyển sang Busy (test)";
+
+        ClearChildren(interactionList);
+        foreach (NpcInteractionDefinition interaction in interactionService.GetAvailableInteractions(state))
+        {
+            Button button = new()
+            {
+                Text = interaction.Label
+            };
+            button.Pressed += () => OnNpcInteractionPressed(interaction.Id);
+            interactionList.AddChild(button);
+        }
+    }
+
+    private static void ClearChildren(Node parent)
+    {
+        foreach (Node child in parent.GetChildren())
+        {
+            parent.RemoveChild(child);
+            child.QueueFree();
         }
     }
 }
