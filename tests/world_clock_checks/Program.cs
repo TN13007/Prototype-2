@@ -22,6 +22,7 @@ internal static class Program
             TestPlayerStateRejectsInvalidOutcomeWithoutPartialMutation();
             TestActionAvailability();
             TestTrainingActionChangesPlayerAndTime();
+            TestTimeChangedSeesUpdatedPlayerState();
             TestRestActionChangesFatigueAndTime();
             TestUnknownActionDoesNotChangeStateOrTime();
             TestUnavailableActionDoesNotChangeStateOrTime();
@@ -247,6 +248,26 @@ internal static class Program
         AssertEqual(40, player.Fatigue, "Fatigue after training action");
         AssertEqual(8, clock.Hour, "Hour after training action");
         AssertEqual(0, clock.Minute, "Minute after training action");
+    }
+
+    private static void TestTimeChangedSeesUpdatedPlayerState()
+    {
+        WorldClock clock = new(7, 0);
+        PlayerState player = new();
+        int observedTraining = -1;
+        int observedFatigue = -1;
+        clock.TimeChanged += (_, _) =>
+        {
+            observedTraining = player.Training;
+            observedFatigue = player.Fatigue;
+        };
+        PlayerActionService actions = new(player, clock);
+
+        PlayerActionResult result = actions.TryExecute("train");
+
+        AssertEqual(true, result.Succeeded, "Training action with time observer");
+        AssertEqual(1, observedTraining, "Training visible to time-change observers");
+        AssertEqual(40, observedFatigue, "Fatigue visible to time-change observers");
     }
 
     private static void TestRestActionChangesFatigueAndTime()
