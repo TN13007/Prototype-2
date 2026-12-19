@@ -8,12 +8,6 @@ public enum KnowledgeSource
     Told
 }
 
-public sealed record KnowledgeRecord(
-    SocialEvent SocialEvent,
-    KnowledgeSource Source,
-    string? SourceCharacterId
-);
-
 /// <summary>
 /// Stores only the events one NPC has explicitly learned about.
 /// </summary>

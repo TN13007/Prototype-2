@@ -13,7 +13,9 @@
     <Compile Include="../../scripts/PlayerActionCatalog.cs" Link="PlayerActionCatalog.cs" />
     <Compile Include="../../scripts/PlayerActionService.cs" Link="PlayerActionService.cs" />
     <Compile Include="../../scripts/SocialEvent.cs" Link="SocialEvent.cs" />
+    <Compile Include="../../scripts/RelationshipFact.cs" Link="RelationshipFact.cs" />
     <Compile Include="../../scripts/RelationshipState.cs" Link="RelationshipState.cs" />
+    <Compile Include="../../scripts/KnowledgeRecord.cs" Link="KnowledgeRecord.cs" />
     <Compile Include="../../scripts/NpcKnowledge.cs" Link="NpcKnowledge.cs" />
     <Compile Include="../../scripts/NpcMemory.cs" Link="NpcMemory.cs" />
     <Compile Include="../../scripts/NpcProfile.cs" Link="NpcProfile.cs" />

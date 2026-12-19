@@ -1,13 +1,6 @@
 using System;
 using System.Collections.Generic;
 
-public sealed record RelationshipFact(
-    string EventId,
-    SocialEventType EventType,
-    string ActorId,
-    string TargetId
-);
-
 /// <summary>
 /// Stores facts for one character pair. It does not calculate affinity or trust.
 /// </summary>
