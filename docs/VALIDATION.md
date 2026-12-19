@@ -44,4 +44,4 @@ Markdown relative links may target any existing repository file; heading-anchor 
 
 The TSCN checker also accepts scene-instance nodes using instance=ExtResource(...), while still verifying that the referenced resource ID exists.
 
-The Python validators use only the standard library; no extra Python packages are required. The unified validator also runs `dotnet format style` for IDE1006, IDE0011 and IDE0040, and `dotnet format whitespace`, both in verify-only mode.
+The Python validators use only the standard library; no extra Python packages are required. The unified validator runs `dotnet format style` for IDE1006, IDE0011 and IDE0040, plus `dotnet format whitespace`, in verify-only mode on C# files changed by the current branch. The full C# project is still built and all C# filenames/primary types are checked; unrelated legacy style findings do not block an otherwise unrelated PR.
